@@ -624,6 +624,28 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
   .rm-suche { width: 100%; }
   .rm-geraet { text-align: left; }
 }
+/* Antworten (224): Status und Antwort je Karte, Knopf Antworten bzw. Aendern, eigener Dialog rm-antwort. */
+.rm-aw { display: grid; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--linie); min-width: 0; }
+.rm-aw-antwort { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--flaeche-2); min-width: 0; }
+.rm-aw-titel { font-size: 12px; font-weight: 700; color: var(--tinte-2); }
+.rm-aw-text { margin: 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rm-aw-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; min-width: 0; }
+.rm-aw-status { font-weight: 700; color: var(--warn); }
+.rm-aw-status.rm-aw-fertig { color: var(--gut); }
+.rm-aw-gelesen { color: var(--tinte-2); }
+.rm-aw-grund { color: var(--tinte-3); }
+.rm-aw-zeile .rm-aw-knopf { margin-left: auto; }
+.rm-aw-meldung { margin: 0; font-size: 13px; font-weight: 600; color: var(--warn); }
+.rm-aw-meldung[data-art="erfolg"] { color: var(--gut); }
+dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
+.rm-aw-wer { margin: 0; font-size: 13px; font-weight: 600; color: var(--tinte-2); overflow-wrap: anywhere; }
+.rm-aw-frage {
+  margin: 0; max-height: 160px; overflow: auto; padding: 8px 10px; border-radius: 10px; background: var(--flaeche-2);
+  font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.rm-aw-zaehler { justify-self: end; font-size: 12px; color: var(--tinte-3); }
+.rm-aw-zaehler.rm-aw-voll { color: var(--schlecht); font-weight: 700; }
+#rm-antwort[aria-busy="true"] .rm-aw-feld { opacity: .7; }
 </style>
 
 <!-- Anmeldung (223). Ohne gueltige Sitzung zeigt die Seite nur diese Karte. Der Schutz steckt in der Function, die Karte fragt nur.
@@ -895,6 +917,8 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
       </div>
     </div>
     <div class="meldung" id="rm-meldung" role="alert" hidden></div>
+    <!-- Antworten (224): Ergebnis nach dem Senden, auch wenn das Neuladen danach scheitert. -->
+    <p class="rm-aw-meldung" id="rm-aw-status" role="status" hidden></p>
     <div class="cr-koerper" id="rm-koerper" hidden>
       <div class="steuerleiste" id="rm-steuer"></div>
       <div class="kacheln" id="rm-kacheln"></div>
@@ -904,6 +928,7 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
           <span class="nebenbei" id="rm-liste-neben"></span>
         </div>
         <p class="hinweis" id="rm-hinweis" hidden></p>
+        <p class="hinweis" id="rm-aw-alt" hidden></p>
         <div class="rm-liste" id="rm-liste"></div>
         <p class="rm-leer" id="rm-leer" hidden></p>
         <div class="rm-fuss">
@@ -1177,6 +1202,30 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
     <img class="rm-gross" id="rm-bild-gross" alt="" referrerpolicy="no-referrer" hidden>
     <p class="rm-platz rm-platz-gross" id="rm-bild-fehlt" hidden></p>
   </div>
+</dialog>
+
+<!-- Antwort auf eine Rueckmeldung (224). Ein POST je Senden; waehrend des Sendens sind alle Knoepfe aus und Esc schliesst nicht.
+     Die Textarea hat bewusst kein name: ein natives Absenden traegt nichts in die Adresse. -->
+<dialog class="cr-dialog rm-antwort" id="rm-antwort" aria-labelledby="rm-aw-titel" aria-describedby="rm-aw-hinweis">
+  <form class="cr-form" id="rm-aw-form" novalidate>
+    <div class="dialog-kopf">
+      <h2 id="rm-aw-titel"></h2>
+      <button class="zu" id="rm-aw-zu" type="button">×</button>
+    </div>
+    <p class="rm-aw-wer" id="rm-aw-wer"></p>
+    <p class="rm-aw-frage" id="rm-aw-frage"></p>
+    <div class="feld rm-aw-feld">
+      <label for="rm-aw-text" id="rm-aw-label"></label>
+      <textarea id="rm-aw-text" rows="6" maxlength="1000"></textarea>
+      <span class="rm-aw-zaehler zahl" id="rm-aw-zaehler"></span>
+    </div>
+    <p class="klein" id="rm-aw-hinweis"></p>
+    <div class="meldung" id="rm-aw-fehler" role="alert" hidden></div>
+    <div class="knopfreihe">
+      <button class="knopf voll" id="rm-aw-senden" type="submit"></button>
+      <button class="knopf" id="rm-aw-abbrechen" type="button"></button>
+    </div>
+  </form>
 </dialog>
 
 <script>
@@ -5789,6 +5838,11 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
   // https ist und denselben Origin hat wie die Function aus dem Zugang. Der
   // Zeitraum laedt neu, alle anderen Filter wirken im Browser. Die Kacheln
   // zeigen die Summen vom Server, nicht die gefilterte Liste.
+  // Seit 224 (Tim, 08.12.2026: "die Support-Anfragen, die sie uns schicken,
+  // beantworten können über das Dashboard") nicht mehr nur lesen: je Karte
+  // Status und Antwort, Knopf "Antworten" bzw. "Ändern" mit eigenem Dialog
+  // rm-antwort. Ein POST je Senden, nie von selbst wiederholt. Abschnitt
+  // "Rueckmeldungen: Antworten (224)" unten.
   const RM_TEXTE = {
     de: {
       link: 'Rückmeldungen', titel: 'Rückmeldungen', neben: 'nur für dich', stand: 'Stand {zeit}',
@@ -5814,6 +5868,26 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
       wie2: 'Plattform aus dem Gerät.',
       wie3: 'Bild-Links gelten 1 Stunde, Bilder werden nach 90 Tagen gelöscht.',
       wie4: 'Kacheln zählen den ganzen Zeitraum, nicht nur den Filter.',
+      // Antworten (224)
+      wie5: 'Eine Antwort je Rückmeldung, als Push und in den Benachrichtigungen. Ändern schickt nichts neu. „Mitteilungen geöffnet“ heißt nicht, dass die Antwort gelesen ist.',
+      status: 'Status', stOffen: 'Ohne Antwort', stBeantwortet: 'Beantwortet', suchePlatzAw: 'Text, Antwort, Handle, Version',
+      awOffen: 'Offen', awBeantwortet: 'Beantwortet', awBeantwortetAm: 'Beantwortet am {zeit}',
+      awErledigt: 'Erledigt, ohne Antwort', awErledigtAm: 'Erledigt am {zeit}, ohne Antwort', awGelesen: 'Mitteilungen geöffnet',
+      awAntwort: 'Antwort', awAntworten: 'Antworten', awAendern: 'Ändern',
+      awOhneKonto: 'Ohne Konto, keine Antwort möglich', awServerAlt: 'Server noch ohne Antworten (224)',
+      awBeispiel: 'Im Beispiel nicht möglich.', awOhneId: 'Ohne Nummer, keine Antwort möglich',
+      awTitelNeu: 'Antworten', awTitelAendern: 'Antwort ändern', awLabel: 'Deine Antwort', awZaehler: '{n} / {max}',
+      awHinweisNeu: 'Geht als Push und in die Benachrichtigungen. Apps vor 400 (Android 130) zeigen nur den Push, höchstens 178 Zeichen.',
+      awHinweisAendern: 'Ändert den Text, ohne neue Mitteilung. Apps vor 400 (Android 130) sehen die Änderung nicht.',
+      awSenden: 'Senden', awSpeichern: 'Speichern', awAbbrechen: 'Abbrechen',
+      awLeer: 'Antwort eintragen.', awZuLang: 'Höchstens 1000 Zeichen.', awZeichen: 'Nur Text und Zeilenumbrüche.',
+      awGesendet: 'Antwort gesendet.', awGeaendert: 'Antwort geändert.',
+      awSchonBeantwortet: 'Schon beantwortet. Neu geladen.', awNochOffen: 'Noch keine Antwort zum Ändern. Neu geladen.',
+      awUnklar: 'Unklar, ob gesendet. Neu geladen.',
+      awForm: 'Antwort: 1 bis 1000 Zeichen, nur Text und Zeilenumbrüche.', awId: 'Eintrag ungültig. Neu laden.',
+      awEingabe: 'Eingabe prüfen.', awUnbekannt: 'Rückmeldung nicht gefunden. Neu laden.',
+      awAbsender: 'Absender-Konto fehlt. Nichts gesendet.', awSqlFehlt: 'SQL 224 fehlt.',
+      awDeploy: 'Function ohne Antworten. Erst deployen.',
     },
     en: {
       link: 'Feedback', titel: 'Feedback', neben: 'only for you', stand: 'As of {zeit}',
@@ -5839,6 +5913,26 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
       wie2: 'Platform from the device.',
       wie3: 'Image links are valid for 1 hour, images are deleted after 90 days.',
       wie4: 'Tiles count the whole period, not just the filter.',
+      // Replies (224)
+      wie5: 'One reply per feedback, as a push and in notifications. Editing sends nothing new. "Notifications opened" does not mean the reply was read.',
+      status: 'Status', stOffen: 'Unanswered', stBeantwortet: 'Answered', suchePlatzAw: 'Text, reply, handle, version',
+      awOffen: 'Open', awBeantwortet: 'Answered', awBeantwortetAm: 'Answered {zeit}',
+      awErledigt: 'Done, no reply', awErledigtAm: 'Done {zeit}, no reply', awGelesen: 'notifications opened',
+      awAntwort: 'Reply', awAntworten: 'Reply', awAendern: 'Edit',
+      awOhneKonto: 'No account, no reply possible', awServerAlt: 'Server without replies yet (224)',
+      awBeispiel: 'Not possible in the sample.', awOhneId: 'No number, no reply possible',
+      awTitelNeu: 'Reply', awTitelAendern: 'Edit reply', awLabel: 'Your reply', awZaehler: '{n} / {max}',
+      awHinweisNeu: 'Goes out as a push and into notifications. Apps before 400 (Android 130) only show the push, at most 178 characters.',
+      awHinweisAendern: 'Changes the text without a new notification. Apps before 400 (Android 130) will not see the change.',
+      awSenden: 'Send', awSpeichern: 'Save', awAbbrechen: 'Cancel',
+      awLeer: 'Enter a reply.', awZuLang: 'At most 1000 characters.', awZeichen: 'Only text and line breaks.',
+      awGesendet: 'Reply sent.', awGeaendert: 'Reply changed.',
+      awSchonBeantwortet: 'Already answered. Reloaded.', awNochOffen: 'No reply to edit yet. Reloaded.',
+      awUnklar: 'Unclear whether it was sent. Reloaded.',
+      awForm: 'Reply: 1 to 1000 characters, only text and line breaks.', awId: 'Invalid entry. Reload.',
+      awEingabe: 'Check the input.', awUnbekannt: 'Feedback not found. Reload.',
+      awAbsender: 'Sender account missing. Nothing sent.', awSqlFehlt: 'SQL 224 missing.',
+      awDeploy: 'Function without replies. Deploy first.',
     },
   };
   const rm = (k, w) => String(RM_TEXTE[SPRACHE][k] ?? RM_TEXTE.de[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => (w && w[n] != null ? w[n] : ''));
@@ -5858,6 +5952,8 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
   let rmZeigen = RM_SEITE;   // so viele Karten sind sichtbar
   let rmBildZurueck = null;  // Fokus nach dem Bild-Dialog
   const rmAnsicht = { tage: 7, thema: 'alle', plattform: 'alle', sterne: 'alle', bilder: false, suche: '' };
+  rmAnsicht.status = 'alle';  // 224: alle, offen (ohne Antwort), beantwortet
+  let rmAwKann = false;       // 224: der Server liefert die Antwortfelder (sonst Knopf aus)
 
   // ---------------------------------------------------------------- Rueckmeldungen: Daten
   const rmObj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
@@ -5900,11 +5996,22 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
       bilder: Array.isArray(o.bilder) ? o.bilder.slice(0, 3).map((u) => (typeof u === 'string' ? u : null)) : [],
     };
     e.such = [e.text, e.handle ? '@' + e.handle : '', e.version, gi ? gi.version : ''].join('\n').toLowerCase();
+    // 224: Nummer und Antwortfelder. Fehlen sie (Server vor 224), bleibt die Karte wie bisher, nur der Knopf ist aus.
+    const idRoh = typeof o.id === 'string' && /^[1-9][0-9]{0,15}$/.test(o.id) ? Number(o.id) : o.id;
+    e.id = Number.isSafeInteger(idRoh) && idRoh > 0 ? idRoh : null;
+    e.erledigt = o.erledigt === true;
+    e.antwort = rmStr(o.antwort).trim() ? rmStr(o.antwort) : '';
+    e.erledigtAm = rmStr(o.erledigt_am);
+    e.gemeldet = o.gemeldet === true;
+    e.gelesen = o.gelesen === true;
+    if (e.antwort) e.such += '\n' + e.antwort.toLowerCase();
     return e;
   }
   function rmSetzen(j, fuer) {
     rmDaten = j;
     rmListe = j.liste.map(rmEintrag);
+    // 224: Antworten nur mit einem Server, der die Felder kennt (summe.beantwortet oder antwort je Eintrag).
+    rmAwKann = Number.isFinite(rmObj(j.summe).beantwortet) || j.liste.some((x) => !!x && typeof x === 'object' && 'antwort' in x);
     rmOrigin = null;
     if (fuer) { try { rmOrigin = new URL(fuer.url).origin; } catch (_) { rmOrigin = null; } }
   }
@@ -6110,6 +6217,7 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
       e.text ? el('p', { class: 'rm-text', text: e.text }) : null,
     ]);
     if (e.bilder.length) karte.append(el('div', { class: 'rm-bilder' }, e.bilder.map(rmBild)));
+    karte.append(rmAwTeil(e));  // 224: Status, Antwort, Knopf
     return karte;
   }
   function rmPasst(e) {
@@ -6122,6 +6230,8 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
     if (a.sterne === '3' && b !== 3) return false;
     if (a.sterne === '45' && b !== 4 && b !== 5) return false;
     if (a.bilder && !e.bilder.length) return false;
+    if (a.status === 'offen' && e.antwort) return false;         // 224
+    if (a.status === 'beantwortet' && !e.antwort) return false;  // 224
     const q = a.suche.trim().toLowerCase();
     return !q || e.such.includes(q);
   }
@@ -6138,6 +6248,7 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
     $('rm-mehr').hidden = n >= passend.length;
     crMeldung($('rm-gekuerzt'), d.gekuerzt === true ? rm('gekuerzt') : '');
     crMeldung($('rm-hinweis'), rmEcht && d.bilder_fehler === true ? rm('bilderFehler') : '');
+    crMeldung($('rm-aw-alt'), rmEcht && !rmAwKann ? rm('awServerAlt') : '');  // 224
     $('rm-liste-neben').textContent = typeof d.ab === 'string' && TAG_RE.test(d.ab) ? rm('listeNeben', { ab: datumKurz(d.ab) }) : '';
     if (fokusAb != null && karten[fokusAb]) { karten[fokusAb].setAttribute('tabindex', '-1'); karten[fokusAb].focus(); }
   }
@@ -6177,6 +6288,12 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
     el('div', { class: 'gruppe' }, [rmBilderSchalter]),
     el('div', { class: 'gruppe' }, [el('label', { class: 'lbl', for: 'rm-suche', text: rm('suche') }), rmSuche]),
   );
+  // 224: Status vor "Nur mit Bildern". "Ohne Antwort" (Schluessel offen) heisst: noch keine Antwort, auch abgehakt
+  // ohne Antwort. Nicht "Offen": die Kachel zaehlt als offen, was nicht erledigt ist (222). Die Suche geht auch ueber die Antwort.
+  $('rm-steuer').insertBefore(
+    rmGruppe(rm('status'), rmSegment(rm('status'), 'status', [['alle', rm('alle')], ['offen', rm('stOffen')], ['beantwortet', rm('stBeantwortet')]])),
+    rmBilderSchalter.parentElement);
+  rmSuche.setAttribute('placeholder', rm('suchePlatzAw'));
   function rmSteuerStand() {
     for (const [s, w, b] of rmKnoepfe) b.setAttribute('aria-pressed', String(rmAnsicht[s] === w));
     rmBilderSchalter.setAttribute('aria-pressed', String(rmAnsicht.bilder));
@@ -6224,6 +6341,217 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
     if (rmDlg.hasAttribute('open')) dlgZu(rmDlg);
   });
 
+  // ---------------------------------------------------------------- Rueckmeldungen: Antworten (224)
+  // Vertrag store/SUPPORT-ANTWORT-BAU.md, Teil 4. "Antworten" (noch ohne
+  // Antwort) schickt genau eine Mitteilung und einen Push, "Aendern" ersetzt
+  // nur den Text. Der Knopf ist aus im Beispiel, ohne Konto, ohne Nummer und
+  // solange der Server die Antwortfelder nicht liefert (vor 224). Ein POST je
+  // Senden {aktion, id, antwort}; waehrend des Sendens ist der Dialog
+  // gesperrt (alle Knoepfe aus, Esc schliesst nicht). Nie von selbst erneut
+  // senden: 504, die eigene Zeitgrenze und 2xx ohne ok heissen "unklar", die
+  // Liste laedt neu und zeigt, ob die Antwort ankam (doppelt nimmt der Server
+  // ohnehin nicht an: 409 schon_beantwortet). Entwuerfe je Rueckmeldung und Art nur
+  // im Speicher der Seite, nie in localStorage; sie bleiben bei Fehlern und
+  // bei 401 sitzung. Fehlertexte nur aus festen Woertern.
+  const RM_AW_MAX = 1000;
+  const rmAwDlg = $('rm-antwort'), rmAwText = $('rm-aw-text'), rmAwSendenKnopf = $('rm-aw-senden');
+  const rmAwEntwuerfe = new Map();  // 'antworten:<id>' oder 'aendern:<id>' -> Text
+  // Entwurf je Art und Nummer: Ein Antworten-Entwurf, der nach 409 schon_beantwortet liegen blieb, darf nie im
+  // Aendern-Dialog landen (ein Klick auf Speichern ersetzte sonst die gesendete Antwort, ohne Push).
+  const rmAwSchl = (o) => o.modus + ':' + o.id;
+  let rmAwOffen = null;             // {id, modus: 'antworten' | 'aendern'} des offenen Dialogs
+  let rmAwSendet = false;
+  let rmAwZurueck = null;           // Fokus nach dem Dialog
+  // Warum der Knopf aus ist (null: an)
+  function rmAwGrund(e) {
+    if (!rmEcht || !zugang) return rm('awBeispiel');
+    if (!rmAwKann) return rm('awServerAlt');
+    if (e.id == null) return rm('awOhneId');
+    if (!e.antwort && e.ohneKonto) return rm('awOhneKonto');
+    return null;
+  }
+  // Status, Antwort und Knopf unter einer Karte
+  function rmAwTeil(e) {
+    const fertig = !!e.antwort;
+    const wann = rmZeit(e.erledigtAm);
+    let status;
+    if (fertig) status = wann !== '-' ? rm('awBeantwortetAm', { zeit: wann }) : rm('awBeantwortet');
+    else if (e.erledigt) status = wann !== '-' ? rm('awErledigtAm', { zeit: wann }) : rm('awErledigt');
+    else status = rm('awOffen');
+    const grund = rmAwGrund(e);
+    const knopf = el('button', { class: 'knopf klein rm-aw-knopf', type: 'button', 'aria-haspopup': 'dialog', title: grund,
+      'data-rm-id': e.id == null ? null : String(e.id), text: rm(fertig ? 'awAendern' : 'awAntworten') });
+    knopf.disabled = !!grund;
+    knopf.addEventListener('click', () => rmAwAuf(e, knopf));
+    return el('div', { class: 'rm-aw' }, [
+      fertig ? el('div', { class: 'rm-aw-antwort' }, [el('span', { class: 'rm-aw-titel', text: rm('awAntwort') }), el('p', { class: 'rm-aw-text', text: e.antwort })]) : null,
+      el('div', { class: 'rm-aw-zeile' }, [
+        el('span', { class: 'rm-aw-status' + (fertig ? ' rm-aw-fertig' : ''), text: status }),
+        fertig && e.gelesen ? el('span', { class: 'rm-aw-gelesen', text: rm('awGelesen') }) : null,
+        !fertig && e.ohneKonto ? el('span', { class: 'rm-aw-grund', text: rm('awOhneKonto') }) : null,
+        knopf,
+      ]),
+    ]);
+  }
+  function rmAwFehler(text) { crMeldung($('rm-aw-fehler'), text); }
+  // Ergebnis ueber dem Bereich (bleibt, auch wenn das Neuladen scheitert)
+  function rmAwMeldung(text, art) { const m = $('rm-aw-status'); m.dataset.art = art || ''; crMeldung(m, text); }
+  function rmAwZaehlen() {
+    const n = rmAwText.value.length;
+    const zl = $('rm-aw-zaehler');
+    zl.textContent = rm('awZaehler', { n: z(n), max: z(RM_AW_MAX) });
+    zl.classList.toggle('rm-aw-voll', n >= RM_AW_MAX);
+  }
+  function rmAwAuf(e, ausloeser) {
+    if (rmAwSendet || !e || e.id == null || rmAwGrund(e)) return;
+    const modus = e.antwort ? 'aendern' : 'antworten';
+    rmAwOffen = { id: e.id, modus };
+    rmAwZurueck = ausloeser || null;
+    rmAwMeldung('');
+    $('rm-aw-titel').textContent = rm(modus === 'aendern' ? 'awTitelAendern' : 'awTitelNeu');
+    $('rm-aw-wer').textContent = [e.handle ? '@' + e.handle : rm(e.ohneKonto ? 'ohneKonto' : 'ohneProfil'), rmZeit(e.zeit)].join(' · ');
+    crMeldung($('rm-aw-frage'), e.text);
+    $('rm-aw-hinweis').textContent = rm(modus === 'aendern' ? 'awHinweisAendern' : 'awHinweisNeu');
+    rmAwSendenKnopf.textContent = rm(modus === 'aendern' ? 'awSpeichern' : 'awSenden');
+    const schl = rmAwSchl(rmAwOffen);
+    rmAwText.value = rmAwEntwuerfe.has(schl) ? rmAwEntwuerfe.get(schl) : modus === 'aendern' ? e.antwort : '';
+    rmAwFehler('');
+    rmAwZaehlen();
+    if (!rmAwDlg.hasAttribute('open')) { if (typeof rmAwDlg.showModal === 'function') rmAwDlg.showModal(); else rmAwDlg.setAttribute('open', ''); }
+    rmAwText.focus();
+  }
+  // Wie die Function: nach trim 1 bis 1000 Zeichen, als Steuerzeichen nur der Zeilenumbruch. Zeilen- und
+  // Absatztrenner (U+2028/U+2029, weicher Umbruch aus Notizen) werden zum Zeilenumbruch, wie in der Function.
+  function rmAwPruefen(roh) {
+    const text = String(roh).replace(/\r\n?/g, '\n').replace(/[\u2028\u2029]/g, '\n').trim();
+    if (!text) return { fehler: rm('awLeer') };
+    if (text.length > RM_AW_MAX) return { fehler: rm('awZuLang') };
+    if (/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/.test(text)) return { fehler: rm('awZeichen') };
+    return { text };
+  }
+  async function rmAwSenden() {
+    if (rmAwSendet || !rmAwOffen || !rmAwDlg.hasAttribute('open')) return;
+    const offen = rmAwOffen;
+    const p = rmAwPruefen(rmAwText.value);
+    if (p.fehler) { rmAwFehler(p.fehler); rmAwText.focus(); return; }
+    const fuer = zugang;
+    // Beispiel oder Server vor 224: kein POST
+    if (!fuer || !rmEcht || !rmAwKann) { rmAwFehler(rm(!fuer || !rmEcht ? 'awBeispiel' : 'awServerAlt')); return; }
+    rmAwSendet = true;
+    rmAwFehler('');
+    crSendet(rmAwDlg, true);
+    rmAwText.readOnly = true;
+    const abbruch = new AbortController();
+    const uhr = setTimeout(() => abbruch.abort(), 20000);
+    let r = null, j = null, netz = null;
+    try {
+      // Schluessel nur im Kopf, die Sitzung haengt das lokale fetch an.
+      r = await fetch(fuer.url, {
+        method: 'POST', cache: 'no-store', signal: abbruch.signal,
+        headers: { 'x-dashboard-schluessel': fuer.schluessel, 'content-type': 'application/json' },
+        body: JSON.stringify({ aktion: offen.modus === 'aendern' ? 'rueckmeldung_aendern' : 'rueckmeldung_antworten', id: offen.id, antwort: p.text }),
+      });
+      try { j = await r.json(); } catch (_) { j = null; }
+    } catch (e) {
+      netz = e && e.name === 'AbortError' ? 'zeit' : 'netz';
+    } finally {
+      clearTimeout(uhr);
+      rmAwSendet = false;
+      rmAwText.readOnly = false;
+      crSendet(rmAwDlg, false);
+    }
+    rmAwErgebnis(offen, r, j, netz);
+  }
+  const RM_AW_WOERTER = { antwort_form: 'awForm', ohne_konto: 'awOhneKonto', unbekannt: 'awUnbekannt', absender_fehlt: 'awAbsender' };
+  function rmAwFehlerText(r, b, f, netz) {
+    if (netz) return navigator.onLine === false ? t('fOffline') + '. ' + t('fOfflineText') : t('fNetz') + '. ' + t('fNetzText');
+    if (f && Object.prototype.hasOwnProperty.call(RM_AW_WOERTER, f)) return rm(RM_AW_WOERTER[f]);
+    if (f === 'eingabe') return rm(b.feld === 'antwort' ? 'awForm' : b.feld === 'id' ? 'awId' : 'awEingabe');
+    if (f === 'funktion_fehlt' || r.status === 501) return rm('awSqlFehlt');
+    if (f === 'aktion' || f === 'feld' || f === 'methode' || r.status === 405) return rm('awDeploy');
+    if (f === 'schluessel' || f === 'herkunft' || f === 'nicht_eingerichtet' || [401, 403, 503].includes(r.status) || (r.status === 404 && !f)) {
+      const x = fehlerAus(r.status, b);
+      return x.titel + '. ' + x.text;
+    }
+    const code = typeof b.code === 'string' && /^[A-Z0-9]{5}$/.test(b.code) ? b.code : f && /^[a-z_]{1,40}$/.test(f) ? f : 'HTTP ' + r.status;
+    return t('crF_sonst', { code });
+  }
+  function rmAwErgebnis(offen, r, j, netz) {
+    const b = j && typeof j === 'object' && !Array.isArray(j) ? j : {};
+    const f = typeof b.fehler === 'string' ? b.fehler : null;
+    const nochDa = rmAwOffen === offen && rmAwDlg.hasAttribute('open');
+    // Geklappt: Entwurf weg, Dialog zu, neu laden
+    if (!netz && r.ok && b.ok === true) {
+      rmAwEntwuerfe.delete(rmAwSchl(offen));
+      if (nochDa) dlgZu(rmAwDlg);
+      rmAwMeldung(rm(offen.modus === 'aendern' ? 'awGeaendert' : 'awGesendet'), 'erfolg');
+      rmAwNeuLaden(offen.id);
+      return;
+    }
+    // 401 sitzung: das lokale fetch meldet ab (Anmeldeschirm, Dialoge zu). Der Entwurf bleibt.
+    if (!netz && r.status === 401 && f === 'sitzung') {
+      if (nochDa) rmAwFehler(anT('abgelaufen'));
+      return;
+    }
+    // Unklar, ob es ankam: nie selbst erneut senden, die neu geladene Liste zeigt es.
+    if (netz === 'zeit' || (!netz && (r.status === 504 || f === 'zeit' || r.ok))) {
+      if (nochDa) dlgZu(rmAwDlg);
+      rmAwMeldung(rm('awUnklar'));
+      rmAwNeuLaden(offen.id);
+      return;
+    }
+    if (f === 'schon_beantwortet' || f === 'noch_offen') {
+      if (nochDa) dlgZu(rmAwDlg);
+      rmAwMeldung(rm(f === 'schon_beantwortet' ? 'awSchonBeantwortet' : 'awNochOffen'));
+      rmAwNeuLaden(offen.id);
+      return;
+    }
+    // Alles andere im Dialog, der Entwurf bleibt stehen.
+    const text = rmAwFehlerText(r, b, f, netz);
+    if (nochDa) { rmAwFehler(text); rmAwText.focus(); } else rmAwMeldung(text);
+  }
+  const rmAwKnopfFuer = (id) => $('rm-liste').querySelector('button.rm-aw-knopf[data-rm-id="' + String(Number(id)) + '"]');
+  // Neu laden, danach Fokus auf den Knopf derselben Rueckmeldung (wenn der Fokus
+  // sonst nirgends ist: weg, auf der Seite selbst oder im geschlossenen Dialog)
+  function rmAwNeuLaden(id) {
+    rmLaden().then(() => {
+      const a = document.activeElement;
+      if (rmAwDlg.hasAttribute('open') || (a && a !== document.body && a.isConnected && !rmAwDlg.contains(a))) return;
+      const k = rmAwKnopfFuer(id);
+      if (k) k.focus();
+    }, () => {});
+  }
+  rmAwText.addEventListener('input', () => {
+    if (rmAwOffen && !rmAwSendet) rmAwEntwuerfe.set(rmAwSchl(rmAwOffen), rmAwText.value);
+    rmAwZaehlen();
+  });
+  $('rm-aw-form').addEventListener('submit', (ev) => { ev.preventDefault(); rmAwSenden(); });
+  $('rm-aw-zu').addEventListener('click', () => { if (!rmAwSendet) dlgZu(rmAwDlg); });
+  $('rm-aw-abbrechen').addEventListener('click', () => { if (!rmAwSendet) dlgZu(rmAwDlg); });
+  rmAwDlg.addEventListener('cancel', (ev) => { if (rmAwSendet || rmAwDlg.dataset.sendet === '1') ev.preventDefault(); });
+  rmAwDlg.addEventListener('close', () => {
+    if (rmAwDlg.hasAttribute('open')) return;
+    const id0 = rmAwOffen ? rmAwOffen.id : null;
+    rmAwOffen = null;
+    rmAwFehler('');
+    let z0 = rmAwZurueck;
+    rmAwZurueck = null;
+    // Neu gezeichnete Liste: der alte Knopf ist weg, dann der derselben Rueckmeldung
+    if ((!z0 || !z0.isConnected) && id0 != null) z0 = rmAwKnopfFuer(id0);
+    // Nicht in eine verborgene Seite (abgemeldet: der Fokus gehoert der Karte "Anmelden")
+    if (z0 && z0.isConnected && !z0.closest('[hidden]') && typeof z0.focus === 'function') z0.focus();
+  });
+  // Esc fuer Browser ohne showModal, nicht waehrend des Sendens
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape' || (window.HTMLDialogElement && typeof HTMLDialogElement.prototype.showModal === 'function')) return;
+    if (rmAwDlg.hasAttribute('open') && !rmAwSendet) dlgZu(rmAwDlg);
+  });
+  // Schluessel loeschen: auch die Entwuerfe weg (die Sitzung geht mit, siehe Anmeldung)
+  $('vergessen').addEventListener('click', () => { rmAwEntwuerfe.clear(); rmAwMeldung(''); });
+  $('rm-aw-label').textContent = rm('awLabel');
+  $('rm-aw-zu').setAttribute('aria-label', rm('schliessen'));
+  $('rm-aw-abbrechen').textContent = rm('awAbbrechen');
+
   // ---------------------------------------------------------------- Rueckmeldungen: Texte und Ausloeser
   $('rueckmeldungen-link').textContent = rm('link');
   $('h-rueckmeldungen').textContent = rm('titel');
@@ -6232,6 +6560,7 @@ dialog.rm-dialog { width: min(960px, calc(100vw - 32px)); }
   $('rm-mehr').textContent = rm('mehr');
   $('rm-wie-titel').textContent = rm('wie');
   $('rm-wie-liste').replaceChildren(...['wie1', 'wie2', 'wie3', 'wie4'].map((k) => el('li', { text: rm(k) })));
+  $('rm-wie-liste').append(el('li', { text: rm('wie5') }));  // 224
   $('rm-bild-zu').setAttribute('aria-label', rm('schliessen'));
   rmGrossFehlt.textContent = rm('bildFehlt');
   // Wie bei den Kosten: "Neu laden", neuer Zugang, Schluessel loeschen und
