@@ -17,7 +17,7 @@
 <header>
   <div class="marke">fin <span>Privacy</span></div>
   <h1>Your data<br>is yours</h1>
-  <p class="stand">Version: <b>13 October 2026</b> · Applies to the fin app on iPhone and Android and the web version</p>
+  <p class="stand">Version: <b>9 December 2026</b> · Applies to the fin app on iPhone and Android and the web version</p>
 
   <div class="merk">
     <p><b>This is a translation for your convenience.</b> The legally binding version
@@ -36,10 +36,10 @@
       <li>Sleep, resting heart rate, heart rate variability, steps and the routes of your sessions from Apple Health or Health Connect stay on your device.</li>
       <li>If you connect WHOOP, Polar, Garmin, COROS or Suunto, your values from there are stored on our servers in the EU. Only you see sleep and recovery; workouts from there only appear in the feed if you share them.</li>
       <li>The app lock for workouts checks which app is open on your device only. We do not learn your apps or your choice.</li>
-      <li>fin only uses your location for a GPS run that you start yourself. The route stays on your device; only numbers such as distance and times are saved with your account.</li>
+      <li>fin only uses your location for a GPS run that you start yourself and for the map in Community. Route and location stay on your device; only numbers such as distance and times are saved with your account.</li>
       <li>fin takes over runs, rides and swims from other apps automatically. You can switch this off. They only appear in the feed if you share them yourself.</li>
       <li>You can switch off notifications at any time in your device&rsquo;s settings, and reminders individually in fin. We only send offers from fin as push notifications if you switch this on yourself in the app.</li>
-      <li>You buy fin Pro through the App Store or Google Play. We do not see your payment details.</li>
+      <li>You buy fin Pro through the App Store or Google Play. We do not see your payment details. If you redeem a creator code, you automatically follow the creator (if their profile is private, a request goes to them). If you then pay for fin Pro, they receive a commission from us; we do not tell them who paid.</li>
       <li class="nein">Health data is never used for advertising.</li>
     </ul>
   </div>
@@ -60,7 +60,7 @@
       <li><a href="#s7">Social features</a></li>
       <li><a href="#s8">Sharing content</a></li>
       <li><a href="#s9">Notifications</a></li>
-      <li><a href="#s9b">fin Pro purchases</a></li>
+      <li><a href="#s9b">Purchases of fin Pro and training hours</a></li>
       <li><a href="#s10">Sync and logs</a></li>
       <li><a href="#s11">Use in a browser</a></li>
       <li><a href="#partner">Partner links</a></li>
@@ -113,8 +113,10 @@
     ML Kit for the barcode scanner and text recognition, Google Play Billing, and
     Firebase Cloud Messaging for push notifications.
     Details are under <a href="#s12">&ldquo;Recipients&rdquo;</a>. How often the
-    purchase page leads to a purchase is something we evaluate ourselves (see
-    <a href="#s9b">Section 14</a>).</p>
+    purchase page leads to a purchase, and which purchases came through a creator
+    code, is something we evaluate ourselves (see <a href="#s9b">Section 14</a>). You
+    enter creator codes yourself; we do not track you across other apps or websites
+    for this.</p>
   </div>
 </section>
 
@@ -180,6 +182,21 @@
   Art. 9(2)(a) GDPR. All details are voluntary and can be skipped; without them we
   show default values. You can change or remove them in your profile at any time.</p>
 
+  <h3>Your answers during setup</h3>
+  <p>During setup fin asks whether you have tried other fitness trackers before (yes
+  or no) and what fin should help you with (for example building muscle, losing
+  weight or getting your nutrition under control; several answers are possible). We
+  store both with your account. The tracker answer decides which heading you see on
+  the next screen. We use both answers to understand what people use fin for and to
+  develop fin accordingly. The answers are meant for you only and appear neither on
+  your profile nor in the feed or on share cards.</p>
+  <p>Legal basis: Art. 6(1)(b) GDPR; analysing what fin is used for is based on our
+  legitimate interest in improving fin (Art. 6(1)(f) GDPR). You can object to this
+  analysis at any time (Art. 21 GDPR) by sending an informal message to
+  <a href="mailto:support@fin-tracker.de">support@fin-tracker.de</a>. Both questions
+  are voluntary and can be skipped. We delete the answers together with your
+  account.</p>
+
   <h3>Profile picture and bio</h3>
   <p>Both are voluntary and visible to others who open your profile or follow you.
   Legal basis is Art. 6(1)(a) GDPR &ndash; you give consent by uploading. You can
@@ -241,13 +258,15 @@
   with the GPS of your iPhone or Android device. From it, fin calculates distance,
   pace, splits and elevation gain.</p>
   <ul class="punkte">
-    <li><b>Location only for the run.</b> fin only asks when you start a run with GPS,
+    <li><b>Location only for the run.</b> fin only asks when you start a run with GPS
+      or tap &ldquo;Allow&rdquo; in Community (see <a href="#community">Community</a>),
       and only for location &ldquo;While Using the App&rdquo; (iPhone) or &ldquo;While
-      using the app&rdquo; (Android). fin never asks for background location. It is
-      read on the map before the start while that map is open, and from the start to
-      the end of the session, then also when the screen is locked. Your device shows
-      this: on iPhone with the blue indicator, on Android with the workout
-      notification in the notification shade. After that, fin reads no location.</li>
+      using the app&rdquo; (Android). fin never asks for background location. For the
+      run it is read on the map before the start while that map is open, and from the
+      start to the end of the session, then also when the screen is locked. Your
+      device shows this: on iPhone with the blue indicator, on Android with the workout
+      notification in the notification shade. After that, fin reads no location for
+      the run.</li>
     <li><b>Route on the device only.</b> fin stores the waypoints (coordinates, time,
       altitude, accuracy) in a file on your device that is excluded from device
       backups. They are not sent to us, not to other users and not to Apple Health
@@ -323,8 +342,12 @@
   <a href="#s13">Section 20</a>).</p>
 
   <h3>Food search and barcode</h3>
-  <p>If you search for a food or scan a barcode and the product is not in the database
-  on your device, your device queries Open Food Facts directly. On Android, fin
+  <p>If you search for a food (from three letters on) or scan a barcode that the database
+  on your device does not know, your device queries Open Food Facts directly, worldwide.
+  The search term or barcode, the app&rsquo;s language and your IP address go to Open Food
+  Facts, never your account. If Open Food Facts
+  has no nutrition values for a scanned barcode either and you log the product anyway, the app
+  reports it to our server (see <a href="#luecken">&ldquo;Unknown barcodes&rdquo;</a>). On Android, fin
   recognises barcodes and text in images on your device using Google&rsquo;s ML Kit;
   the image is not sent to Google. Both are covered in <a href="#s12">Section 19</a>.
   How fin analyses photos, sentences and recipes with an AI is described in
@@ -339,7 +362,9 @@
       transliterated, without punctuation, words sorted alphabetically), your account ID, the time
       of the first report and, once we have looked the name up, the time of that
       lookup. Each name is stored only once per account. The app does not send
-      nutritional values, quantity or the time of your meal for this.</dd>
+      nutritional values, quantity or the time of your meal for this. If you create
+      the food right after scanning an unknown barcode,
+      <a href="#luecken">&ldquo;Unknown barcodes&rdquo;</a> applies as well.</dd>
     <dt>Purpose</dt><dd>Looking up foods that several people create by hand
       independently of each other once, and making them findable in the search for
       everyone</dd>
@@ -354,12 +379,47 @@
   product lookup described in <a href="#ki">Section 7</a>. Only the name is sent to
   OpenAI, without reference to any account. If the lookup finds the product on a
   verifiable page, we add it to our directory together with that source. The values
-  you typed in are not used. No other user can see who created a food or how many
+  you typed in are not used for this lookup. No other user can see who created a food or how many
   people did.</p>
   <p>You can object to this processing at any time (Art. 21 GDPR). This is not
   possible in the app; an informal message to
   <a href="mailto:support@fin-tracker.de">support@fin-tracker.de</a> is sufficient,
   and we will delete the names your account has reported.</p>
+
+  <h3 id="luecken">Unknown barcodes</h3>
+  <p>If neither the database on your device nor Open Food Facts has nutrition values
+  for a scanned barcode and you log the product anyway or add it to a recipe, the app reports it to
+  our server. This is how fin learns products nobody has recorded yet. The report is
+  sent when you log the product, not when you scan it. If you later change the values
+  of the same package, this replaces your report.</p>
+  <dl class="feld">
+    <dt>Data</dt><dd>The barcode, the product&rsquo;s name and brand, calories,
+      protein, carbohydrates, sugar, fat and fibre per 100 g or 100 ml, the serving
+      size if known, whether it is measured in grams or millilitres, where the values
+      came from (label read on the device, read by the AI, changed by you, created by
+      you), the country you selected, the platform (iPhone, Android or web), the app
+      version, your account ID and the time and number of your reports. For the limit of
+      50 reports per day we count how many your account sent each day and delete this
+      count after one week. The app does not send the quantity, time or meal of your
+      entry or the rest of your diary for this.</dd>
+    <dt>Purpose</dt><dd>Adding missing products to our food database so that you and
+      others find them when scanning</dd>
+    <dt>Basis</dt><dd>Art. 6(1)(f) GDPR; our legitimate interest is a database that
+      also knows products missing from Open Food Facts. Where the report allows
+      conclusions about your diet, in conjunction with Art. 9(2)(a) GDPR, as with your
+      nutrition diary.</dd>
+    <dt>Retention</dt><dd>Until you delete your account</dd>
+  </dl>
+  <p>No other user can see the reports or who reported a product. We need the account
+  ID to count how many different accounts reported a product, to keep only one report
+  per account and product, and for the daily limit. Once at least two accounts have
+  independently reported matching values for a barcode, we may add the product with
+  these values by hand to the database that ships with the app. There it has no link
+  to any account and remains even if you delete your account.</p>
+  <p>You can object to this processing at any time (Art. 21 GDPR). This is not
+  possible in the app; an informal message to
+  <a href="mailto:support@fin-tracker.de">support@fin-tracker.de</a> is sufficient,
+  and we will delete your account&rsquo;s reports.</p>
 
   <h3>Speaking instead of typing</h3>
   <p>When you tap &ldquo;Speak&rdquo;, fin uses the microphone to turn what you say
@@ -390,7 +450,7 @@
   <p>In that case we send the following via our server (Supabase, EU) to OpenAI
   (OpenAI Ireland Ltd., Dublin, Ireland):</p>
   <ul class="punkte">
-    <li>the photo (re-encoded, without location data or other image metadata),</li>
+    <li>the photo (re-encoded, without location data or other image metadata) and, if you write one, your short note about it (such as &ldquo;skyr with honey&rdquo;),</li>
     <li>the spoken or typed sentence,</li>
     <li>for a product lookup, brand and product name; OpenAI searches the web for
       this,</li>
@@ -408,6 +468,21 @@
   Withdrawal does not affect the lawfulness of processing carried out up to that
   point.</p>
 
+  <h3>fin Skill: planning and replanning your path</h3>
+  <p>With Pro, fin calculates the path to your goal and any replanning with an AI if
+  you have agreed for fin Skill in the &ldquo;Before fin asks an AI&rdquo; sheet. This
+  consent is separate from the one for food. In that case we send the following via
+  our server (Supabase, EU) to OpenAI: area, goal, starting value, weeks, sessions per
+  week, the frame of the path with the allowed exercises and whether you are under 18;
+  when replanning, also the reason you chose (such as knee or back), the sessions
+  concerned and your free text about pain or discomfort. This is health data. We do
+  not store the free text. Your name, email address and account ID are not sent. For
+  illness, holidays and signs of serious symptoms fin does not ask an AI. Without
+  consent fin plans with fixed rules. We store your goal and path with your
+  account.</p>
+  <p>The legal basis is your consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR). You can
+  withdraw it in the settings as above.</p>
+
   <h3>Sharing from TikTok</h3>
   <p>If you share a TikTok video to fin, fin only stores the link on your device. It
   is analysed only in the app, as described above.</p>
@@ -422,7 +497,9 @@
   <p>Only if you enable the connection in settings and grant permission in the iOS
   authorisation dialog:</p>
   <ul class="punkte">
-    <li>Body weight &ndash; only if you additionally switch on its own toggle</li>
+    <li>Body weight &ndash; taken over only if you additionally switch on its own toggle.
+      While it is off, only the time and source of your weigh-ins, to ask you once (see
+      &ldquo;Body weight&rdquo; below)</li>
     <li>Heart rate, resting heart rate and heart rate variability</li>
     <li>Steps and active energy</li>
     <li>Sleep data</li>
@@ -440,7 +517,10 @@
     <p><b>Recovery values, steps and routes stay on your device.</b> Sleep, resting
     heart rate, heart rate variability and your steps for the day are processed
     locally only, serve to display your recovery values and your steps, and are not
-    transmitted to us. The same applies to the waypoints of a route, see &ldquo;Route
+    transmitted to us. If you turn on <em>Include activity</em> in the food section,
+    fin also adds the steps beyond your chosen everyday activity to your calorie goal
+    for that day within the app, without the steps of logged runs and walks; for this
+    too they stay on your device. The same applies to the waypoints of a route, see &ldquo;Route
     and map&rdquo; below.</p>
     <p><b>Stored with your account</b> are the heart rate and calories of a session
     and, if you switch it on, your body weight.</p>
@@ -468,15 +548,29 @@
   fin also adds this active energy to your calorie goal for that day, within the
   app.</p>
   <p>Your history is stored with your account on our servers so that it is the same on
-  all your devices &ndash; and so are these values. Other users do not see your heart
+  all your devices, and so are these values. Other users do not see your heart
   rate. People who follow you see the calorie count of an endurance session unless you
   set the session to &ldquo;Only me&rdquo; (see <a href="#s7">Section 11</a>).</p>
+
+  <h3>Heart rate during a strength workout</h3>
+  <p>If you wear an Apple Watch with fin during a strength workout, fin shows your
+  current heart rate in the workout and on the lock screen. The value can also
+  come fresh from Apple Health. These values stay on your device: fin does not
+  store them with the workout and does not send them to us.</p>
 
   <h3>Body weight</h3>
   <p>fin only takes over your body weight if you additionally switch on the
   <em>Take body weight from Health</em> toggle in the settings. It is off by default.
   When you switch it on, you choose whether measurements from the last 30 days come
   along or only those from that moment on.</p>
+  <!-- Asking once about a scale: same as datenschutz.html (#s6, #s6b), Stand 12.11.2026. -->
+  <p><b>If the toggle is off</b> and you have never changed it, fin checks when you open
+  it whether a scale or another app has written weigh-ins to Health in the last 30 days.
+  This happens only on your device and at most once per app start. fin only looks at the
+  time and source of the measurements, not the weight, and neither stores nor transmits
+  any of it. If fin finds such a weigh-in, it asks you once whether to import your
+  weigh-ins. &ldquo;Import&rdquo; switches the toggle on, with the measurements from the
+  last 30 days. With &ldquo;Not now&rdquo; it stays off, and fin does not ask again.</p>
   <p>After that, fin takes over <b>every</b> weight measurement that arrives in Health
   &ndash; for example from a scale whose app writes to Health. For each measurement fin
   stores the weight, the time and the name of the app it came from.</p>
@@ -498,7 +592,8 @@
   at Supabase (EU) in the process. So that we do not read your account again every
   night, we remember until the end of the week which state of it we read. Other
   users see only the result, i.e. your tier and score &ndash; namely people who
-  follow you and, if your profile is public, other users as well.
+  follow you and, if your profile is public, other users as well. For the records on
+  your profile, see &ldquo;Your profile&rdquo; in <a href="#s7">Section 11</a>.
   <b>No other user sees your body weight itself.</b></p>
   <p>If you delete a measurement in fin, fin will not take it over again. For this,
   fin remembers the time and identifier of the deleted measurement in your account.
@@ -558,8 +653,9 @@
   <h3>Legal basis</h3>
   <p>Health data is processed solely on the basis of your explicit consent
   (Art. 6(1)(a) in conjunction with Art. 9(2)(a) GDPR). You give it by granting
-  permission in the iOS authorisation dialog. For body weight, the separate toggle in
-  fin is also required. For visibility to others see <a href="#s7">Section 11</a>.</p>
+  permission in the iOS authorisation dialog. For taking over body weight, the separate toggle in
+  fin is also required; for the one-time check whether a scale writes weigh-ins, this
+  permission is enough. For visibility to others see <a href="#s7">Section 11</a>.</p>
 
   <h3>Withdrawal</h3>
   <ul class="punkte">
@@ -611,7 +707,8 @@
   <h3>What fin reads from Health Connect</h3>
   <p>Only after you grant permission in the Health Connect authorisation dialog:</p>
   <ul class="punkte">
-    <li>Body weight &ndash; only with its own toggle</li>
+    <li>Body weight &ndash; taken over only with its own toggle. While it is off, only the
+      time and source of your weigh-ins, to ask you once (see &ldquo;About body weight&rdquo;)</li>
     <li>Heart rate, resting heart rate and heart rate variability (RMSSD)</li>
     <li>Steps and active energy</li>
     <li>Sleep data</li>
@@ -638,6 +735,9 @@
   weight measurements only when you open the app or return to it, and does not request
   any additional permission for this. As the source of a measurement, fin stores the
   name of the app that wrote it to Health Connect.</p>
+  <p>The one-time check with the toggle off, whether a scale or app writes weigh-ins to
+  Health Connect, works as described for Apple Health: only when you open the app, only
+  on the device, only time and source, without any additional permission.</p>
   <p>If a measurement that was taken over is deleted in Health Connect, fin only learns
   of this if it is opened at least every 30 days during that time. If fin misses a
   deletion in this way, you remove the measurement in fin yourself.</p>
@@ -678,7 +778,9 @@
     what is described above as &ldquo;with your account&rdquo; is kept on our servers.
     Of this, only your sessions become visible to other users, under the rules in
     <a href="#s7">Section 11</a> &ndash; sessions that were taken over only if you
-    share them yourself &ndash; and your tier on the leaderboard.</p>
+    share them yourself &ndash; your tier on the leaderboard and, on your profile,
+    your daily streak, only as a number of days (see &ldquo;Your profile&rdquo; in
+    <a href="#s7">Section 11</a>).</p>
   </div>
 </section>
 
@@ -808,6 +910,34 @@
   <em>Settings &rarr; Who sees what &rarr; Private profile</em> you can change this so
   that you have to confirm every follow request.</p>
 
+  <!-- Suggested for you: server 190 (app/supabase/190_vorschlaege.sql, table vorschlag_weg, RPCs vorschlaege and vorschlag_ausblenden), app app/src/vorschlaege.js (hiding the row: vorschlaegeZu in the app state, synced), as of 23 November 2026. Keep in line with datenschutz.html (#vorschlaege); if 190 changes a signal, the age limit of 16 or the 90 days, update here too. Nothing cleans up vorschlag_weg: rows stay until "Undo" or account deletion. If a cleanup is added, adjust that sentence. -->
+  <h3 id="suggestions">Suggested for you</h3>
+  <p>On the Friends page, fin suggests people and athletes to you. Athletes are
+  accounts with a creator profile. For this our server only uses what both of you
+  can see anyway: who follows you, who invited you to fin, the accounts followed by
+  people you follow, and who is in a Community group with you. Each suggestion shows
+  the reason, such as &ldquo;Follows you&rdquo;, &ldquo;Followed by&rdquo; with the
+  names and profile pictures of up to two people you follow, or the name of the
+  group. For athletes it also shows their number of followers and how many people
+  you follow already follow them. fin does not use your main gym, your location,
+  your workouts or the contacts on your device for this. People suggested to you
+  are not told.</p>
+  <p><b>Who is suggested:</b> private profiles too, with picture, name and username
+  as in search. Never included are you yourself, accounts you follow or have sent a
+  request to, accounts you have blocked or who have blocked you, and anyone you
+  dismissed in the last 90 days. If you are under 16 according to the date or year
+  of birth from setup, we only suggest you to people you follow or have invited to
+  fin, never to strangers through mutual friends or a group. Nobody sees your age in
+  the process.</p>
+  <p><b>What we store:</b> Our server works out the suggestions anew each time and
+  does not store them. If you dismiss a suggestion with the X, we store whom you
+  dismissed and when, and do not suggest that person to you for 90 days. Nobody sees
+  this, including that person. With &ldquo;Undo&rdquo; we delete the entry right
+  away, otherwise with your account or theirs. If you hide the whole row with its X,
+  fin remembers this for 30 days with your app data so that it is gone on all your
+  devices. Legal basis: Art. 6(1)(b) GDPR, and for the age limit Art. 6(1)(f) GDPR;
+  our legitimate interest is that younger people are not suggested to strangers.</p>
+
   <h3>Feed</h3>
   <p>People who follow you see your completed sessions unless you set visibility to
   &ldquo;Only me&rdquo; (in general under <em>Settings &rarr; Who sees what</em>, or
@@ -842,11 +972,14 @@
     others. We have no influence over such copies.</p>
   </div>
 
+  <!-- My gym with areas: server 177 (app/supabase/177_studio_bereiche.sql, table gym_bereiche, column bereich in gym_items and gym_flaechen), models ship inside the app in 350 (app/studio/modelle-pakete.js nachladen: false; bucket 178 prepared, not used), as of 17 November 2026. If downloading on demand is switched on, restore the on-demand wording (see store/350-STORE-NOTIZEN.md). gym_studio_von shows others only the Gym area; if that changes, update this and datenschutz.html (Mein Studio). Notes: store/350-STORE-NOTIZEN.md. -->
   <h3>My gym</h3>
-  <p>People who follow you see the name of your gym, the equipment you have set up,
-  the areas you have unlocked and your people, unless you set &ldquo;Who sees
-  what&rdquo; to &ldquo;Only me&rdquo;. People you have blocked or who have blocked
-  you are excluded. Nobody but you sees points or credit.</p>
+  <p>People who follow you see the name of your gym and your Gym area (the equipment
+  you have set up, the floor space you have unlocked and your people), and with a public profile so do all
+  other signed-in users, unless you set &ldquo;Who sees what&rdquo; to &ldquo;Only
+  me&rdquo;. People you have blocked or who have blocked you are excluded. Your other
+  areas, such as football or pool, and what is in them are visible only to you. Nobody
+  but you sees points or credit.</p>
   <p><b>Your people:</b> For each person in your gym we store, with your account,
   the figure you chose and, if you give one, a name of up to 16 characters. Without a
   name of your own, fin shows the figure&rsquo;s name; we do not store that. As with
@@ -854,6 +987,41 @@
   the moment, it remembers your choice and sends it the next time you open the gym.
   Legal basis: Art. 6(1)(b) GDPR. When you delete your account, we delete your gym
   including your people.</p>
+  <p><b>Areas:</b> Besides the Gym, you can add areas such as football, pool or tennis
+  to My gym. We store with your account which areas you have, when you added them and
+  for how many training hours, and in which area each item stands. Legal basis:
+  Art. 6(1)(b) GDPR. When you delete your account, we delete your areas as well.</p>
+  <p><b>3D models:</b> The models of the areas and figures are part of the app. fin
+  does not download them, so no data is sent to us or anyone else for them.</p>
+
+  <h3>Your profile</h3>
+  <p>Besides your picture, name, username and bio, your profile shows how many
+  sessions you have shared, on which days of the last twelve weeks (only the day and
+  the number, no content), your daily streak, your strength rating tier, your gym (see
+  above) and your twelve most recent records: exercise, weight, reps or hold time, day
+  and the tier of the exercise. The app calculates streak and records. So that others
+  can see them, it stores them with us (Supabase, EU), together with your choice of
+  which highlights appear at the top of your profile. Your body weight is not included.</p>
+  <p><b>Who sees this:</b> with a public profile, all signed-in users, even if they do
+  not follow you; with a private profile, only people who follow you. People who do not
+  follow a private profile only see its picture, name, username, bio and the number of
+  followers and accounts followed. Your sessions themselves are still only visible to
+  people who follow you (see &ldquo;Feed&rdquo;). People you have blocked or who have
+  blocked you are excluded. On another person&rsquo;s profile, fin also shows you up to
+  three accounts you follow that follow them too (&ldquo;Followed by&rdquo;).</p>
+  <p>If &ldquo;Who sees what&rdquo; is set to &ldquo;Only me&rdquo;, nobody but you
+  sees your streak and records, and the app no longer stores them. The app also does
+  not store records from a session whose exercises you have hidden or which you have
+  set to &ldquo;Only me&rdquo;. Legal basis: Art. 6(1)(b) GDPR, and for showing your
+  training data your explicit consent (Art. 9(2)(a) GDPR). We delete this data with
+  your account.</p>
+
+  <h3>Monster collection</h3>
+  <p>When you log a Monster Energy drink in your diary during a campaign, fin counts the flavour and how often you logged it. We
+  store this list (flavour and count, without dates or any other entries) with your account on our server so that people who
+  follow you can view your collection on your profile. Nobody else sees it, even if your profile is public. If you chose
+  &ldquo;Only me&rdquo; under &ldquo;Who sees what&rdquo; or blocked someone, that person sees nothing. Legal basis:
+  performance of a contract (Art. 6(1)(b) GDPR). The list is deleted when you delete your account.</p>
 
   <h3>Creator profile</h3>
   <p>Only accounts we unlock as creators have a creator profile. For this we store the
@@ -917,11 +1085,21 @@
 
   <h3>Ongoing workout</h3>
   <p>While you are training, the top of your followers&rsquo; feed shows that you are
-  at it right now: the sport type and name of the workout and since when. For this we
-  store a row with these details; when you finish the workout, we delete it. Your
+  at it right now: the sport type and name of the workout, since when, and what you
+  are on right now, i.e. the current exercise, which of how many exercises it is,
+  which set of how many sets of this exercise and, during a rest between
+  sets, when it ends. For this we store a row with these details; when you finish the workout, we delete it. Your
   followers can cheer you on once while you train (see <a href="#s9">Section 13</a>).
-  Under <em>Settings &rarr; Who sees what</em> you switch this off with
-  <em>Others see when I train</em>. Legal basis: Art. 6(1)(b) GDPR.</p>
+  When you start a workout, your followers also get a notification with your name, at
+  most one in three hours, unless they have switched this off in fin under
+  <em>Account &amp; Settings &rarr; Notifications</em> with <em>Friends start a workout</em>.
+  If your profile is private, none is sent. For these limits we store for two days who
+  notified whom and when, using only the account IDs.
+  Under <em>Settings &rarr; Who sees what</em> you switch all of this off with
+  <em>Others see when I train</em>, and only the notification at the start with
+  <em>Notify friends when I start</em>. Legal basis: Art. 6(1)(b) GDPR, and for
+  showing your workout data (exercise, sets, rest) in conjunction with your explicit
+  consent under Art. 9(2)(a) GDPR.</p>
 
   <h3>Rest day requests</h3>
   <p>If you want to take an extra rest day on a day on which training is actually
@@ -958,6 +1136,208 @@
   the latest with your account. If the person has saved the recipe to their recipes, it
   stays there as theirs.</p>
 
+  <!-- Recipes on profile: server 161 (app/supabase/161_rezepte_profil.sql), as of 11.11.2026. Keep this and datenschutz.html (#rezepte-profil) the same; if a limit in 161 changes (50 recipes, 32 KB, 200 writes in 24 hours), change it here too. -->
+  <h3 id="profile-recipes">Recipes on profile</h3>
+  <p>Recipes you created yourself can be shown on your profile. The first time, fin
+  asks whether they should go on your profile (&ldquo;Show on profile&rdquo; or
+  &ldquo;Only for me&rdquo;); without your yes, none are shown. After that you choose under
+  <em>Profile &rarr; Your recipe book</em> for each recipe whether it is on your profile,
+  and with <em>Show new recipes</em> whether newly created ones are added straight away.
+  Recipes someone sent you, recipes you took from a video or the weekly plan and recipes
+  you copied from another profile always stay private, as do your meals.</p>
+  <p><b>Data processed:</b> for each recipe shown we store a copy with the name, servings,
+  weight, ingredients with amounts and nutritional values, and the preparation steps. No
+  picture, no link, and not whether or when you ate it. In addition, values calculated
+  from it for the list (calories, protein, carbohydrates and fat per serving, the number
+  of ingredients and the names of the first 20 for search), the recipe's identifier in
+  your app, a checksum of the copy, when you created it and when it was added to your
+  profile and last changed. At most 50 recipes are shown on a profile.</p>
+  <p><b>Who sees them:</b> only signed-in users, like your profile: everyone if your
+  profile is public, only people who follow you if it is private. If you are a creator,
+  all signed-in users see them, like your creator profile. People you have blocked or
+  who have blocked you are excluded.</p>
+  <p><b>Copying:</b> others can add a recipe you show to their own recipe book with
+  <em>Add to my recipes</em>. The copy then sits privately in their account and remembers
+  which profile it came from (the recipe's identifier, your identifier, your name and
+  your username). You do not find out who copied your recipe: we do not count it and do
+  not send you a notification. The copy stays with that person even if you take the
+  recipe off your profile, delete it or delete your account.</p>
+  <p><b>Safeguards:</b> as with comments, we check the name, ingredients and preparation
+  steps for prohibited words, and also for phone numbers, email addresses, links and
+  messenger names. For the limit of 200 changes in 24 hours we store when you added a
+  recipe to your profile or changed it there, without content, and delete these times at
+  your next change once they are older than 24 hours, and at the latest with your
+  account. You can report recipes on a profile from the &ldquo;&hellip;&rdquo; menu in the recipe
+  book (see &ldquo;Reporting and blocking&rdquo; below). In case of violations we can take one
+  recipe or all recipes of an account off the profile; we store this with reason and
+  time until we lift it, at the latest until your account is deleted.</p>
+  <p><b>Taking them off:</b> under <em>Profile &rarr; Your recipe book</em> you can switch a
+  recipe off your profile at any time; if you delete it, it also leaves your profile. We
+  then delete our copy, without a connection at the next sync. With your account we
+  delete all your recipes on profile. Legal basis: Art. 6(1)(b) GDPR.</p>
+
+  <!-- Weekly shop together: server 156 (app/supabase/156_einkauf_zusammen.sql), as of 06.11.2026. Keep this and datenschutz.html (#einkauf-zusammen) the same. -->
+  <h3 id="weekly-shop-together">Weekly shop together</h3>
+  <p>You can plan your weekly shop with friends, meaning people you follow who also
+  follow you, as long as neither of you has blocked the other. When you invite someone,
+  we store your week with us: supermarket, budget and currency, number of people, diet
+  and eating style, the shakes where applicable, your calorie and protein target for the
+  week, the chosen and swapped-out dishes, the week it applies to and the total of the
+  list. For each item on the shopping list we also store whether it is ticked off,
+  whether something is missing at home, and who changed it last. Anyone invited can
+  read the week before accepting. Anyone who has joined also sees the ticks and can
+  change everything. Both see the others&rsquo; name, username and profile picture. For each person we store whether they are invited
+  or have joined, since when, and who invited them. The invited person receives a
+  notification with your name (see <a href="#s9">Section 13</a>). For the limit of 20
+  invitations a day we also store when you invited someone, without the recipient.
+  Legal basis: Art. 6(1)(b) GDPR.</p>
+  <p>You can invite friends before the week is planned; until then the week is stored
+  with us without content. If you join with your goal, we store your calorie and
+  protein target with your membership, and the members of this week see it. The week
+  then stores, for each person, the calories and protein the plan works with, including
+  people without fin (without a name). If you join without your goal, we store none;
+  you then eat like the person planning. With &ldquo;Share my goal&rdquo; in the &ldquo;Plan
+  together&rdquo; sheet you can stop sharing at any time. If you leave, the week ends or
+  you delete your account, we delete your goal from the week.</p>
+  <p>The shared week stays with us until the person who invited ends it for everyone or
+  only one person is left in it. If you leave, we delete your membership; your copy of
+  the week stays in the app on your device. If one of you blocks the other or an
+  account is deleted, that person leaves the week. We delete the times kept for the
+  limit at your next invitation once they are older than 24 hours, and at the latest
+  with your account.</p>
+
+  <!-- Community: server 151 (app/supabase/151_community.sql), contract store/COMMUNITY-BAU.md section 12, as of 01.11.2026, invites and &ldquo;who can post&rdquo; from 166 (app/supabase/166_community_einladen.sql) since 11.11.2026. Keep this and datenschutz.html (#community) the same; if a retention period in 151 changes (contract 4.7: messages 180 days, meetups 1 day, own places 30 days, limits 2 days), change it here too. -->
+  <h3 id="community">Community</h3>
+  <p>Under <em>Friends &rarr; Community</em> you find gyms and other sports venues in
+  Germany, Austria and Switzerland on a map and in a list. Each place can have several
+  groups, each with a chat, meetups and the list of people who are in. You join a group
+  or create one yourself. Community is free.</p>
+  <ul class="punkte">
+    <li><b>Groups.</b> We store a group&rsquo;s name, sport, description and place and,
+      for each member, the role (founder or member) and when they joined. All signed-in
+      users see the name, place, description, the number of members and meetups and, for
+      the next meetup, the day, time, spots and number of people going.
+      Only the group&rsquo;s members see who is in, with name, username, profile
+      picture, role and since when.</li>
+    <li><b>Chat.</b> Messages are text only, at most 500 characters, without images and
+      without link previews. We store the text, the time and who wrote it. Only members
+      can read them, including people who join later. So that fin can count new
+      messages and bundle push notifications, we store for each group when you last
+      opened its chat and when your last push about it came. Nobody but you sees this.
+      You can delete your own messages at any time, and the founder can delete any
+      message in the group. Otherwise we delete messages after 180 days. If you leave
+      a group, your messages stay there until then; on request we delete them
+      earlier.</li>
+    <li><b>Meetups.</b> A meetup has a day, a time, optionally a number of spots and a
+      short text (at most 80 characters). The meeting point is always the
+      group&rsquo;s place. We store the meetup with the person who suggests it, and
+      each &ldquo;I&rsquo;m in&rdquo; with the account of the person who joins. Members
+      see who is coming. One day after the meetup we delete it together with the
+      people going; before that, the person who suggested it and the founder can
+      delete it.</li>
+    <li><b>Mute.</b> You can mute any group. We store this choice, and you then get no
+      push notifications for that group.</li>
+    <li><b>Invites.</b> You can invite your friends (you follow each other) and people
+      who follow you to a group, never strangers. For each invite we store the group,
+      who invited, whom, whether with permission to post, and when. The invited person
+      gets a push notification with your username and the group&rsquo;s name and sees the
+      invite in the group, with Accept and Decline. We delete open invites after 14 days
+      and declined ones after 30 days; until then the same group does not invite you
+      again. How many invites you send per day is limited (30, with a creator profile
+      500). For this we store when you invited whom and delete it after two days. Every
+      group has an invite link with a random code; anyone who gets it and is signed in
+      sees the group from the outside and can join. The page fin-tracker.de/gruppe.html
+      only opens fin; it does not contact a server and sets no cookies. You switch the
+      push off under <em>Account &amp; Settings &rarr; Notifications</em> with
+      <em>Group invites</em>.</li>
+    <li><b>Who can post.</b> The founder decides whether all members post or only
+      selected ones (at most 20 including the founder). For this we store for each
+      member whether and since when they may post. Members see who posts; from the
+      outside only the number is shown. Everyone else reads along, joins meetups and can
+      report.</li>
+    <li><b>Your main gym.</b> The place you set as &ldquo;Your main gym&rdquo; is
+      stored with your account: name, sport, district, town and the location of the
+      place (not yours). It is shown at the top of Community, only to you. Others do
+      not see which place you chose. You can remove it at any time.</li>
+    <li><b>Places you add.</b> If a place is missing, you add it yourself: with a name,
+      sport and the location you pick on the map or via search. fin derives the
+      country, district and town from it on your device. Without a group only you see
+      the place, and we delete it after 30 days. Once there is a group, everyone sees
+      its name and location; nobody but you sees that you added it. If you type an
+      address, your device&rsquo;s own service turns it into a location (on iPhone
+      Apple&rsquo;s map service, on Android the system geocoder, usually from Google);
+      only the typed text and a rough area around the map centre (rounded to about
+      11 km) go to that
+      provider, not to fin, and we do not store the address.</li>
+    <li><b>Places from OpenStreetMap.</b> The gyms and sports venues come from
+      OpenStreetMap and are included in the app as an extract (licence ODbL 1.0,
+      details at <a href="orte.html">fin-tracker.de/orte.html</a>, in German). fin
+      searches it on your device. So that you also find places others have added
+      themselves, your search text is also sent to our server from two characters
+      on; we do not store it. When someone creates the first group at a place from
+      the extract, we store the place&rsquo;s name, sport, address and location from
+      the extract on our server. Once the place has no group any more, we delete this
+      copy.</li>
+    <li><b>Location.</b> For the map, the distance to places and &ldquo;My
+      location&rdquo; when adding a place, fin reads your device&rsquo;s location, but
+      only if you allow it. fin only asks for location &ldquo;While Using the
+      App&rdquo; (iPhone, to about 100 m) or for approximate location (Android). If you
+      have already allowed location for GPS runs, that permission applies here too.
+      fin reads it once when you open Community (at most every ten minutes) or when
+      you tap your location, never in the background and never continuously. It stays
+      on your device and is not stored there either. All that is sent to us is which
+      cells of a 0.1-degree grid (about 11 km) the map is showing, so that our server
+      returns the groups in them, anew with every request. If you zoom further out, the
+      map asks more coarsely: whole degrees (about 110 km) or all of Germany, Austria and
+      Switzerland. When the map shows the area
+      around your location or your main gym, these are those cells. We do not store
+      them. Others never see your location, and fin nowhere shows who is where right
+      now or who is online. In a browser, fin reads no location.</li>
+    <li><b>Map.</b> As with GPS runs, your device loads the map material for the
+      section shown directly from the provider: on iPhone from Apple Maps (Apple Inc.),
+      on Android from OpenFreeMap (tiles.openfreemap.org, map data from
+      OpenStreetMap). The provider sees your device&rsquo;s IP address and which
+      section it loads, but no coordinates from fin. In a browser, fin shows a simple
+      drawing instead of the map and loads nothing for it.</li>
+    <li><b>Push.</b> From your groups you get push notifications about new meetups,
+      about people joining your meetup and, bundled, about new messages: at most one
+      per group in 15 minutes, and never about your own. The message names the group,
+      for someone joining the person&rsquo;s username, for a meetup the day and time,
+      never the text of a message. Until it is sent, we keep the recipient, kind,
+      group, meetup and the person who triggered it, for at most one day. You switch
+      this off per group with &ldquo;Mute&rdquo; and for all groups in fin under
+      <em>Account &amp; Settings &rarr; Notifications</em> with the <em>Meetups</em>
+      and <em>Group chats</em> switches (see <a href="#s9">Section 13</a>).</li>
+    <li><b>Protection.</b> As with comments, we check names of groups and places,
+      descriptions, meetups and messages for prohibited words, and also for phone
+      numbers, email addresses, links and messenger names. How often you write, create
+      groups, add places, join, suggest meetups, say you&rsquo;re in and report is
+      limited. For this we store when you did so, without content, and delete it after
+      two days. You can report messages, groups and meetups (see &ldquo;Reporting and
+      blocking&rdquo; below). If one of you blocks the other, you no longer see each
+      other&rsquo;s messages, meetups and joins, nor each other in the list of people;
+      you still count in the numbers. The founder can remove members. Anyone who has
+      been removed cannot join the group again; for this we store the group, the
+      account and the time for as long as the group exists. In case of violations we
+      can suspend an account from Community or pause Community for everyone. We store
+      a suspension with its reason and time.</li>
+    <li><b>Deleting your account.</b> With your account we delete your memberships,
+      messages, meetups and joins, invites from and to you, your main gym and places you added that have no
+      group. Groups you founded pass, with their name and description, to the member
+      who has been in the longest; if nobody is left, we delete the group. Places you
+      added that have a group remain without any link to your account for as long as
+      there is a group there.</li>
+  </ul>
+  <div class="merk">
+    <p>If you are in a group, the other members know that you do sport at that place.
+    If you say you&rsquo;re in for a meetup, they see when you are coming.</p>
+  </div>
+  <p>Legal basis: Art. 6(1)(b) GDPR. For access to your device&rsquo;s location
+  Section 25(2) no. 2 TDDDG in conjunction with Art. 6(1)(b) GDPR, as for GPS runs,
+  because you open the map yourself and without your location it cannot show what is
+  near you. You revoke location access as described for GPS runs (see
+  <a href="#s4">Section 4</a>); Community keeps working, just without distances.</p>
+
   <h3>Invitations and referral reward</h3>
   <p>You can invite friends to fin via your device&rsquo;s share menu. The invitation
   contains your invitation code, which is your username. If someone enters it when
@@ -973,11 +1353,49 @@
   remains in our stock without any link to your account, so that it is not issued a
   second time.</p>
 
+  <!-- Christmas campaign: server 140 (app/supabase/140_weihnachten.sql), off by default. Keep deadline and flow the same here and in datenschutz.html (#weihnachten). Since 30.11.2026 monate_schenker = 0 (givers receive nothing), section adjusted on 02.12.2026; if givers get something again, restore the sentence about their month, the credit check and the push (version before this commit); if `bis` or `belohnung_tage` changes, change the date below too. -->
+  <h3 id="christmas">Christmas campaign: give fin as a gift</h3>
+  <p>When the Christmas campaign is running in fin, you can give a month of fin Pro
+  to people who do not use fin yet. For this you get a personal gift code made of
+  letters from your username and four random characters, as a link to fin-tracker.de
+  that you pass on via your device&rsquo;s share menu. If someone enters the code when
+  registering, the new account receives the gifted month. We store your code, who gave a gift to whom, when and the months given.
+  In fin you see whom you gave a gift to. The person receiving the gift sees whom it
+  is from (display name or username). We only point you to the campaign itself by push if you have
+  switched on <em>News from fin</em> (see <a href="#s9">Section 13</a>).</p>
+  <p><b>Against second accounts.</b> So that only new people receive gifts and nobody
+  gives a gift to themselves, we check when the code is redeemed: whether the new account is only a few days old and has never received
+  a gift; whether both email addresses belong to the same mailbox (upper and lower
+  case, dots and a &ldquo;+suffix&rdquo; do not count); whether your account was
+  already signed in on the device where the code is redeemed; and whether both
+  accounts had the same device token for notifications (see
+  <a href="#s9">Section 13</a>). For the check on the device, fin keeps there the
+  identifiers of the accounts that were signed in on that device (at most 20) and
+  sends them along when a code is redeemed. We only compare them and do not store
+  them. For the device token check we store, for everyone taking part, a hash of the
+  token, not the token itself, also after you sign out. We count failed attempts at
+  entering a code per account and day (at most ten), against guessing.</p>
+  <p>Legal basis: Art. 6(1)(b) GDPR for the code and the gift. For the
+  checks against second accounts Art. 6(1)(f) GDPR; our legitimate interest is that
+  the gifted months reach new people and that the campaign is not exploited with
+  second accounts.</p>
+  <p>We delete the hash of the device token as soon as no check needs it any more, at
+  the latest 30 days after the end of the campaign. For the 2026 campaign (until 31 December) this means: by 1 February 2027
+  at the latest. We delete failed attempts on the following day. We keep codes and
+  gifts as long as your account exists. If you delete your account, your code, the
+  hashes and the failed attempts go with it immediately. A gift then remains without
+  any link to your account, so that deleting and creating a new account does not
+  bring another gift. If the person who gave the gift deletes their account, we also
+  remove the code with their username from the gift.</p>
+
   <h3>Reporting and blocking</h3>
-  <p>You can report sessions, comments, recipes sent to you and accounts, and block
-  individual accounts.
+  <p>You can report sessions, comments, recipes sent to you, recipes on a profile,
+  messages, groups and meetups in Community, and accounts, and block individual accounts.
   For a report we process the identifier of the reported account, the reported
-  content, your identifier, the reason given and the time. We store a block as a
+  content, your identifier, the reason given and the time; for a recipe on a profile
+  also its identifier and name. For reports from Community
+  we also store a copy of the reported content (at most 500 characters) for the
+  review, even if it is deleted afterwards. We store a block as a
   relationship between the two accounts; blocked people no longer see your content
   and cannot follow you.</p>
   <p>Legal basis: Art. 6(1)(f) GDPR &ndash; legitimate interest in a platform free of
@@ -985,7 +1403,8 @@
   Act.</p>
   <p>If you delete your account, the reports and blocks you have submitted are deleted
   as well. The reference to reported content is removed as soon as that content no
-  longer exists.</p>
+  longer exists. The copy kept with a report from Community stays as long as the
+  report.</p>
 </section>
 
 <section id="s8">
@@ -1030,29 +1449,40 @@
   <p>From Android 13 you grant permission via the system dialog; up to Android 12 the
   system does not ask, and notifications are allowed until you switch them off. Each
   kind has its own channel: <em>General</em> (announcements, rewards and notes from
-  fin), <em>Social</em>, <em>Cheers</em>, <em>Reminders</em>, <em>Meals</em>, <em>Rest timer</em>,
+  fin), <em>Social</em>, <em>Cheers</em>, <em>Friends training</em>, <em>Reminders</em>, <em>Meals</em>, <em>Rest timer</em>,
   <em>Workout</em> and <em>Daily companion</em>. You switch them off individually or
   entirely in the Android settings under <em>Apps &rarr; fin &rarr; Notifications</em>.</p>
 
   <h3>Alerts about social events</h3>
   <p>For alerts about social events &ndash; new followers, follow requests, likes,
-  comments, cheers during an ongoing workout and recipes sent to you &ndash; fin uses a
+  comments, cheers during an ongoing workout, friends starting a workout, recipes sent to you and invitations to a
+  weekly shop &ndash; fin uses a
   push service:
-  Apple&rsquo;s on iPhone, Google&rsquo;s Firebase Cloud Messaging on Android. Notes
+  Apple&rsquo;s on iPhone, Google&rsquo;s Firebase Cloud Messaging on Android. The
+  same applies to new meetups, people joining and messages in your Community groups,
+  and to invites to a group.
+  Notes
   about your referral reward and, if you have agreed, news and offers from fin (see
   below) arrive the same way.</p>
   <dl class="feld">
     <dt>Data</dt><dd>A device token that your device receives from the push service
       (on Android, the Firebase Cloud Messaging token) and that we store together with
       your account; the content of the respective message</dd>
-    <dt>Purpose</dt><dd>Delivering the notification to your device</dd>
+    <dt>Purpose</dt><dd>Delivering the notification to your device; during the Christmas
+      campaign also the check against second accounts (see
+      <a href="#christmas">Christmas campaign</a>)</dd>
     <dt>Basis</dt><dd>Art. 6(1)(a) GDPR &ndash; consent via the system dialog of iOS or
       Android (on Android from Android 13)</dd>
     <dt>Retention</dt><dd>The token is deleted as soon as you sign out or delete your
-      account, and also if the push service rejects it as invalid</dd>
+      account, and also if the push service rejects it as invalid. If you take part in
+      the Christmas campaign, we keep a hash of it until the check against second
+      accounts has ended (see <a href="#christmas">Christmas campaign</a>)</dd>
   </dl>
   <p>The message contains the name of the person who triggered it and, where
-  applicable, the name of the workout or recipe concerned. On iPhone, we transmit the token and
+  applicable, the name of the workout or recipe concerned. Messages from Community name
+  the group instead and, where applicable, the person&rsquo;s username and the day and
+  time of the meetup, never the text of a message (see <a href="#community">Community</a>).
+  On iPhone, we transmit the token and
   the message for delivery to the <b>Apple Push Notification service</b> (Apple Inc.,
   One Apple Park Way, Cupertino, CA 95014, USA). Where data is transferred to the USA,
   this is based on the European Commission&rsquo;s standard contractual clauses under
@@ -1062,8 +1492,8 @@
   <p>On Android, we transmit the token and the message for delivery to <b>Firebase
   Cloud Messaging</b>, a service of Google (Google Ireland Limited, Gordon House,
   Barrow Street, Dublin 4, Ireland). Along with the message go the kind of message and,
-  where applicable, the internal identifier of the session, rest day request or sent
-  recipe concerned, so that tapping
+  where applicable, the internal identifier of the session, rest day request, sent
+  recipe, shared weekly shop, or group and meetup concerned, so that tapping
   it opens the right place in the app.</p>
   <p>The token is only created once notifications are allowed for fin and you are
   signed in. Firebase then creates a random installation identifier on your device,
@@ -1133,8 +1563,9 @@
   not advertising and arrive regardless of this switch.</p>
 </section>
 
+<!-- Training hours: server 160 (app/supabase/160_studio_stunden_kaufen.sql, table gym_stunden_kaeufe, column gym_balance.stunden_gekauft), as of 11 November 2026. Keep the same here and in datenschutz.html (#s9b). -->
 <section id="s9b">
-  <h2>fin Pro purchases</h2>
+  <h2>Purchases of fin Pro and training hours</h2>
   <p>On iPhone you buy fin Pro through Apple&rsquo;s App Store, on Android through
   Google Play: as a monthly, quarterly or annual subscription or as a one-time purchase
   with no term. Apple or Google handles the payment.</p>
@@ -1144,7 +1575,9 @@
       Apple&rsquo;s or Google&rsquo;s purchase identifier; whether you have seen the
       purchase page and started a purchase, with product and app version; error
       messages if a purchase fails; whether and when you spun the discount wheel and, on
-      iPhone, the Apple offer code assigned to you. We do not see payment details.</dd>
+      iPhone, the Apple offer code assigned to you. For creator codes see
+      <a href="#creator-code">&ldquo;Creator codes&rdquo;</a> below. We do not see
+      payment details.</dd>
     <dt>Purpose</dt><dd>Unlocking and renewing fin Pro; finding errors in purchases;
       understanding how often the purchase page leads to a purchase</dd>
     <dt>Basis</dt><dd>Art. 6(1)(b) GDPR for unlocking. Art. 6(1)(f) GDPR for errors
@@ -1166,6 +1599,227 @@
   <em>Profile &rarr; Payments &amp; subscriptions &rarr; Subscriptions</em>. Deleting
   your fin account does not end a running subscription (see
   <a href="#s13">Section 20</a>).</p>
+
+  <h3 id="training-hours">Training hours</h3>
+  <p>You earn training hours for My gym by training. You can also buy packs of
+  training hours, on iPhone in the App Store, on Android on Google Play, as a one-time
+  purchase without a subscription. Apple or Google handles the payment. Our server
+  verifies every purchase with the store and credits the hours to your account exactly
+  once.</p>
+  <dl class="feld">
+    <dt>Data</dt><dd>For each purchase: Apple&rsquo;s or Google&rsquo;s purchase
+      identifier (on Android also the Google Play purchase token), whether the purchase
+      was made through Apple or Google Play, product and number of hours, time of
+      purchase and of crediting, price and currency, whether it was a test purchase,
+      and whether and when the purchase was refunded. In addition, how many hours you
+      have bought in total. Error messages if a purchase fails, as above. We do not see
+      payment details.</dd>
+    <dt>Purpose</dt><dd>Crediting the hours you bought, never crediting a purchase twice
+      or to someone else&rsquo;s account, deducting refunds again; not counting bought
+      hours as training in the value of your studio</dd>
+    <dt>Basis</dt><dd>Art. 6(1)(b) GDPR. For error messages Art. 6(1)(f) GDPR as
+      above.</dd>
+    <dt>Retention</dt><dd>Until the account is deleted. With the account we delete the
+      purchases and your balance of training hours. Error messages about purchases are
+      retained afterwards without reference to your account.</dd>
+  </dl>
+  <p>When you buy training hours, fin passes the identifier of your fin account to the
+  store, <b>on iPhone</b> to Apple (as <em>appAccountToken</em>), <b>on Android</b> to
+  Google Play (as <em>obfuscatedAccountId</em>). This is the same random string as
+  above, not your name and not your email address. The store returns it with the
+  purchase so the hours reach the right account, even if the app was closed after
+  paying.</p>
+  <p>Anyone who views your studio sees no hour numbers, so not whether you bought
+  hours either.</p>
+
+  <!-- Streak back: server 165 (app/supabase/165_serie_rueckkauf.sql, table serie_rueckkauf), as of 11 November 2026. Keep the same here and in datenschutz.html (#serie-zurueck). -->
+  <h3 id="streak-back">Getting your streak back</h3>
+  <p>If your streak has broken and the ice is gone, you can get it back up to three
+  days later, at most once in 30 days, on iPhone in the App Store, on Android on Google
+  Play, as a one-time purchase without a subscription. Apple or Google handles the
+  payment. Our server verifies the purchase with the store and books it exactly once;
+  the app records the restored streak in your account like the rest of your streak.</p>
+  <dl class="feld">
+    <dt>Data</dt><dd>For each purchase: Apple&rsquo;s or Google&rsquo;s purchase
+      identifier (on Android also the Google Play purchase token), whether the purchase
+      was made through Apple or Google Play, which streak came back with which value up
+      to which day, time of purchase, whether it was a test purchase, and whether and
+      when the purchase was refunded. Until the purchase is booked, the app remembers on
+      your device which streak it is for. Error messages if a purchase fails, as above.
+      We do not see payment details.</dd>
+    <dt>Purpose</dt><dd>Giving the streak back, never booking a purchase twice or to
+      someone else&rsquo;s account, keeping the limit of once in 30 days, taking the
+      restored streak away again after a refund, also on your other devices</dd>
+    <dt>Basis</dt><dd>Art. 6(1)(b) GDPR. For error messages Art. 6(1)(f) GDPR as
+      above.</dd>
+    <dt>Retention</dt><dd>Until the account is deleted. With the account we delete the
+      purchases. Error messages about purchases are retained afterwards without
+      reference to your account.</dd>
+  </dl>
+  <p>When you buy, fin passes the identifier of your fin account to the store, as with
+  training hours (<em>appAccountToken</em> or <em>obfuscatedAccountId</em>). Friends
+  see your streak as always, not whether you got it back.</p>
+
+  <!-- Creator codes: server 148 and 150 (app/supabase/148_affiliate.sql, 150_affiliate_store.sql), as of 31 October 2026. Keep the same here and in datenschutz.html (#creator-code). -->
+  <h3 id="creator-code">Creator codes</h3>
+  <p>On the purchase page you can enter, under &ldquo;Creator code?&rdquo;, the code of
+  a creator we work with. While you type, the app asks our server which creator the
+  code belongs to. If the code applies to you, you get a discount on the first year
+  or the first month of fin Pro after the free month, and the creator receives a commission
+  from us on your first payment. This only applies to accounts that have never bought
+  anything through the App Store or Google Play, neither a subscription nor the
+  one-time purchase, as far as we can tell. Apple and Google check themselves whether
+  your Apple ID or Google account has already had a subscription: fin only shows
+  &ldquo;Creator code?&rdquo; if the store offers you the free month and, on Android,
+  also the offer for creator codes. Only the first code redeemed counts for each
+  account; your own code does not work.</p>
+  <dl class="feld">
+    <dt>Data</dt><dd>When checking and redeeming: whether your account has already had a
+      purchase through the App Store or Google Play, and whether we have a record that a
+      purchase by your Apple ID or Google account belongs to another fin account. When
+      you redeem: the creator, time, platform and app version, the discount and
+      commission rates at that time, and whether you followed the creator in the process
+      (see below). For the commission we evaluate your subscription history (product,
+      status, payments and refunds). On your first payment we book a commission with
+      your account ID, creator, product, platform, store, time, estimated gross and net
+      amount, rate and amount, and if that payment is refunded, a deduction with the
+      same details. For our evaluation per creator we also read when your account was
+      created and your current subscription status. Rejected redemption attempts with
+      the code (only a placeholder if its format is invalid), reason, platform and time;
+      for the check while you type, only the number of misses per hour. On iPhone, the
+      Apple offer code assigned to you with the time it was assigned and, once Apple
+      reports it, whether and when it was redeemed; on Android, that and when you bought
+      the offer for creator codes and whether you were already assigned to a creator at
+      that point. In addition, log entries for the purchase with a code (start, return
+      from Apple, missing code or missing offer) with product and app version, and on
+      Android an entry if an account buys the offer for creator codes without having
+      redeemed a code.</dd>
+    <dt>Purpose</dt><dd>Granting the discount and only showing &ldquo;Creator
+      code?&rdquo; where it exists; assigning your purchase to the creator, calculating
+      their commission, offsetting refunds and settling with them; evaluating how many
+      accounts came through a creator, how many of them were newly created and where
+      they stand (trial, subscription, cancelled), only as totals per creator;
+      preventing codes from being guessed, used for one&rsquo;s own account or used by
+      accounts with an earlier purchase; finding errors in purchases with a code</dd>
+    <dt>Basis</dt><dd>Art. 6(1)(b) GDPR for redeeming, the discount and the purchase.
+      Art. 6(1)(f) GDPR for the price check on the purchase page, the commission,
+      settlement, the evaluation per creator, protection against abuse and the log
+      entries; our legitimate interest is offering the code only where it works, paying
+      creators exactly the commission they are owed, seeing which partnerships pay off,
+      giving the discount only to new customers, and purchases with a code that work.
+      For the automatic follow, also Art. 6(1)(f) GDPR; our legitimate interest is that
+      creators who promote fin gain followers in fin. After redeeming you see that you
+      follow them, and you can unfollow at any time.</dd>
+    <dt>Retention</dt><dd>The assignment to the creator until your account is deleted;
+      it cannot be removed in the app. We delete rejected attempts after 180 days. We do
+      not delete the commission booking, or the deduction if your first payment was
+      refunded, with your account: they remain with your account&rsquo;s former ID,
+      creator, product, platform, store, time, amounts and rate as proof for the
+      settlement with the creator, together with the time your assignment ended
+      (usually the deletion). This also keeps it visible whether your first payment was
+      refunded. We keep them as long as we need them for the payout to the creator and
+      statutory retention periods run (&sect; 147 of the German Fiscal Code (AO),
+      &sect; 257 of the German Commercial Code (HGB), at most ten years after the end of
+      the year of the payout), and then delete them. The legal basis is Art. 6(1)(f)
+      GDPR until the payout (our interest in correct settlement) and Art. 6(1)(c) GDPR
+      afterwards. Log entries for the purchase and the assigned offer code remain after
+      deletion without reference to your account. Everything else is deleted with your
+      account.</dd>
+  </dl>
+  <p><b>Following.</b> If you redeem a code, you automatically follow the creator if
+  their code is linked to a fin account. If their profile is private, a follow request
+  goes to them instead. If one of you has blocked the other, nothing happens. It is an
+  ordinary follow: the creator receives the usual notification with your username and
+  profile picture (see <a href="#s9">Section 13</a>) and sees you among their
+  followers; who else sees it is set out in <a href="#s7">Section 11</a>. They do not
+  see that it came from their code. Right after redeeming, fin shows you that you now
+  follow them or have sent a request. You can unfollow at any time; the assignment to
+  the creator remains.</p>
+  <p><b>On iPhone</b>, if you have not redeemed a
+  code yet, the app sends the currency and base price of the annual subscription from
+  the App Store to our server when you open the purchase page, so even if you never
+  enter a code. If Apple does not offer you the free month, the app says so, and our
+  server then only looks for a campaign for everyone. This way fin only shows &ldquo;Creator code?&rdquo; where there is a
+  price with a code in your country and an offer code is available; our server also
+  checks whether your account has already had a purchase. If you have redeemed a code,
+  the app uses the same route to ask for the prices of the annual and monthly
+  subscription. We do not store the currency and price. For the purchase, our server
+  assigns you an Apple offer code, from a stock that is the same for all creators and
+  campaigns with the same discount. fin
+  puts it on your iPhone&rsquo;s clipboard and uses it to open the App Store&rsquo;s
+  redemption page; Apple links the redemption to your Apple ID. Your fin account ID is
+  not sent to Apple. With the purchase, Apple reports back to us the name of the
+  offer, which is also the same for all creators and campaigns with the same discount.
+  Apple does not learn which creator
+  referred you. While the redemption is pending, fin keeps the time, product, price
+  and your account ID on the device so that the purchase can be completed even after
+  the app restarts (&sect; 25(2)(2) TDDDG). fin removes this entry as soon as fin Pro
+  is active, you buy without a code, or opening Apple&rsquo;s page fails. Otherwise it
+  stays on the device, even if you sign out or delete your account, until you delete
+  fin from the device.</p>
+  <p><b>On Android</b>, with a code you buy a separate Google Play offer that is the
+  same for all creators and campaigns with the same discount. As with any purchase, the identifier of your fin account goes
+  to Google Play (see above), and Google reports back to us which offer you bought.
+  Google itself checks whether your Google account is eligible. Google does not learn
+  which creator referred you.</p>
+  <p><b>Who sees what.</b> While you type, our server already sends the app the
+  creator&rsquo;s name, username, profile picture and discount, or only the name and
+  discount if one of you has blocked the other; the app only shows whether the code is
+  valid. After redeeming, fin shows you the creator&rsquo;s first name, profile picture
+  and discount on the purchase page and, if you follow them or have sent a request,
+  their username. In fin, the creator does not see who redeemed their code or how many
+  people did, who takes out, cancels or gets a refund for a subscription, or the
+  commission per account. With the payout they learn the total of their commission.
+  Because the commission per subscription is a fixed amount, they can work out from it
+  how many first payments there were; we do not tell them who paid.</p>
+  <p><b>For creators in the programme</b> we store the name, code, discount and
+  commission rates, whether and since when the code is active, an internal note and,
+  if linked, the fin account with the username at the time of linking, as well as the
+  commissions on the code and the payouts with date, amount, number of settled
+  bookings, the month up to which they are settled and a note. The purpose is the
+  programme and the settlement with the creator. For unlocking the creator profile see
+  <a href="#s7">Section 11</a>. Legal basis: Art. 6(1)(b) GDPR. If a creator deletes
+  their fin account, the name, stored username, code, rates, internal note,
+  commissions and payouts are kept for the settlement; fin then no longer shows a
+  username or picture for the code. We keep this information until the partnership
+  ends, and the name, code, commissions and payouts after that for as long as
+  statutory retention periods run (Art. 6(1)(c) GDPR with &sect; 147 AO and &sect; 257
+  HGB, at most ten years after the end of the year of the payout).</p>
+  <p><b>Campaign codes.</b> From time to time there are codes without a creator, for
+  example for Black Friday. They work like a creator code (checking while you type,
+  redeeming, a discount on the first year), but without a creator, without commission
+  and without following. A campaign is either only for accounts without an earlier
+  purchase (then after the free month) or for everyone: if your subscription has
+  expired, you pay the campaign price without a free month; if you have a monthly or
+  quarterly subscription, you switch to the annual one (on iPhone Apple makes the
+  switch, on Android right away, Google Play credits the remaining time). For this,
+  our server checks which subscription your account has when you redeem, and stores
+  with the assignment whether you were new, returning or on a monthly or quarterly
+  plan. On Android the app reads your running subscription from Google Play on the
+  device for the switch. We store the same information as above, without a commission
+  booking. For the campaign we store its name, code, discount, period, platforms,
+  audience and an internal note. A campaign code only works within its period. If you do not buy by the end of
+  the campaign, you can redeem a different code afterwards; we then record the old
+  assignment with your account ID, the campaign, the platform and the times of
+  redeeming and replacing, only to evaluate the campaign as a total, and delete the
+  record after 180 days, immediately with your account. Evaluation is only as totals
+  per campaign. Legal basis as above.</p>
+  <p><b>What the app sends when checking.</b> When checking and redeeming a code, the
+  app tells our server its version, on the iPhone the currency and base price of the
+  annual subscription from the App Store and whether Apple offers you the free month,
+  and on Android which offers for codes Google Play makes to your Google account and
+  whether the app can switch a subscription. This way our server only accepts a code if this
+  app on this device can buy it at the price shown. If this information is missing
+  (older app), it infers the platform from the technical identifier of the request
+  (user agent). None of this is stored. Legal basis: Art. 6(1)(f) GDPR; our legitimate
+  interest is not to show a price that the purchase then does not use.</p>
+  <p>You can object to the processing in this section that is based on Art. 6(1)(f)
+  GDPR (Art. 21 GDPR). You object to the follow by unfollowing. Otherwise write to us
+  at <a href="mailto:support@fin-tracker.de">support@fin-tracker.de</a>; this is not
+  possible in the app. We then delete your assignment to the creator: they receive no
+  commission for a payment after that, we keep a commission already booked for the
+  settlement (see &ldquo;Retention&rdquo;), and without an assignment you can no
+  longer redeem the discount.</p>
 </section>
 
 <section id="s10">
@@ -1177,6 +1831,39 @@
   the type and version of the client. The purpose is providing the service, defending
   against attacks and analysing errors. Legal basis: Art. 6(1)(f) GDPR. Server logs
   are deleted automatically by our hosting provider after seven days at the latest.</p>
+
+  <!-- Feedback form V2: server 203 and 204, Edge Functions rueckmeldung and rueckmeldung-aufraeumen, as of 01.12.2026. Keep in line with datenschutz.html (#feedback). -->
+  <h3 id="feedback">Feedback from the app</h3>
+  <p>Under &ldquo;Feedback&rdquo; in the app you can write to us about anything you
+  notice. Only your text is required. You can skip or leave out everything else.</p>
+  <dl class="feld">
+    <dt>Data</dt><dd>Your text; if you give them, a rating from 1 to 5 and a topic (bug,
+    idea, subscription and purchase, other); up to three screenshots that you choose
+    yourself; if you switch on sending device info, app version, system, device model,
+    language and, where available, a technical note from the app for diagnosis. Your
+    account ID is always included, and we store the time.</dd>
+    <dt>Purpose</dt><dd>Reading your feedback, reproducing and fixing bugs, replying to
+    you and improving fin</dd>
+    <dt>Basis</dt><dd>Art. 6(1)(f) GDPR; our legitimate interest is finding bugs and making
+    fin better. If we reply to you, Art. 6(1)(b) GDPR. If a screenshot shows health
+    data, Art. 9(2)(a) GDPR: you decide yourself whether to send a screenshot and
+    which one.</dd>
+    <dt>Retention</dt><dd>We delete screenshots after 90 days, or earlier if you delete
+    your account. Text, rating, topic and device info remain stored; with your account
+    they lose their link to you (see <a href="#s13">Section 20</a>).</dd>
+  </dl>
+  <p><b>Screenshots.</b> Before sending, the app saves each screenshot anew as a JPEG
+  (longest side at most 1280 pixels), without location data or other image metadata.
+  We keep it in non-public storage at Supabase in the EU; only we can access it, other
+  users never. Only choose screenshots you want us to see. If one shows your weight,
+  your meals or your training, we use that only to handle your feedback.</p>
+  <p><b>Notification.</b> For each piece of feedback our team receives an email via
+  Resend (see <a href="#s12">Section 19</a>). It contains the text, rating, topic,
+  device info and your account ID. We do not send the screenshots themselves, only
+  links to them that expire after 7 days.</p>
+  <p>Feedback is voluntary. If you would like us to delete a piece of feedback or its
+  screenshots sooner, just send a message to
+  <a href="mailto:support@fin-tracker.de">support@fin-tracker.de</a>.</p>
 </section>
 
 <section id="s11">
@@ -1202,7 +1889,8 @@
   opens in your browser; fin does not transmit any data to the shop. If you copy a code,
   this happens on your device. If you buy with such a code or through such a link, the
   creator may receive a commission from the brand; this does not make the price any
-  higher for you.</p>
+  higher for you. The creator code for fin Pro that you enter on the purchase page is
+  separate from this (see <a href="#creator-code">Section 14</a>).</p>
 </section>
 
 <!-- Giveaway: running since 4 October 2026; upload giveaway.html as well. -->
@@ -1266,36 +1954,49 @@
         </tr>
         <tr>
           <td>Apple Maps (Apple Inc.)</td>
-          <td>On iPhone: map of a session and live map during a GPS run</td>
+          <td>On iPhone: map of a session, live map during a GPS run and the Community
+            map</td>
           <td>only the map section around the route or the section shown on the live
-            map (when it follows you, the area around your location), directly from
-            your device; fin does not send coordinates or waypoints. See
-            <a href="#s6">Section 8</a>
-            and <a href="#s4">Section 4</a></td>
+            map (when it follows you, the area around your location) or on the
+            Community map, directly from your device; fin does not send coordinates or
+            waypoints. See <a href="#s6">Section 8</a>, <a href="#s4">Section 4</a>
+            and <a href="#community">Section 11</a></td>
         </tr>
         <tr>
           <td>OpenFreeMap (tiles.openfreemap.org)</td>
           <td>Android only: map of a session (taken over from Health Connect or recorded
-            with GPS) and live map during a GPS run</td>
+            with GPS), live map during a GPS run and the Community map</td>
           <td>Map tiles for the section around the route or the section shown on the
-            live map (when it follows you, the area around your location) and your
-            device&rsquo;s IP address, directly from your device; no coordinates, no
-            waypoints, no sign-in, no cookies. Legal basis: Art. 6(1)(f) GDPR; our
-            legitimate interest is showing you the map of your session; for the live
-            map Art. 6(1)(b) GDPR. See <a href="#s6b">Section 9</a> and
-            <a href="#s4">Section 4</a></td>
+            live map (when it follows you, the area around your location) or on the
+            Community map, and your device&rsquo;s IP address, directly from your
+            device; no coordinates, no waypoints, no sign-in, no cookies. Legal basis:
+            Art. 6(1)(f) GDPR; our legitimate interest is showing you the map of your
+            session; for the live map and the Community map Art. 6(1)(b) GDPR. See
+            <a href="#s6b">Section 9</a>, <a href="#s4">Section 4</a> and
+            <a href="#community">Section 11</a></td>
+        </tr>
+        <tr>
+          <td>Your device&rsquo;s address service (iPhone: Apple Inc.; Android: the system
+            geocoder, usually Google)</td>
+          <td>only when you search for an address while adding a place in Community</td>
+          <td>The typed text and a rough area around the map centre (rounded to about 11 km),
+            directly from your device; no precise location, no fin identifier, and we do not store the address. Legal
+            basis: Art. 6(1)(b) GDPR. See <a href="#community">Section 11</a></td>
         </tr>
         <tr>
           <td>OpenAI Ireland Ltd. (processing in the USA)</td>
-          <td>after AI consent; without reference to any account, also the names of
-            foods that several accounts have created themselves</td>
+          <td>after AI consent (food and fin Skill separately); without reference to
+            any account, also the names of foods that several accounts have created
+            themselves</td>
           <td>see <a href="#ki">Section 7</a> and <a href="#s5b">Section 6</a></td>
         </tr>
         <tr>
           <td>Resend (USA)</td>
           <td>Account and feedback emails</td>
           <td>Email address and email content; for feedback from the app, additionally
-            your text, your account ID, app version and device. Processing on our behalf
+            your text, rating and topic, your account ID and, if you send it, the device
+            info. We do not send screenshots, the email only contains links to them that
+            expire after 7 days. Processing on our behalf
             under Art. 28 GDPR; transfer to the USA based on the EU-US Data Privacy
             Framework and the European Commission&rsquo;s standard contractual clauses
             (Art. 46(2)(c) GDPR) in the data processing agreement</td>
@@ -1346,6 +2047,13 @@
             whether its calls succeed. Directly from your device; the image and
             recognised text stay on the device. Legal basis: Art. 6(1)(f) GDPR; see
             below</td>
+        </tr>
+        <tr>
+          <td>Creators in the creator code programme</td>
+          <td>only if you redeem their creator code</td>
+          <td>your follow or follow request with username and profile picture, as with any
+            follow; with the payout only the total of their commission, never who bought.
+            See <a href="#creator-code">Section 14</a></td>
         </tr>
       </tbody>
     </table>
@@ -1399,22 +2107,36 @@
   <p>The following is removed: account data, username, profile picture, bio, sex and
   date of birth, all training data and training plans, body weight data, your nutrition
   diary (meals, water, recipes and your own meals, calorie target), the reported
-  names of foods you created yourself, following relationships and pending follow requests, your entries in the feed, your comments
+  names of foods you created yourself, your reports of unknown barcodes, following relationships and pending follow requests, your entries in the feed, your comments
   and reactions, the display of your ongoing workout, your rest day requests and votes,
   your shout-outs, recipes you have sent to friends or received from them, your
+  recipes on profile, your memberships in Community groups with your messages, meetups, joins and invites, your main
+  gym, places you added that have no group, your
   notifications and the device tokens for them, the time you last
   opened fin, reports and
-  blocks you have submitted, your invitations and your referral reward status, your
-  gym with its name, equipment, areas and your people, your creator profile with cover image, playlist artwork and published plans, your connected
+  blocks you have submitted, the people you dismissed from suggestions, your invitations and your referral reward status, your
+  gym with its name, areas, equipment, floor space and your people, what the app stores for your profile (streak, records, highlights), your creator profile with cover image, playlist artwork and published plans, your connected
   apps with their keys and everything that came from them, and your
   purchase data (subscription status and history, purchase identifier, visits to the
-  purchase page). Plans that others have adopted from your creator profile, and recipes
-  that friends have saved to their recipes, remain as copies in their accounts (see
-  <a href="#s7">Section 11</a>).</p>
+  purchase page, your assignment to a creator code and rejected redemption attempts).
+  Plans that others have adopted from your creator profile, and recipes
+  that friends have saved to their recipes or others have copied from your profile,
+  remain as copies in their accounts (see
+  <a href="#s7">Section 11</a>). Groups you founded pass to the member who has been in
+  the longest, and places you added that have a group remain without any link to
+  your account (see <a href="#community">Section 11</a>).</p>
   <p>In our database, deletion is immediate: all associated records are deleted in the
-  same transaction. The only exceptions are feedback you have sent us from the app,
-  error messages about failed purchases and offer codes we have assigned to you: these
-  are retained but lose their link to your account. Backups, where they exist, are
+  same transaction. The exceptions are feedback you have sent us from the app,
+  error messages and log entries about purchases, offer codes we have assigned to you
+  and gifts from the Christmas campaign (see <a href="#christmas">Section 11</a>): these
+  are retained but lose their link to your account. Screenshots you attached to a
+  piece of feedback are not retained: with your account we detach them from the
+  feedback, and a daily run removes the files from our storage, usually within a day
+  (see <a href="#feedback">Feedback from the app</a>). Commission and deduction bookings
+  for a creator code remain with your account&rsquo;s former ID as proof for the
+  settlement. If you are a creator in our creator code programme, your details there
+  are kept for the settlement (both see <a href="#creator-code">Section 14</a>).
+  Backups, where they exist, are
   overwritten after seven days at the latest.</p>
   <p>We do not keep an address book at our email service provider Resend; your address only appears there in the delivery logs of individual emails.
   If you have connected apps such as WHOOP, Polar or Strava, fin disconnects them when
