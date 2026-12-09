@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Orte in fin: Herkunft und Lizenz des OpenStreetMap-Auszugs für die Community
+  (01.11.2026, Vertrag store/COMMUNITY-BAU.md 6.1 bis 6.3, 6.7 und 12.3).
+  Verlinkt aus der App („Woher die Daten kommen“, Eintrag osm, klein
+  fin-tracker.de/orte.html), aus datenschutz.html#community und privacy.html.
+  ODbL 1.0: §4.3 Hinweis (hier und in der App), §4.4 der Auszug selbst unter
+  ODbL, §4.6 die Methode offen (Abschnitt 3 unten und store/ORTE-OSM.md).
+  OFFEN: Den Stand unten an orte-stand.js angleichen, sobald orte-bauen.mjs
+  gelaufen ist. Fallen beim Abzug die Sporthallen ohne Sportangabe heraus
+  (6.2, Paket zu groß), den Punkt dazu in Abschnitt 2 streichen.
+  OFFEN (05.11.2026): Die Fassung mit den neuen Klauseln des Nachtrags
+  (Abschnitt 2 und Stand „ergänzt am …“) steht in Commit 9868db6b auf dem
+  Zweig community-suche-daten. Erst übernehmen und hochladen, wenn
+  `orte-bauen.mjs --nachtrag` gelaufen ist und die Daten im Paket liegen.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orte in fin · fin</title>
+<meta name="description" content="Woher die Gyms und Sportorte in der Community von fin kommen: ein Auszug aus OpenStreetMap unter der Open Database License.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="fortschritt" role="presentation"></div>
+
+<div class="wrap">
+
+<header>
+  <div class="marke">fin <span>Orte</span></div>
+  <h1>Woher die<br>Orte kommen</h1>
+  <p class="stand">Stand des Auszugs: <b>01.11.2026</b></p>
+</header>
+
+<main>
+
+<section id="s1">
+  <h2>Quelle</h2>
+  <p>Die Gyms und Sportorte in der Community von fin stammen aus OpenStreetMap. Kartendaten <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">© OpenStreetMap-Mitwirkende</a>, verfügbar unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer">Open Database License 1.0</a> (ODbL).</p>
+  <p>Den Hinweis „© OpenStreetMap“ zeigt fin an der Karte und in jeder Liste mit Orten. Die Karte selbst zeichnet auf dem iPhone Apple Karten, unter Android OpenFreeMap mit Kartendaten von OpenMapTiles und OpenStreetMap.</p>
+  <p>Fehlt ein Ort oder stimmt etwas nicht, kannst du es direkt bei <a href="https://www.openstreetmap.org" rel="noreferrer">OpenStreetMap</a> berichtigen. Mit dem nächsten Auszug kommt es in fin.</p>
+</section>
+
+<section id="s2">
+  <h2>Was ausgewählt wird</h2>
+  <p>Aus OpenStreetMap nimmt fin nur Einträge mit Namen in Deutschland, Österreich und der Schweiz:</p>
+  <ul class="punkte">
+    <li>Fitnessstudios</li>
+    <li>Sportzentren und Sporthallen mit Fitness, Kraftsport, CrossFit, Padel, Tennis, Squash, Badminton, Klettern und Bouldern oder Kampfsport</li>
+    <li>Sporthallen ohne Angabe einer Sportart</li>
+    <li>Dojos</li>
+    <li>Sportvereine für Padel, Tennis, Squash, Badminton und Klettern</li>
+    <li>Laufbahnen und Stadien für Laufen und Leichtathletik</li>
+    <li>Städte, Orte und Stadtteile, nur als Gegenden für die Suche</li>
+  </ul>
+  <p>Weggelassen werden private oder gesperrte Orte, stillgelegte und aufgegebene, Sporthallen von Schulen und Kitas ohne Sportangabe, Kletterfelsen und Routen in der Natur, Namen mit weniger als zwei Zeichen und alles außerhalb von Deutschland, Österreich und der Schweiz.</p>
+  <p>Jeder Ort bekommt eine Sportart, die zuerst passende in dieser Reihenfolge: Padel, Squash, Badminton, Tennis, Bouldern, Kampfsport, Gym, Laufen, sonst Sporthalle. Trägt ein Ort mehrere, behält fin sie alle. Gleiche Namen im Abstand von höchstens 80 m werden ein Ort. Ortsteil und Stadt kommen aus der Adresse des Eintrags, sonst vom nächsten Stadtteil in höchstens 3 km bzw. von der nächsten Stadt in höchstens 15 km.</p>
+</section>
+
+<section id="s3">
+  <h2>Format</h2>
+  <p>Der Auszug liegt in der App als Dateien im Format JSON, geteilt in Kacheln von einem Grad Breite und Länge. fin lädt eine Kachel erst, wenn die Karte sie zeigt. Je Ort stehen darin:</p>
+  <ul class="punkte">
+    <li>die Kennung aus OpenStreetMap mit Art und Nummer (zum Beispiel w123456789)</li>
+    <li>Name, Sportarten, Lage auf etwa einen Meter, Straße mit Hausnummer, soweit eingetragen, Ortsteil, Stadt und Land</li>
+  </ul>
+  <p>Dazu kommen ein Verzeichnis für die Suche mit Name, Sportarten, Straße, Ortsteil und Stadt jedes Orts und die Liste der Gegenden mit Name, Stadt, Lage und Land. Jede Datei nennt den Stand und die Quelle. Gesucht wird darin nur auf dem Gerät.</p>
+  <p>Abfragen, Filter und Format stehen im Einzelnen in der Beschreibung des Abzugs, die wir mit dem Auszug herausgeben.</p>
+</section>
+
+<section id="s4">
+  <h2>Lizenz des Auszugs</h2>
+  <p>Der Auszug ist eine bearbeitete Fassung der Datenbank von OpenStreetMap und steht selbst unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer">Open Database License 1.0</a>. Du darfst ihn unter denselben Bedingungen nutzen, bearbeiten und weitergeben.</p>
+  <p>Gründet jemand an einem Ort aus dem Auszug eine Gruppe, legt fin Name, Sportart, Adresse und Lage dieses Orts aus dem Auszug auf unserem Server ab. Auch diese Kopien gehören zum Auszug und stehen unter der ODbL.</p>
+  <p>Nicht Teil des Auszugs sind Orte, die Nutzerinnen und Nutzer in fin selbst anlegen, und Gruppen, Nachrichten und Treffen. Sie stammen nicht aus OpenStreetMap und liegen getrennt davon.</p>
+</section>
+
+<section id="s5">
+  <h2>Den Auszug bekommen</h2>
+  <p>Den Auszug in der Form, in der er in der App liegt, und die Beschreibung, wie er entsteht, schicken wir dir kostenlos auf Anfrage an <a href="mailto:support@fin-tracker.de">support@fin-tracker.de</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <nav>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="support.html">Support</a>
+  </nav>
+  <p>fin ist ein Produkt von gymmittim · Tim Bodon, Ahaus</p>
+</footer>
+
+</div>
+
+<script src="fortschritt.js"></script>
+
+</body>
+</html>
