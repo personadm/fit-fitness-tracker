@@ -17,7 +17,7 @@
 <header>
   <div class="marke">fin <span>Privacy</span></div>
   <h1>Your data<br>is yours</h1>
-  <p class="stand">Version: <b>9 December 2026</b> · Applies to the fin app on iPhone and Android and the web version</p>
+  <p class="stand">Version: <b>20 December 2026</b> · Applies to the fin app on iPhone and Android and the web version</p>
 
   <div class="merk">
     <p><b>This is a translation for your convenience.</b> The legally binding version
@@ -37,6 +37,7 @@
       <li>If you connect WHOOP, Polar, Garmin, COROS or Suunto, your values from there are stored on our servers in the EU. Only you see sleep and recovery; workouts from there only appear in the feed if you share them.</li>
       <li>The app lock for workouts checks which app is open on your device only. We do not learn your apps or your choice.</li>
       <li>fin only uses your location for a GPS run that you start yourself and for the map in Community. Route and location stay on your device; only numbers such as distance and times are saved with your account.</li>
+      <li>fin only finds friends through your contacts if you allow it. All we receive for this are check values of the email addresses, and we store none of them. You are only findable by your own email if you switch this on yourself.</li>
       <li>fin takes over runs, rides and swims from other apps automatically. You can switch this off. They only appear in the feed if you share them yourself.</li>
       <li>You can switch off notifications at any time in your device&rsquo;s settings, and reminders individually in fin. We only send offers from fin as push notifications if you switch this on yourself in the app.</li>
       <li>You buy fin Pro through the App Store or Google Play. We do not see your payment details. If you redeem a creator code, you automatically follow the creator (if their profile is private, a request goes to them). If you then pay for fin Pro, they receive a commission from us; we do not tell them who paid.</li>
@@ -103,6 +104,21 @@
   <a href="#s6">Section 8</a> and <a href="#s6b">Section 9</a>. Values from connected
   apps such as WHOOP or Polar are stored with your account
   (<a href="#verbundene-apps">Section 10</a>).</p>
+  <p><b>Cache on the device:</b> So that screens open faster, the app keeps a cache
+  on your device of at most 1 GB in total. It holds data the app can reload or
+  recreate at any time (images, on Android map tiles, prepared views) and, for a
+  short time, files you share or export and, on Android, photos you take with the
+  camera in the app (for example for your profile picture or a workout plan from
+  a photo). Nothing from the cache itself is sent to us and none of it goes into
+  device backups; what you deliberately upload, such as your profile picture or a
+  photo for a workout plan, reaches us only through that feature.
+  fin deletes files for sharing and exporting and camera photos that are older
+  than one day when the app next starts, or at the latest the next time you
+  leave the app. You can clear it at any time under Settings &rarr; Storage &rarr;
+  &ldquo;Clear cache&rdquo;; when you sign out, switch accounts or delete your
+  account, fin clears it completely (legal basis: Section 25(2) no. 2 TDDDG; for the
+  processing Art. 6(1)(b) GDPR, for health data in conjunction with Art. 9(2)(a)
+  GDPR).</p>
   <div class="merk">
     <p>We do not show ads from ad networks, we do not track for advertising purposes,
     and we do not sell data. In your profile we link to partners, and creators can
@@ -922,7 +938,8 @@
   group. For athletes it also shows their number of followers and how many people
   you follow already follow them. fin does not use your main gym, your location,
   your workouts or the contacts on your device for this. People suggested to you
-  are not told.</p>
+  are not told. Matching with your contacts is described under
+  <a href="#contacts">&ldquo;Finding friends through your contacts&rdquo;</a>.</p>
   <p><b>Who is suggested:</b> private profiles too, with picture, name and username
   as in search. Never included are you yourself, accounts you follow or have sent a
   request to, accounts you have blocked or who have blocked you, and anyone you
@@ -938,6 +955,86 @@
   fin remembers this for 30 days with your app data so that it is gone on all your
   devices. Legal basis: Art. 6(1)(b) GDPR, and for the age limit Art. 6(1)(f) GDPR;
   our legitimate interest is that younger people are not suggested to strangers.</p>
+
+  <!-- Finding friends through your contacts (no. 9): server 229 (app/supabase/abfragen/229-folgen-kontakte.sql, RPC kontakte_abgleich, table kontakte_abgleich_zaehler without hashes), app app/src/kontakte.js (mailNormal, mailHash, KONTAKTE_MAX 2000, ab16Bekannt) and app/src/kern/sicht/kontakte.js (kontakteDran: once per account, flag fragen.kontakte, only after the Friends page was explained; matches only transient in s.kontakte), native KontaktePlugin.swift and KontaktePlugin.java (names and email addresses only, SHA-256 on the device), as of 10 December 2026. Keep in line with datenschutz.html (#kontakte); if 229 changes the age limit of 16, the 2 matches per day, the confirmed address and 24 hours account age, the 2,000 values or the 7 days of the counter, if the device reads more than names and email addresses, or if a second way to match is added (e.g. in settings), update here too. UI labels below are the planned English texts (the app shows German until the collected translation): "Continue", "Invite", "Not on fin yet", "Find friends", "Findable by my email"; adjust if the translation differs. -->
+  <h3 id="contacts">Finding friends through your contacts</h3>
+  <p>Once, fin asks you on the Friends page whether you want to find friends through
+  your contacts: at the earliest the first time you open it after the page has been
+  explained, only in the app on iPhone or Android, and only if you are at least 16
+  according to the date or year of birth from setup (with only a year, the youngest
+  possible age counts), your sign-in address is confirmed and your account is at least
+  one day old. Without an age, fin does not ask. First fin shows its own page explaining what happens. If you tap
+  &ldquo;Continue&rdquo; there, your device asks whether fin may access your contacts.
+  On iPhone you can also share only selected contacts. If you decline or go back, fin
+  does not ask again.</p>
+  <p><b>What happens:</b> Right after you allow it, your device reads the names and
+  email addresses of the shared contacts once, no phone numbers and nothing else,
+  never in the background. It writes each email address in a uniform way (no spaces
+  at the edges, letters A to Z in lower case) and calculates a check value from it
+  with SHA-256. Invalid addresses and Apple relay addresses are left out. Only these check values go to our server at Supabase (EU),
+  at most 2,000. Names and addresses do not leave your device. A check value is
+  pseudonymisation, not anonymisation: anyone who already knows an address can
+  recalculate its check value. We therefore treat the check values like the addresses
+  themselves.</p>
+  <p><b>Matching:</b> Our server compares the check values only with those of users
+  who have switched on &ldquo;Findable by my email&rdquo; (see <a href="#findable">below</a>)
+  and sends you the matches: username, profile picture, whether the profile is private
+  and whether you already follow each other. The app then loads the display name as in
+  search. Never included are you yourself, accounts under 16 or without an age, and
+  accounts you have blocked or who have blocked you. Contacts without a match appear
+  under &ldquo;Not on fin yet&rdquo; with the name from your device; this list is
+  created on your device only.</p>
+  <p><b>What we store:</b> Nothing from your contacts. We do not store the check values
+  and do not write them to any log; after the response they are gone. The app keeps
+  the matches only while the sheet is open. To prevent abuse, we count per account and
+  day how often matching was used (at most twice), without any content. We delete
+  this counter after about a week and with your account.</p>
+  <p><b>Nobody is notified:</b> People in your contacts learn nothing about the
+  matching, matches included. fin does not write to anyone in your contacts and does
+  not invite anyone on its own. If you tap &ldquo;Invite&rdquo; next to someone, your
+  device&rsquo;s share menu opens; you decide there what you send and to whom.</p>
+  <p><b>Legal basis:</b> For access to the contacts on your device and the matching,
+  your consent (Section 25(1) TDDDG, Art. 6(1)(a) GDPR). You give it with
+  &ldquo;Continue&rdquo; and by allowing access in your device&rsquo;s prompt. For the
+  check values of the people in your contacts, Art. 6(1)(f) GDPR; our legitimate
+  interest is that you find friends who want to be found themselves. Only check values
+  reach us for this, only for this one matching, and we store none of them. We cannot
+  inform these people ourselves because we know nothing about them after the matching
+  (Art. 14(5)(b) GDPR); that is why it is stated here.</p>
+  <p><b>Withdrawal:</b> You can revoke access at any time: on iPhone under Settings
+  &rarr; Privacy &amp; Security &rarr; Contacts &rarr; fin, on Android in fin&rsquo;s
+  app info under Permissions &rarr; Contacts. Because we store nothing from your
+  contacts, there is nothing left to delete on our side. Withdrawal does not affect the
+  lawfulness of processing carried out before.</p>
+
+  <!-- Findable by my email (no. 9): server 229 (table kontakte_findbar with mail_hash and an_seit, only while the toggle is on; RPCs kontakte_findbar_setzen and kontakte_stand; trigger kontakte_mail_neu on auth.users), app: toggle under Account & Settings → Who sees what (app/src/seiten/einstellungen.jsx, app/src/kern/ansichten/einstellungen.js findbar) and in the "Find friends" sheet (app/src/seiten/kontakte.jsx), as of 10 December 2026. Keep in line with datenschutz.html (#findbar); if 229 changes the age limit of 16, the exception for Apple relay addresses, the need for a confirmed address or what a match receives, update here too. -->
+  <h3 id="findable">Findable by your email</h3>
+  <p>With the &ldquo;Findable by my email&rdquo; toggle you allow others to find you
+  through their contacts if they have saved your sign-in email address. It is off by
+  default. You find it under <em>Account &amp; Settings &rarr; Who sees what</em> and,
+  after matching, in the &ldquo;Find friends&rdquo; sheet. You can use matching without
+  being findable yourself.</p>
+  <p>You can only switch it on if you are at least 16 according to the date or year of
+  birth from setup and your sign-in address is confirmed. It does not work with an
+  Apple relay address (&ldquo;Hide My Email&rdquo;), because such an address is in
+  nobody&rsquo;s address book.</p>
+  <p><b>What we store:</b> While the toggle is on, the SHA-256 check value of your
+  sign-in address, written in the uniform way described above, and since when the
+  toggle has been on. If you change your sign-in address, we recalculate the check
+  value; if the new address is not confirmed or is an Apple relay address, we switch
+  findability off. If you switch it off or delete your account, we delete both right
+  away.</p>
+  <p><b>Who can find you this way:</b> anyone who knows your sign-in address and runs a
+  matching can learn that it belongs to your fin account. Usually these are people who
+  have you in their contacts; we cannot check whether an address really comes from an
+  address book. Only signed-in users aged 16 or over with a confirmed address can run a
+  matching, at most twice a day, never people you have blocked or who have blocked you. They see you as a match with username,
+  display name and profile picture as in search, plus whether your profile is private
+  and whether you follow each other. This tells them that this address belongs to your
+  fin account. fin never shows the address itself to anyone. fin does not tell you that
+  someone found you; if they follow you, you get the usual notification.</p>
+  <p>Legal basis: your consent (Art. 6(1)(a) GDPR) by switching it on. You withdraw it
+  at any time with the same toggle.</p>
 
   <h3>Feed</h3>
   <p>People who follow you see your completed sessions unless you set visibility to
@@ -1008,8 +1105,9 @@
   follow a private profile only see its picture, name, username, bio and the number of
   followers and accounts followed. Your sessions themselves are still only visible to
   people who follow you (see &ldquo;Feed&rdquo;). People you have blocked or who have
-  blocked you are excluded. On another person&rsquo;s profile, fin also shows you up to
-  three accounts you follow that follow them too (&ldquo;Followed by&rdquo;).</p>
+  blocked you are excluded. On another person&rsquo;s profile, fin also shows you
+  whether they follow you (&ldquo;Follows you&rdquo;) and up to three accounts you
+  follow that follow them too (&ldquo;Followed by&rdquo;).</p>
   <p>If &ldquo;Who sees what&rdquo; is set to &ldquo;Only me&rdquo;, nobody but you
   sees your streak and records, and the app no longer stores them. The app also does
   not store records from a session whose exercises you have hidden or which you have
@@ -1080,9 +1178,23 @@
   <p>Legal basis: Art. 6(1)(b) GDPR. We delete read notifications after 90 days.</p>
 
   <h3>Training partners</h3>
-  <p>You can add others to a session as training partners. The link between the
-  accounts is stored and shown in the session. Legal basis: Art. 6(1)(b) GDPR, and
-  with regard to the health-related aspects Art. 9(2)(a) GDPR.</p>
+  <!-- Training partners: server 347 (app/supabase/abfragen/347-gemeinsam-trainiert.sql: training_markierung, training_markierung_log, activity.gruppe, payload.mit), app app/src/kern/aktionen/gemeinsam.js (ABZUG_FELDER, eintragAbzug), as of 20.12.2026. Keep this and datenschutz.html (Trainingspartner) the same. -->
+  <p id="partners">You can tag people you follow as training partners on a session in your
+  history. The tag is shown in the session. A copy of the session also goes to our
+  server (Supabase, EU): type, name, start and duration, for strength training the
+  exercises with sets, reps and weights, for Hyrox and strength endurance the format,
+  rounds, exercises and times, for cardio the discipline, distance and incline. Notes,
+  calories, routes and identifiers from Apple Health, Health Connect, Strava or your
+  watch are not included. The tagged person gets a notification with your name and the
+  name of the session (see <a href="#s9">Section 13</a>) and can add the session to
+  their history or decline. If they add it, their name, username and profile picture
+  appear on your post in the feed, the feed shows your posts as one card, and you get
+  a notification. We keep the copy until the person adds or declines it, you remove the
+  tag, one of you blocks the other or one of the two accounts is deleted. For the
+  limit of 50 tags per day we store when you tagged someone, without recipient or
+  content, and delete this at your next tag once it is older than two days, at the
+  latest with your account. Legal basis: Art. 6(1)(b) GDPR, and with regard to the
+  health-related aspects Art. 9(2)(a) GDPR.</p>
 
   <h3>Ongoing workout</h3>
   <p>While you are training, the top of your followers&rsquo; feed shows that you are
@@ -1091,6 +1203,8 @@
   which set of how many sets of this exercise and, during a rest between
   sets, when it ends. For this we store a row with these details; when you finish the workout, we delete it. Your
   followers can cheer you on once while you train (see <a href="#s9">Section 13</a>).
+  With fin Pro, up to three of these a day can be a Superpush that arrives highlighted;
+  for this we store with the cheer the day it counts for.
   When you start a workout, your followers also get a notification with your name, at
   most one in three hours, unless they have switched this off in fin under
   <em>Account &amp; Settings &rarr; Notifications</em> with <em>Friends start a workout</em>.
@@ -1207,7 +1321,7 @@
   limit at your next invitation once they are older than 24 hours, and at the latest
   with your account.</p>
 
-  <!-- Community: server 151 (app/supabase/151_community.sql), contract store/COMMUNITY-BAU.md section 12, as of 01.11.2026, invites and &ldquo;who can post&rdquo; from 166 (app/supabase/166_community_einladen.sql) since 11.11.2026. Keep this and datenschutz.html (#community) the same; if a retention period in 151 changes (contract 4.7: messages 180 days, meetups 1 day, own places 30 days, limits 2 days), change it here too. -->
+  <!-- Community: server 151 (app/supabase/151_community.sql), contract store/COMMUNITY-BAU.md section 12, as of 01.11.2026, invites and &ldquo;who can post&rdquo; from 166 (app/supabase/166_community_einladen.sql) since 11.11.2026. Keep this and datenschutz.html (#community) the same; if a retention period in 151 changes (contract 4.7: messages 180 days, meetups 1 day, own places 30 days, limits 2 days), change it here too.  Pinning from 232 (app/supabase/232_community_fixieren.sql) and polls from 233 (app/supabase/233_community_umfragen.sql) in the text since 20.12.2026 (draft mockups/gruppenchat/datenschutz-entwurf.md): anonymous votes are kept with the account until the chat row is gone (no condensing after the end is built); if condensing comes, change the sentence &ldquo;Even in anonymous polls &hellip;&rdquo;. Threshold umfrage_min_stimmen (5) and limits (3 open, 10 per day) from community_stand; if they change, change them here too. -->
   <h3 id="community">Community</h3>
   <p>Under <em>Friends &rarr; Community</em> you find gyms and other sports venues in
   Germany, Austria and Switzerland on a map and in a list. Each place can have several
@@ -1229,6 +1343,54 @@
       message in the group. Otherwise we delete messages after 180 days. If you leave
       a group, your messages stay there until then; on request we delete them
       earlier.</li>
+    <li><b>Pinned messages.</b> The founder of a group and members with a creator
+      profile who may post there can pin a message at the top of the chat, at most
+      one per group; a new one replaces the old one. We store with the message when
+      and by whom it was pinned. All members of the group see the pinned message with
+      the username of the person who pinned it, including people who only read along
+      or join later. The chat also shows a quiet line such as &ldquo;&hellip; pinned a
+      message&rdquo;. There is no history of earlier pins. Pinning sends no push
+      notification and adds no counter. Anyone blocked
+      with the author of the message does not see the pin; anyone blocked with the
+      person who pinned it sees it without their name. This ends when the pin is
+      removed or replaced or the message is gone (deleted or after 180 days). If the
+      person who pinned it deletes their account, the pin stays without any link to
+      them.</li>
+    <li id="polls"><b>Polls.</b> Members with a creator profile who may post in a
+      group can start a poll there: a question (at most 120 characters) with 2 to 6
+      answers (at most 40 characters each), with one or several answers to choose,
+      ending after one day, three days or one week; it can be ended earlier. The
+      question appears as a message in the chat. Every member can vote, including
+      people who only read along; you can change or withdraw your vote until the
+      end. We store the poll with the account of the person who starts it, and
+      <b>each vote with your account</b> and the time, so that each person counts
+      once and sees their own choice again. The person starting the poll decides
+      whether it is anonymous (anonymous by default); this cannot be changed
+      afterwards. Right below the question, even before you vote, it says which
+      kind it is.
+      <br><b>Anonymous:</b> Nobody in the group sees who chose what, not even the
+      person who started the poll. Others only see how many people have voted and
+      the numbers per answer: while the poll is running only after voting yourself
+      (the person who started it also without voting) and only from five votes
+      on, after the end always. &ldquo;Anonymous&rdquo;
+      applies to the other members, not to us: even in anonymous polls your vote is
+      kept with your account on our side until the poll is deleted (see below). In
+      very small groups, or if someone knows who has just voted, individual votes
+      can still be inferred from the numbers.
+      <br><b>Not anonymous:</b> People who have voted themselves, the person who
+      started the poll and, after the end, all members see for each answer the
+      name, username and profile picture of the people who chose it. Everyone who is
+      in the group <b>or joins later</b> sees this for as long as the poll exists.
+      People you are blocked with (in either direction) and former members are not
+      shown, but they still count in the numbers.
+      <br>A poll has no push notification of its own; the question arrives like a
+      message in the bundled push about new messages, without its text. If the
+      person who started the poll or the founder deletes the message, we delete the
+      poll with all votes; otherwise after 180 days together with the message. If
+      the poll was reported, a copy of the question and answers stays as long as
+      the report (see &ldquo;Reporting and blocking&rdquo; below). If
+      you leave a group, your vote stays until then and still counts; your name is
+      no longer shown.</li>
     <li><b>Meetups.</b> A meetup has a day, a time, optionally a number of spots and a
       short text (at most 80 characters). The meeting point is always the
       group&rsquo;s place. We store the meetup with the person who suggests it, and
@@ -1310,28 +1472,34 @@
       <em>Account &amp; Settings &rarr; Notifications</em> with the <em>Meetups</em>
       and <em>Group chats</em> switches (see <a href="#s9">Section 13</a>).</li>
     <li><b>Protection.</b> As with comments, we check names of groups and places,
-      descriptions, meetups and messages for prohibited words, and also for phone
-      numbers, email addresses, links and messenger names. How often you write, create
-      groups, add places, join, suggest meetups, say you&rsquo;re in and report is
-      limited. For this we store when you did so, without content, and delete it after
+      descriptions, meetups and messages (including the question and answers of a
+      poll) for prohibited words, and also for phone numbers, email addresses, links
+      and messenger names. How often you write, create groups, add places, join,
+      suggest meetups, say you&rsquo;re in, start polls and report is limited (polls:
+      at most three open per group and ten new per day). For this we store when you did so, without content, and delete it after
       two days. You can report messages, groups and meetups (see &ldquo;Reporting and
       blocking&rdquo; below). If one of you blocks the other, you no longer see each
-      other&rsquo;s messages, meetups and joins, nor each other in the list of people;
+      other&rsquo;s messages, meetups and joins, each other&rsquo;s pins or each
+      other&rsquo;s names on polls that are not anonymous, nor each other in the list
+      of people;
       you still count in the numbers. The founder can remove members. Anyone who has
       been removed cannot join the group again; for this we store the group, the
       account and the time for as long as the group exists. In case of violations we
       can suspend an account from Community or pause Community for everyone. We store
       a suspension with its reason and time.</li>
     <li><b>Deleting your account.</b> With your account we delete your memberships,
-      messages, meetups and joins, invites from and to you, your main gym and places you added that have no
-      group. Groups you founded pass, with their name and description, to the member
+      messages (with the polls you started), your votes in polls, meetups and joins,
+      invites from and to you, your main gym and places you added that have no
+      group. If you pinned a message, the pin stays without any link to your
+      account. Groups you founded pass, with their name and description, to the member
       who has been in the longest; if nobody is left, we delete the group. Places you
       added that have a group remain without any link to your account for as long as
       there is a group there.</li>
   </ul>
   <div class="merk">
     <p>If you are in a group, the other members know that you do sport at that place.
-    If you say you&rsquo;re in for a meetup, they see when you are coming.</p>
+    If you say you&rsquo;re in for a meetup, they see when you are coming. If you vote
+    in a poll that is not anonymous, they see what you chose.</p>
   </div>
   <p>Legal basis: Art. 6(1)(b) GDPR. For access to your device&rsquo;s location
   Section 25(2) no. 2 TDDDG in conjunction with Art. 6(1)(b) GDPR, as for GPS runs,
@@ -1391,7 +1559,7 @@
 
   <h3>Reporting and blocking</h3>
   <p>You can report sessions, comments, recipes sent to you, recipes on a profile,
-  messages, groups and meetups in Community, and accounts, and block individual accounts.
+  messages (including polls), groups and meetups in Community, and accounts, and block individual accounts.
   For a report we process the identifier of the reported account, the reported
   content, your identifier, the reason given and the time; for a recipe on a profile
   also its identifier and name. For reports from Community
@@ -1456,8 +1624,8 @@
 
   <h3>Alerts about social events</h3>
   <p>For alerts about social events &ndash; new followers, follow requests, likes,
-  comments, cheers during an ongoing workout, friends starting a workout, recipes sent to you and invitations to a
-  weekly shop &ndash; fin uses a
+  comments, cheers during an ongoing workout, friends starting a workout, tags as a training partner, recipes sent to you,
+  invitations to a weekly shop and replies to your feedback &ndash; fin uses a
   push service:
   Apple&rsquo;s on iPhone, Google&rsquo;s Firebase Cloud Messaging on Android. The
   same applies to new meetups, people joining and messages in your Community groups,
@@ -1483,6 +1651,9 @@
   applicable, the name of the workout or recipe concerned. Messages from Community name
   the group instead and, where applicable, the person&rsquo;s username and the day and
   time of the meetup, never the text of a message (see <a href="#community">Community</a>).
+  For a new follower, the internal identifier of their account is also included, so
+  that the &ldquo;Follow back&rdquo; and &ldquo;View profile&rdquo; buttons on the
+  notification reach the right person.
   On iPhone, we transmit the token and
   the message for delivery to the <b>Apple Push Notification service</b> (Apple Inc.,
   One Apple Park Way, Cupertino, CA 95014, USA). Where data is transferred to the USA,
@@ -1494,7 +1665,7 @@
   Cloud Messaging</b>, a service of Google (Google Ireland Limited, Gordon House,
   Barrow Street, Dublin 4, Ireland). Along with the message go the kind of message and,
   where applicable, the internal identifier of the session, rest day request, sent
-  recipe, shared weekly shop, or group and meetup concerned, so that tapping
+  recipe, training partner tag, your feedback, shared weekly shop, or group and meetup concerned, so that tapping
   it opens the right place in the app.</p>
   <p>The token is only created once notifications are allowed for fin and you are
   signed in. Firebase then creates a random installation identifier on your device,
@@ -1862,6 +2033,9 @@
   Resend (see <a href="#s12">Section 19</a>). It contains the text, rating, topic,
   device info and your account ID. We do not send the screenshots themselves, only
   links to them that expire after 7 days.</p>
+  <p><b>Replies.</b> If we reply to your feedback, we store the reply and the time
+  with the feedback. You read it in fin under your notifications and get a push
+  notification with the start of the reply (see <a href="#s9">Section 13</a>).</p>
   <p>Feedback is voluntary. If you would like us to delete a piece of feedback or its
   screenshots sooner, just send a message to
   <a href="mailto:support@fin-tracker.de">support@fin-tracker.de</a>.</p>
@@ -2111,21 +2285,24 @@
   names of foods you created yourself, your reports of unknown barcodes, following relationships and pending follow requests, your entries in the feed, your comments
   and reactions, the display of your ongoing workout, your rest day requests and votes,
   your shout-outs, recipes you have sent to friends or received from them, your
-  recipes on profile, your memberships in Community groups with your messages, meetups, joins and invites, your main
+  recipes on profile, your memberships in Community groups with your messages, polls and votes in polls, meetups, joins and invites, your tags as a training partner, your main
   gym, places you added that have no group, your
   notifications and the device tokens for them, the time you last
   opened fin, reports and
-  blocks you have submitted, the people you dismissed from suggestions, your invitations and your referral reward status, your
+  blocks you have submitted, the people you dismissed from suggestions, the check value
+  of your sign-in address for &ldquo;Findable by my email&rdquo; and the daily counter
+  for contact matching, your invitations and your referral reward status, your
   gym with its name, areas, equipment, floor space and your people, what the app stores for your profile (streak, records, highlights), your creator profile with cover image, playlist artwork and published plans, your connected
   apps with their keys and everything that came from them, and your
   purchase data (subscription status and history, purchase identifier, visits to the
   purchase page, your assignment to a creator code and rejected redemption attempts).
-  Plans that others have adopted from your creator profile, and recipes
+  Plans that others have adopted from your creator profile, sessions your training
+  partners have added from your tag, and recipes
   that friends have saved to their recipes or others have copied from your profile,
   remain as copies in their accounts (see
   <a href="#s7">Section 11</a>). Groups you founded pass to the member who has been in
   the longest, and places you added that have a group remain without any link to
-  your account (see <a href="#community">Section 11</a>).</p>
+  your account, as does a pin you set in a group (see <a href="#community">Section 11</a>).</p>
   <p>In our database, deletion is immediate: all associated records are deleted in the
   same transaction. The exceptions are feedback you have sent us from the app,
   error messages and log entries about purchases, offer codes we have assigned to you
@@ -2153,12 +2330,18 @@
 
 <section id="s14">
   <h2>Minimum age</h2>
-  <p>fin is for people aged 13 and over. If you are under 16, your consent to the
-  processing of health data and to the AI features requires your parents&rsquo;
-  approval (Art. 8 GDPR); from the age of 16 you can give these consents yourself in
-  Germany.</p>
-  <p>When registering you confirm your age: on Android, that you are at least 13 years
-  old and, if you are under 16, that your parents agree; on iPhone and on the web, that you are at least 16 years old.</p>
+  <!-- Minimum age: app app/src/altersgrenze.js (ALTERSGRENZE 15), sign-up text app/src/seiten/anmelden.jsx and FinOnboarding/AnmeldeSeite.swift, server 113 + 115 (altersgrenze_stand grenze 15, new accounts only, block via banned_until, table altersgrenze_sperren), as of 20.12.2026. Keep this, datenschutz.html (#s14) and nutzungsbedingungen.html/terms.html (section 3) the same. -->
+  <p>fin is for people aged 15 and over. If you are under 18, you need the consent of
+  your parents or another person with parental responsibility. If you are under 16,
+  your consent to the processing of health data and to the AI features requires your
+  parents&rsquo; approval (Art. 8 GDPR); from the age of 16 you can give these consents
+  yourself in Germany.</p>
+  <p>When registering you confirm on iPhone, on Android and on the web that you are at
+  least 15 years old and, if you are under 18, that your parents agree. fin does not
+  let you enter a date of birth that would make you younger than 15. If the date of
+  birth of a new account still gives an age under 15, our server blocks the account
+  and stores the account identifier, the calculated age and the time. Legal basis:
+  Art. 6(1)(f) GDPR; our legitimate interest is enforcing the minimum age.</p>
   <p>If we become aware that an account is held by a person under 13, we will delete
   it.</p>
 </section>

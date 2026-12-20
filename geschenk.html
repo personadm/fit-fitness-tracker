@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Päckchen für dich · fin</title>
+<meta name="description" content="fin Pro geschenkt. fin laden, beim Registrieren den Code eintragen.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ein Päckchen für dich">
+<meta property="og:description" content="fin Pro geschenkt. fin laden und den Code beim Registrieren eintragen.">
+<link rel="stylesheet" href="style.css">
+<!--
+  Weihnachten (140, 23.10.2026). Hierhin fuehrt der persoenliche Link aus fin
+  (`weihnachten_schalter.link` + Code, z. B. geschenk.html?c=ALEX-7F2K). Die
+  Seite zeigt den Code, die beiden Stores und "In fin öffnen" (fin://geschenk,
+  derselbe Weg auf iOS und Android, `beiGeschenkAdresse` in src/native.js).
+  Eingeloest wird nur in fin beim Registrieren; diese Seite schickt nichts
+  an einen Server und setzt keine Cookies. Deutsch, sonst Englisch nach der
+  Sprache des Browsers. Hochladen auf fin-tracker.de neben datenschutz.html.
+  Ohne feste Monatszahl: Wie viel der Freund bekommt, ist ein Schalter auf dem
+  Server (`monate_freund`); die Zahl steht im Text, den fin beim Teilen mitgibt.
+-->
+<style>
+:root{--ink:#F5F3F4;--muted:#B1A7A6;--card:rgba(245,243,244,.06);--line:rgba(245,243,244,.14);--red:#E5383B}
+body{margin:0;background:radial-gradient(90% 55% at 50% 30%,#27326E,#121638 60%,#080A1C);color:var(--ink);min-height:100vh;
+  font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:440px;margin:0 auto;padding:40px 20px 56px;text-align:center}
+.mono{font:700 11px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.2em;color:#A9B2EA;text-transform:uppercase}
+h1{font-size:30px;line-height:1.1;margin:12px 0 6px;font-style:italic;font-weight:800;text-transform:uppercase}
+.satz{color:var(--muted);margin:0 0 26px}
+.code{display:inline-block;font:italic 800 34px/1 system-ui,sans-serif;letter-spacing:.04em;color:#17171A;background:#F6F3EC;
+  border-radius:14px;padding:16px 20px;box-shadow:inset 0 0 0 4px #E3DFD6,0 18px 40px rgba(0,0,0,.45)}
+.schritte{text-align:left;margin:28px 0 22px;padding:0;list-style:none;display:grid;gap:10px}
+.schritte li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.schritte b{color:#fff}
+.knopf{display:block;text-decoration:none;font-weight:700;border-radius:16px;padding:14px;margin-top:10px;color:#fff;
+  background:linear-gradient(135deg,#A4161A,#E5383B)}
+.neben{background:var(--card);border:1px solid var(--line)}
+.klein{font-size:12.5px;color:var(--muted);margin-top:22px}
+.weg{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mono" data-t="kopf">Weihnachten</div>
+  <h1 data-t="titel">Ein Päckchen für dich</h1>
+  <p class="satz" data-t="satz">fin Pro geschenkt. Ohne Abo, endet von selbst.</p>
+  <div id="mitcode">
+    <div class="code" id="code">FIN-0000</div>
+    <ol class="schritte">
+      <li data-t="s1"><b>1</b> · fin laden</li>
+      <li data-t="s2"><b>2</b> · Beim Registrieren den Code eintragen</li>
+      <li data-t="s3"><b>3</b> · Auspacken</li>
+    </ol>
+    <a class="knopf" id="oeffnen" href="fin://geschenk" data-t="oeffnen">In fin öffnen</a>
+  </div>
+  <a class="knopf neben" href="https://apps.apple.com/de/app/fin-fitnesstracker/id6797734161" data-t="ios">fin im App Store</a>
+  <a class="knopf neben" href="https://play.google.com/store/apps/details?id=de.gymmittim.trainingstracker" data-t="android">fin bei Google Play</a>
+  <p class="klein" data-t="nur">Nur für neue Konten.</p>
+</div>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var roh = String(p.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // Dieselbe Form wie `weihnachten_code_norm` (140) und `geschenkCodeNormal` (src/weihnachten.js).
+  var code = /^[A-Z]{2,6}[A-Z2-9]{4}$/.test(roh) ? roh.slice(0, -4) + '-' + roh.slice(-4) : null;
+  if (code) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('oeffnen').href = 'fin://geschenk?c=' + encodeURIComponent(code);
+  } else {
+    document.getElementById('mitcode').className = 'weg';
+  }
+  var de = /^de\b/i.test(navigator.language || 'de');
+  if (de) return;
+  document.documentElement.lang = 'en';
+  var EN = {
+    kopf: 'Christmas', titel: 'A gift for you', satz: 'fin Pro for you, as a gift. No subscription, ends by itself.',
+    s1: '<b>1</b> · Get fin', s2: '<b>2</b> · Enter the code when you sign up', s3: '<b>3</b> · Unwrap',
+    oeffnen: 'Open in fin', ios: 'fin on the App Store', android: 'fin on Google Play', nur: 'New accounts only.'
+  };
+  document.title = 'A gift for you · fin';
+  [].forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+    var t = EN[el.getAttribute('data-t')];
+    if (t) el.innerHTML = t;
+  });
+})();
+</script>
+</body>
+</html>
