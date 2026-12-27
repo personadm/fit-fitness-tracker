@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>fin · Neue Nutzer</title>
+<style>
+:root{--bg:#F2F0EF;--karte:#FBFAFA;--tinte:#111213;--leise:#6E6A69;--rot:#A81C1E;--gruen:#2F6B45;--linie:#E3DFDE}
+@media (prefers-color-scheme:dark){:root{--bg:#121213;--karte:#1C1C1E;--tinte:#F4F2F1;--leise:#A19C9A;--rot:#E5484D;--gruen:#5CC08A;--linie:#2C2C2E}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinte);font:400 17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px 60px}
+.kopf{display:flex;align-items:center;justify-content:space-between;color:var(--leise);font-size:15px}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--gruen)}.live i{width:9px;height:9px;border-radius:50%;background:currentColor;animation:puls 1.8s infinite}
+.live.aus{color:var(--rot)}.live.aus i{animation:none}@keyframes puls{50%{opacity:.3}}
+#heute{font-size:clamp(88px,28vw,168px);line-height:1;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:22px 0 4px}
+#heute.hoch{animation:hoch .5s ease-out}@keyframes hoch{0%{transform:translateY(8px);color:var(--gruen)}100%{transform:none}}
+.unter{margin:0 0 26px;color:var(--leise)}.unter b{color:var(--tinte);font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0;background:var(--karte);border:1px solid var(--linie);border-radius:18px;overflow:hidden}
+li{display:flex;justify-content:space-between;gap:14px;padding:13px 16px;border-top:1px solid var(--linie)}li:first-child{border-top:0}
+li span:first-child{font-weight:600;overflow-wrap:anywhere;min-width:0}li span:last-child{color:var(--leise);white-space:nowrap;font-variant-numeric:tabular-nums}
+li.neu{animation:neu 2.4s ease-out}@keyframes neu{0%{background:color-mix(in srgb,var(--gruen) 30%,transparent)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<div class="kopf"><span>Neue Nutzer heute</span><span class="live" id="live"><i></i><span id="stand">Live</span></span></div>
+<div id="heute">…</div><p class="unter"><b id="stunde">…</b> in der letzten Stunde</p><ul id="liste"></ul></main>
+<script>
+const URL_='https://feylbgjusxpvaxvcwssd.supabase.co/rest/v1/rpc/live_neue_nutzer',K='sb_publishable_w_-49Ukitcwh6mbRiP3jEw_6p9Vnja_',$=i=>document.getElementById(i);
+const code=location.hash.slice(1);let alt=null,bekannt=null,laeuft=false;
+const uhr=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/Berlin'});
+function stand(ok,text){$('live').classList.toggle('aus',!ok);$('stand').textContent=text}
+async function holen(){
+  if(laeuft||document.hidden)return;laeuft=true;
+  try{
+    const r=await fetch(URL_,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_schluessel:code}),signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw 0;const d=await r.json();
+    if(!d){stand(false,'Link stimmt nicht');$('heute').textContent='·';return}
+    if(alt!==d.heute){$('heute').textContent=d.heute.toLocaleString('de-DE');if(alt!==null){$('heute').classList.remove('hoch');void $('heute').offsetWidth;$('heute').classList.add('hoch')}alt=d.heute}
+    $('stunde').textContent=d.stunde.toLocaleString('de-DE');
+    const jetzt=new Set(d.liste.map(x=>x.t));
+    $('liste').replaceChildren(...d.liste.map(x=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+      a.textContent=x.h?'@'+x.h.replace(/^@/,''):'noch ohne Namen';b.textContent=uhr(x.t);if(bekannt&&!bekannt.has(x.t))li.className='neu';li.append(a,b);return li}));
+    bekannt=jetzt;stand(true,'Live');
+  }catch(e){stand(false,'Keine Verbindung')}finally{laeuft=false}
+}
+holen();setInterval(holen,3000);document.addEventListener('visibilitychange',holen);
+</script></body></html>
