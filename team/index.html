@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NypVmom9vo3ehTq1RX42uEBF3Ox3/DqkHya+MvO2dtQ='; style-src 'sha256-AElXCPr4ZttVekHqXs7CJE8YoPDuOVOkh8aVzcKb8PA='; img-src 'self'; font-src 'self'; connect-src https://feylbgjusxpvaxvcwssd.supabase.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xe+O53z2FTu65PbqPmX0LN6QrGqu7XItygHW1z2QGxU='; style-src 'sha256-hWPDIwlArz6lg7EwiP9ZY53/N2Xp9X9pph7tZzFI8xs='; img-src 'self'; font-src 'self'; connect-src https://feylbgjusxpvaxvcwssd.supabase.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Koop-Board · fin</title>
 <meta name="robots" content="noindex, nofollow">
@@ -253,10 +253,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 .suche input:focus ~ kbd, .suche input:not(:placeholder-shown) ~ kbd { display: none; }
 .suche .leeren { position: absolute; right: 3px; top: 3px; width: 34px; height: 34px; }
 .rechts { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
-.ansicht { display: flex; padding: 3px; gap: 2px; border-radius: 11px; background: var(--flaeche); border: 1px solid var(--linie-hell); }
-.ansicht button { display: flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px; border-radius: 8px; font-weight: 700; font-size: 14px; color: var(--grau); }
-.ansicht button:hover { color: var(--hell); }
-.ansicht button[aria-pressed="true"] { background: var(--flaeche-hell); color: var(--hell); }
 .wer { max-width: 170px; min-height: 40px; padding: 0 6px; }
 .wer span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wer .i { width: 14px; height: 14px; }
@@ -292,69 +288,14 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 .hinweis { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; padding: 9px max(var(--rand), env(safe-area-inset-right)) 0 max(var(--rand), env(safe-area-inset-left)); font-weight: 600; font-size: 14px; }
 .hinweis.schlecht { color: var(--fehler); }
 
-/* ---------------------------------------------------------------- Board */
+/* ---------------------------------------------------------------- Flaeche */
 .flaeche { min-height: 0; min-width: 0; position: relative; }
-.board { display: flex; gap: 12px; height: 100%; overflow-x: auto; overflow-y: hidden; padding: 0 max(var(--rand), env(safe-area-inset-right)) 0 max(var(--rand), env(safe-area-inset-left)); scroll-padding: 0 max(var(--rand), env(safe-area-inset-right)) 0 max(var(--rand), env(safe-area-inset-left)); scrollbar-width: thin; }
-.spalte { display: flex; flex-direction: column; flex: 1 0 244px; max-width: 330px; min-height: 0; }
-.spalte-kopf { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 4px; flex: none; }
-.spalte-kopf .laut { font-size: 14.5px; line-height: 1.1; white-space: nowrap; }
-.spalte-kopf b { margin-left: auto; font-weight: 700; color: var(--grau); font-variant-numeric: tabular-nums; }
-.spalte-kopf .falten { color: var(--leise); opacity: 0; }
-.spalte-kopf:hover .falten, .spalte-kopf:focus-visible .falten { opacity: 1; }
-.spalte-liste { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; padding: 2px 2px 22px; margin: 0 -2px; border-radius: 14px; scrollbar-width: thin; }
-.spalte.schmal { flex: 0 0 40px; border-radius: 14px; background: #110E0F; }
-.spalte.schmal .spalte-kopf { flex-direction: column; height: 100%; padding: 14px 0; gap: 10px; }
-.spalte.schmal .spalte-kopf .laut { writing-mode: vertical-rl; font-size: 13px; color: var(--grau); }
-.spalte.schmal .spalte-kopf b { margin: 0; }
-.spalte.schmal .spalte-kopf .falten, .spalte.schmal .spalte-liste { display: none; }
-.spalte.schmal .spalte-kopf[aria-disabled="true"] { cursor: default; }
-.spalte.ziel .spalte-liste, .spalte.ziel.schmal { background: #221718; box-shadow: inset 0 0 0 2px var(--rot-hell); }
-.board.einzeln .spalte { flex: 1 1 100%; max-width: none; }
-.board.einzeln .spalte-liste { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
-
-.karte { position: relative; min-width: 0; padding: 11px 12px 11px; border-radius: 12px; background: var(--flaeche); border: 1px solid transparent; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.karte:hover { background: var(--flaeche-hell); }
-.karte.offen { border-color: var(--hell); }
-.karte.weg { opacity: .35; }
-.karte.datei { border-color: var(--rot-hell); background: #221718; }
-.k-kopf { display: flex; align-items: baseline; gap: 10px; }
-.k-name { min-width: 0; font-weight: 800; font-size: 15.5px; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.k-name::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
-.k-name:focus-visible { outline: none; }
-.k-name:focus-visible::after { outline: 2px solid var(--hell); outline-offset: 2px; }
-.k-geld { margin-left: auto; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.k-seit { margin-left: auto; flex: none; color: var(--leise); font-size: 13px; font-weight: 500; white-space: nowrap; }
-.k-wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: 13px; font-weight: 500; color: var(--leise); }
-.k-namen { display: flex; flex-wrap: wrap; gap: 1px 12px; margin-top: 3px; color: var(--grau); font-size: 13.5px; }
-.k-namen > * { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; }
-.k-namen span span, .k-namen a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.k-namen .i { width: 12px; height: 12px; color: var(--leise); }
-.k-namen a { position: relative; z-index: 1; text-decoration: none; }
-.k-namen a:hover { color: var(--hell); text-decoration: underline; text-underline-offset: 3px; }
-.k-daten { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; margin-top: 7px; font-size: 13.5px; color: var(--grau); font-weight: 600; }
 .k-code { font-style: italic; font-weight: 900; font-size: 14.5px; letter-spacing: -.01em; color: var(--hell); overflow-wrap: anywhere; }
 .k-code.aus { color: var(--leise); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-.k-code ~ .k-vertrag { margin-left: auto; }
 .k-vertrag { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .k-vertrag .i { width: 14px; height: 14px; }
+.k-pro { flex: none; padding: 1px 6px; border-radius: 5px; background: var(--flaeche-hell); color: var(--hell); font-size: 11.5px; line-height: 1.3; font-weight: 800; }
 .acht { color: var(--acht); }
-.k-schritt { display: flex; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #2E3539; font-size: 13.5px; line-height: 1.35; }
-.k-schritt span { min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.k-schritt time { margin-left: auto; flex: none; font-weight: 700; color: var(--grau); white-space: nowrap; }
-.k-schritt time.acht { color: var(--acht); }
-.k-achtung { margin-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--acht); }
-.k-status { position: absolute; z-index: 2; right: 6px; top: 6px; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 8px; background: var(--hell); color: var(--nacht); font-weight: 700; font-size: 13px; opacity: 0; pointer-events: none; }
-.k-status .i { width: 13px; height: 13px; stroke-width: 2.6; }
-.k-status:focus-visible { opacity: 1; pointer-events: auto; }
-@media (hover: hover) { .karte:hover .k-status { opacity: 1; pointer-events: auto; } }
-.zieht, .zieht * { cursor: grabbing !important; }
-.geist { position: fixed; z-index: 60; left: 0; top: 0; margin: 0; pointer-events: none; background: var(--flaeche-hell); box-shadow: 0 18px 44px rgba(0, 0, 0, .7); rotate: 2deg; }
-.geist .k-status { display: none; }
-.geist.klein .k-schritt, .geist.klein .k-seit { display: none; }
-.ablage { position: fixed; z-index: 55; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); background: var(--tafel); border-top: 1px solid var(--linie-hell); }
-.ablage div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 62px; border-radius: 12px; background: var(--flaeche); font-weight: 700; font-size: 13px; text-align: center; line-height: 1.15; border: 2px solid transparent; }
-.ablage div.ziel { border-color: var(--rot-hell); background: #2B1517; }
-.ablage div.schon { opacity: .45; }
 
 .nichts { max-width: 460px; margin: 0 auto; padding: 9vh 24px 60px; text-align: center; }
 .nichts h2 { font-size: 34px; margin-bottom: 10px; }
@@ -379,12 +320,15 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 .liste tbody tr { cursor: pointer; }
 .liste tbody tr:hover td { background: var(--flaeche); }
 .liste tbody tr.offen td { background: var(--flaeche-hell); }
+.liste tbody tr.datei td { background: #221718; box-shadow: inset 0 2px var(--rot-hell), inset 0 -2px var(--rot-hell); }
 .liste .l-name { max-width: 210px; }
 .liste .l-name button { max-width: 100%; min-height: 36px; font-weight: 800; font-size: 14.5px; color: var(--hell); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .liste .l-unter { display: none; }
 .liste .l-insta, .liste .l-fin { max-width: 150px; }
 .liste .l-insta { max-width: 190px; }
 .liste .l-insta a, .liste .l-insta span, .liste .l-fin span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.liste .l-fin div { display: flex; align-items: center; gap: 7px; }
+.liste .l-insta .i, .liste .l-fin .i { display: none; }
 .liste .l-paar { display: flex; gap: 7px; font-weight: 600; }
 .liste .l-paar a { min-width: 0; color: var(--grau); font-weight: 500; }
 .liste .l-paar > span { flex: none; }
@@ -393,8 +337,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 .liste .l-code .k-code { margin-right: 3px; }
 .liste .l-status button { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px; margin-left: -8px; border-radius: 8px; font-weight: 600; color: var(--hell); }
 .liste .l-status button:hover { background: #333A3F; }
-.liste .l-status button > .i { width: 13px; height: 13px; color: var(--leise); opacity: 0; }
-.liste tr:hover .l-status button > .i, .liste .l-status button:focus-visible > .i { opacity: 1; }
+.liste .l-status button > .i { width: 13px; height: 13px; color: var(--leise); }
 .liste .l-geld { color: var(--hell); font-weight: 700; }
 .liste .l-vertrag .lang { display: none; }
 .liste .l-code { max-width: 176px; overflow: hidden; text-overflow: ellipsis; }
@@ -413,7 +356,8 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 @container liste (min-width: 601px) and (max-width: 1360px) {
   .liste tbody td { height: 47px; }
   .liste tbody .l-name button { display: block; min-height: 0; line-height: 1.3; }
-  .liste .l-unter { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.25; color: var(--leise); }
+  .liste .l-unter { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.25; color: var(--leise); }
+  .liste .l-unter > span { overflow: hidden; text-overflow: ellipsis; }
 }
 @container liste (max-width: 1150px) { .liste .l-monat, .liste .l-lang { display: none; } }
 @container liste (min-width: 700px) and (max-width: 860px) { .liste th, .liste td { padding: 0 6px; } .liste .l-name { max-width: 156px; } .liste .l-code { max-width: 122px; } .summe { column-gap: 13px; font-size: 13px; } }
@@ -424,16 +368,23 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   .liste thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .liste tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 10px max(var(--rand), env(safe-area-inset-right)) 10px max(var(--rand), env(safe-area-inset-left)); border-bottom: 1px solid var(--linie); }
   .liste tbody td { display: block; height: auto; padding: 0 !important; border: none; max-width: none !important; width: auto !important; min-width: 0; }
-  .liste tbody td.l-monat, .liste tbody td.l-offen, .liste tbody td.l-fin, .liste tbody td.l-insta { display: none; }
+  .liste tbody td.l-monat, .liste tbody td.l-offen { display: none; }
   .liste tbody tr:hover td { background: none; }
   .liste .l-name { grid-area: 1 / 1; }
   .liste .l-geld.l-gesamt { grid-area: 1 / 2; align-self: center; font-size: 15px; }
-  .liste .l-status { grid-area: 2 / 1; }
-  .liste .l-code { grid-area: 2 / 2; align-self: center; text-align: right; }
-  .liste .l-vertrag { grid-area: 3 / 2; text-align: right; align-self: center; }
+  .liste .l-insta { display: block; grid-area: 2 / 1; }
+  .liste .l-fin { display: block; grid-area: 2 / 2; max-width: 46cqw !important; }
+  .liste .l-insta:empty, .liste .l-fin:empty { display: none; }
+  .liste .l-insta a, .liste .l-fin div { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+  .liste .l-fin div { justify-content: flex-end; }
+  .liste .l-insta .i, .liste .l-fin .i { display: block; flex: none; width: 13px; height: 13px; color: var(--leise); }
+  .liste .l-paar { align-items: center; }
+  .liste .l-status { grid-area: 3 / 1; }
+  .liste .l-code { grid-area: 3 / 2; align-self: center; text-align: right; }
+  .liste .l-vertrag { grid-area: 4 / 2; text-align: right; align-self: center; }
   .liste .l-vertrag .lang { display: inline; }
   .liste .l-vertrag .kurz { display: none; }
-  .liste .l-schritt { display: block; grid-area: 3 / 1; }
+  .liste .l-schritt { display: block; grid-area: 4 / 1; }
   .liste .l-schritt div { white-space: normal; }
 }
 
@@ -526,7 +477,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 .pro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 40px; }
 .pro p { font-weight: 700; }
 .pro small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 500; color: var(--grau); }
-.k-namen .k-pro { flex: none; padding: 1px 6px; border-radius: 5px; background: var(--flaeche-hell); color: var(--hell); font-size: 11.5px; font-weight: 800; }
 .hin { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 15px 16px; border: 2px dashed #4A4345; border-radius: 16px; color: var(--grau); font-weight: 600; }
 .hin.ueber { border-color: var(--rot-hell); background: #221718; color: var(--hell); }
 .hin small { display: block; font-size: 13.5px; font-weight: 500; color: var(--leise); margin-top: 1px; }
@@ -597,11 +547,8 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 }
 @media (max-width: 1099px) {
   .suche { flex: 1 1 200px; }
-  .ansicht button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ansicht button { padding: 0 11px; }
 }
 .mit-blatt .marke h1 { display: none; }
-.mit-blatt .ansicht button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .mit-blatt .wer span, .mit-blatt .sortieren > span { display: none; }
 .mit-blatt .suche { margin-left: 0; }
 @media (max-width: 719px) {
@@ -613,7 +560,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   .wer { order: 1; margin-left: auto; }
   #neu { order: 2; }
   .suche { order: 3; flex: 1 1 200px; margin: 0; }
-  .ansicht { order: 4; }
   .suche input { height: 44px; font-size: 16px; }
   .suche > .i { top: 14px; }
   .suche .leeren { right: 0; top: 0; width: 44px; height: 44px; }
@@ -622,7 +568,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   .wer { min-height: 44px; }
   .wer span { display: none; }
   .wer .i { width: 20px; height: 20px; }
-  .ansicht button { min-height: 36px; }
   #neu { min-height: 44px; }
   .dran { flex-wrap: wrap; gap: 6px 8px; padding-top: 12px; }
   .dran h2 { margin: 0; }
@@ -634,26 +579,9 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   .sortieren .i { top: 13px; }
   .status { position: sticky; top: 0; z-index: 10; background: var(--nacht); margin-top: 8px; padding-top: env(safe-area-inset-top); }
   .status button { min-height: 46px; font-size: 15px; }
-  .board { display: block; height: auto; overflow: visible; }
-  .spalte, .board.einzeln .spalte { max-width: none; margin-top: 8px; scroll-margin-top: calc(54px + env(safe-area-inset-top)); }
-  .spalte.schmal { display: none; }
-  .spalte.gefaltet { display: flex; background: none; }
-  .spalte.schmal .spalte-kopf { flex-direction: row; height: auto; padding: 0 4px; }
-  .spalte.schmal .spalte-kopf .laut { writing-mode: horizontal-tb; font-size: 17px; }
-  .spalte.schmal .spalte-kopf b { margin-left: auto; }
-  .spalte-kopf .laut { font-size: 17px; }
-  .spalte-kopf .falten, .spalte.schmal .spalte-kopf .falten { display: block; opacity: 1; }
-  .spalte.gefaltet .falten { rotate: -90deg; }
-  .spalte-liste { overflow: visible; padding-bottom: 8px; }
-  .karte { padding: 13px 14px; border-radius: 14px; }
-  .k-name { font-size: 17px; }
-  .k-geld { font-size: 16px; }
-  .k-wort { position: static; width: auto; height: auto; clip-path: none; }
-  .k-namen, .k-daten, .k-schritt, .k-achtung { font-size: 14.5px; }
-  .k-namen a { min-height: 28px; }
   .liste { height: auto; overflow: visible; }
   .liste .l-name button { font-size: 16px; min-height: 28px; }
-  .liste .l-status button { min-height: 30px; }
+  .liste .l-status button { min-height: 36px; }
   .summe { position: static; padding-top: 12px; }
   .summe button { margin-left: 0; min-height: 44px; }
   .blatt { width: 100vw; border: none; }
@@ -678,13 +606,11 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   .toast:not(.zwei) button:first-of-type { margin-left: auto; }
   .toast button { min-height: 40px; }
 }
-@media (min-width: 520px) and (max-width: 719px) { .spalte-liste, .board.einzeln .spalte-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 519px) { .board.einzeln .spalte-liste { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 359px) { .marke { gap: 7px; margin-right: 0; } .marke h1 { font-size: 16.5px; } #neu { padding: 0 12px; } #neu .i { display: none; } .wer { padding: 0 6px; } .suche { flex-basis: 150px; } }
 @container blatt (max-width: 440px) { .raster.wichtig { grid-template-columns: minmax(0, 1fr); } .bl-status { row-gap: 0; } .bl-status .bl-vertrag { flex: 1 0 100%; margin: 0 0 -6px; justify-content: flex-start; } }
 @container blatt (max-width: 330px) { .raster { grid-template-columns: minmax(0, 1fr); } }
 @container blatt (max-width: 380px) { .raster.eng { grid-template-columns: minmax(0, 1fr); } }
-@media (max-height: 560px) and (min-width: 720px) { .app { height: auto; min-height: 100dvh; } .board { height: 520px; } }
+@media (max-height: 560px) and (min-width: 720px) { .app { height: auto; min-height: 100dvh; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .wellen i { transform: scaleY(.5); }
@@ -719,8 +645,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     <symbol id="i-mehr" viewBox="0 0 24 24"><path d="M4.2 12h1.6M11.2 12h1.6M18.2 12h1.6" stroke-width="3.4"/></symbol>
     <symbol id="i-vor" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     <symbol id="i-rueck" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
-    <symbol id="i-board" viewBox="0 0 24 24"><path d="M5 4v16M12 4v10M19 4v13"/></symbol>
-    <symbol id="i-liste" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-wer" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></symbol>
     <symbol id="i-post" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></symbol>
     <symbol id="i-ruf" viewBox="0 0 24 24"><path d="M6.5 4h3L11 8.5 9 10a11 11 0 0 0 5 5l1.5-2 4.5 1.5v3c0 1.2-1 2-2.2 2C11 19 5 13 4.5 6.2 4.5 5 5.3 4 6.5 4z"/></symbol>
@@ -776,10 +700,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
       <button class="rund leeren" id="suche-leeren" type="button" aria-label="Suche leeren" hidden><svg class="i" aria-hidden="true"><use href="#i-zu"/></svg></button>
     </div>
     <div class="rechts">
-      <div class="ansicht" role="group" aria-label="Ansicht">
-        <button type="button" id="an-board"><svg class="i" aria-hidden="true"><use href="#i-board"/></svg><span>Board</span></button>
-        <button type="button" id="an-liste"><svg class="i" aria-hidden="true"><use href="#i-liste"/></svg><span>Liste</span></button>
-      </div>
       <button class="nackt wer" id="wer" type="button" aria-haspopup="menu"><svg class="i" aria-hidden="true"><use href="#i-wer"/></svg><span id="wer-name"></span></button>
       <button class="knopf" id="neu" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Neu</button>
     </div>
@@ -793,7 +713,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   <nav class="status" id="status" aria-label="Status filtern"></nav>
   <div id="hinweise"></div>
   <main class="flaeche" id="flaeche" aria-label="Creator">
-    <div class="board" id="board"></div>
     <div class="liste" id="liste" hidden></div>
     <div class="nichts" id="nichts" hidden><h2 class="laut" id="ni-titel"></h2><p id="ni-text"></p><button class="knopf" id="ni-knopf" type="button"></button></div>
   </main>
@@ -822,9 +741,8 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   <dl class="kuerzel">
     <dt><kbd>/</kbd></dt><dd>Suchen</dd>
     <dt><kbd>N</kbd></dt><dd>Neuer Creator</dd>
-    <dt><kbd>B</kbd><kbd>L</kbd></dt><dd>Board oder Liste</dd>
     <dt><kbd>S</kbd></dt><dd>Status ändern</dd>
-    <dt><kbd>J</kbd><kbd>K</kbd></dt><dd>Nächste oder vorige Karte</dd>
+    <dt><kbd>J</kbd><kbd>K</kbd></dt><dd>Nächster oder voriger Creator</dd>
     <dt><kbd>Esc</kbd></dt><dd>Schließen</dd>
   </dl>
   <button class="knopf still" id="ku-zu" type="button">Schließen</button>
@@ -951,12 +869,10 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     sitzung = null;
     for (const d of [false, true]) { try { lager(d).removeItem(SITZUNG); } catch (_) { /* nichts gemerkt */ } }
   }
-  const vorliebe = { ansicht: 'board', sort: 'zuletzt', zu: [], bleiben: false };
+  const vorliebe = { sort: 'zuletzt', bleiben: false };
   try {
     const v = JSON.parse(localStorage.getItem(VORLIEBE) || '{}');
-    if (v.ansicht === 'liste') vorliebe.ansicht = 'liste';
     if (['zuletzt', 'umsatz', 'name', 'wiedervorlage'].includes(v.sort)) vorliebe.sort = v.sort;
-    if (Array.isArray(v.zu)) vorliebe.zu = v.zu.filter((s) => STATUSWORT[s]);
     vorliebe.bleiben = v.bleiben === true;
   } catch (_) { /* Vorgaben */ }
   function vorliebeMerken() { try { localStorage.setItem(VORLIEBE, JSON.stringify(vorliebe)); } catch (_) { /* dann eben nicht */ } }
@@ -1288,7 +1204,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     filter.text = ''; filter.status = null; filter.dran = null; filter.archiv = false;
     $('suche').value = '';
     leeren($('blatt'));
-    spaltenDom.forEach((s) => leeren(s.liste));
     zeilenDom.clear();
     leeren($('liste'));
     leeren($('meldungen'));
@@ -1324,7 +1239,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   const ketten = new Map();
   const inArbeit = new Map();
   let offen = null;
-  let zieht = null;
 
   // Je Karte eins nach dem anderen, nie zwei Schreibwege zugleich
   function schlange(id, tun) {
@@ -1410,7 +1324,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     return false;
   }
   $('fe-knopf').addEventListener('click', () => laden(true));
-  const auffrischen = () => { if (document.visibilityState === 'visible' && boardDa && !zieht && !nochmalVersprechen && Date.now() - geholtAm > FRISCH) laden(false); };
+  const auffrischen = () => { if (document.visibilityState === 'visible' && boardDa && !nochmalVersprechen && Date.now() - geholtAm > FRISCH) laden(false); };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { geht = true; allesSichern(); geht = false; } else auffrischen(); });
   window.addEventListener('pageshow', auffrischen);
   window.addEventListener('focus', auffrischen);
@@ -1448,7 +1362,6 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   const sichtbar = () => { const g = gesucht(); return filter.status ? g.filter((k) => statusVon(k) === filter.status) : g; };
 
   // ------------------------------------------------------------ Kopf
-  const ansichtJetzt = () => (filter.archiv ? 'liste' : vorliebe.ansicht);
   function kopfMalen() {
     $('wer-name').textContent = ich ? ich.name : '';
     $('wer').setAttribute('aria-label', 'Menü' + (ich ? ' von ' + ich.name : ''));
@@ -1485,7 +1398,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
       s.setAttribute('role', 'status');
       h.append(s);
     }
-    if (filter.archiv) h.append(bau('div', 'hinweis', bau('span', '', 'Archiv'), knopf('nackt unterstrichen', 'Zurück zum Board', () => archivZeigen(false))));
+    if (filter.archiv) h.append(bau('div', 'hinweis', bau('span', '', 'Archiv'), knopf('nackt unterstrichen', 'Zurück zur Liste', () => archivZeigen(false))));
   }
   async function archivZeigen(an) {
     filter.archiv = an;
@@ -1531,85 +1444,21 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   // Die Koop ruht, der Code nicht: Follower bekommen weiter Rabatt, der Creator Provision
   const codeLaeuftNoch = (k) => !!k.creator && k.creator.aktiv && ['pausiert', 'beendet', 'abgelehnt'].includes(statusVon(k));
   function achtungWort(k) {
-    return codeLaeuftNoch(k) ? 'Code ist noch an' : ohneAntwort(k) ? 'Keine Antwort ' + seitWort(k.status_seit) : laufzeitWort(k);
+    return ohneAntwort(k) ? 'Keine Antwort ' + seitWort(k.status_seit) : laufzeitWort(k);
   }
-  function karteBau(k) {
-    const e = bau('article', 'karte');
-    e.dataset.id = k.id;
-    const name = knopf('k-name', k.name, () => oeffnen(k.id));
-    const kopf = bau('div', 'k-kopf', name);
-    if (k.creator) { if (Math.round(gesamtVon(k) / 100)) { const b = bau('span', 'k-geld', bau('span', 'k-wort', 'Umsatz '), euroKurz(gesamtVon(k))); b.title = 'Umsatz gesamt, netto'; kopf.append(b); } } else if (!ohneAntwort(k)) kopf.append(bau('span', 'k-seit', seitWort(k.status_seit)));
-    e.append(kopf);
-    const namen = bau('div', 'k-namen');
-    if (k.insta) { const a = instaLink(k); a.prepend(bild('insta')); a.setAttribute('aria-label', 'Instagram @' + k.insta); if (k.insta_geprueft === false) a.append(bau('span', 'acht', 'prüfen')); namen.append(a); }
-    if (k.fin_handle) { const f = bau('span', '', bild('fin'), bau('span', '', k.fin_handle)); f.title = 'fin-Name'; if (hatPro(k)) { const p = bau('b', 'k-pro', 'Pro'); p.title = proWort(k); f.append(p); } namen.append(f); }
-    if (namen.firstChild) e.append(namen);
-    const daten = bau('div', 'k-daten');
-    if (k.creator) {
-      daten.append(bau('span', 'k-code' + (k.creator.aktiv ? '' : ' aus'), k.creator.code), bau('span', '', k.creator.aktiv ? prozent(k.creator.rabatt) : 'aus'));
-    }
-    const v = vertragBau(k);
-    if (v) daten.append(v);
-    if (daten.firstChild) e.append(daten);
-    const achtung = achtungWort(k);
-    if (achtung) e.append(bau('p', 'k-achtung', achtung));
-    if (k.naechster_schritt || k.wiedervorlage) e.append(bau('div', 'k-schritt', bau('span', '', k.naechster_schritt || 'Wiedervorlage'), terminBau(k)));
-    const s = knopf('k-status', ['Status', bild('unten')], () => statusMenue(s, k.id));
-    s.setAttribute('aria-label', 'Status von ' + k.name + ' ändern, jetzt ' + STATUSWORT[statusVon(k)]);
-    s.setAttribute('aria-haspopup', 'menu');
-    e.append(s);
-    return e;
-  }
-
   // Nur was sich geaendert hat, wird neu gebaut
-  const kartenDom = new Map();
   const zeilenDom = new Map();
   const merkmal = (k) => JSON.stringify([k.name, k.insta, k.insta_geprueft, k.fin_handle, statusVon(k), k.status_seit, k.naechster_schritt, k.wiedervorlage, k.laufzeit_bis, k.creator, k.vertrag, k.pro ? [k.pro.art, k.pro.bis] : null, umsatz[k.id] || null, heute]);
-  function knotenVon(dom, k, bauen) {
+  function zeileVon(k) {
     const m = merkmal(k);
-    let d = dom.get(k.id);
-    if (!d || d.m !== m) { d = { m, e: bauen(k) }; dom.set(k.id, d); }
+    let d = zeilenDom.get(k.id);
+    if (!d || d.m !== m) { d = { m, e: zeileBau(k) }; zeilenDom.set(k.id, d); }
     d.e.classList.toggle('offen', k.id === offen);
     return d.e;
   }
   function einordnen(kiste, knoten) {
     knoten.forEach((e, i) => { if (kiste.children[i] !== e) kiste.insertBefore(e, kiste.children[i] || null); });
     while (kiste.children.length > knoten.length) kiste.lastChild.remove();
-  }
-
-  const spaltenDom = new Map();
-  for (const [id, wort] of STATUS) {
-    const kopf = knopf('spalte-kopf', [balken(id), bau('span', 'laut', wort), bild('unten'), bau('b')], () => {
-      if (kopf.getAttribute('aria-disabled') === 'true') return;
-      vorliebe.zu = vorliebe.zu.includes(id) ? vorliebe.zu.filter((x) => x !== id) : vorliebe.zu.concat(id);
-      vorliebeMerken();
-      malen();
-    });
-    kopf.children[2].classList.add('falten');
-    const liste = bau('div', 'spalte-liste');
-    const h = bau('section', 'spalte', kopf, liste);
-    h.dataset.status = id;
-    h.setAttribute('aria-label', wort);
-    spaltenDom.set(id, { e: h, kopf, liste, zahl: kopf.lastChild });
-    $('board').append(h);
-  }
-  function boardMalen(alle) {
-    $('board').classList.toggle('einzeln', !!filter.status);
-    for (const [id, wort] of STATUS) {
-      const s = spaltenDom.get(id);
-      const hier = alle.filter((k) => statusVon(k) === id);
-      const gefaltet = !filter.status && hier.length > 0 && vorliebe.zu.includes(id);
-      const leer = hier.length === 0;
-      s.e.hidden = !!filter.status && filter.status !== id;
-      s.e.classList.toggle('schmal', leer || gefaltet);
-      s.e.classList.toggle('gefaltet', gefaltet);
-      s.zahl.textContent = n(hier.length);
-      s.kopf.setAttribute('aria-disabled', String(leer || !!filter.status));
-      s.kopf.setAttribute('aria-expanded', String(!leer && !gefaltet));
-      s.kopf.setAttribute('aria-label', wort + ', ' + hier.length + (leer ? '' : gefaltet ? ', aufklappen' : ', einklappen'));
-      s.kopf.title = leer ? '' : gefaltet ? 'Aufklappen' : 'Einklappen';
-      einordnen(s.liste, gefaltet ? [] : hier.map((k) => knotenVon(kartenDom, k, karteBau)));
-    }
   }
 
   // ------------------------------------------------------------ Liste
@@ -1622,15 +1471,22 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     const st = knopf('', [balken(statusVon(k)), bau('span', '', STATUSWORT[statusVon(k)]), bild('unten')], () => statusMenue(st, k.id));
     st.setAttribute('aria-label', 'Status ' + STATUSWORT[statusVon(k)] + ', ändern');
     st.setAttribute('aria-haspopup', 'menu');
-    const code = k.creator ? [bau('span', 'k-code' + (k.creator.aktiv ? '' : ' aus'), k.creator.code), ' ', k.creator.aktiv ? prozent(k.creator.rabatt) : 'aus'] : [];
+    const code = k.creator ? [bau('span', 'k-code' + (k.creator.aktiv ? '' : ' aus'), k.creator.code), ' ', !k.creator.aktiv ? 'aus' : codeLaeuftNoch(k) ? bau('span', 'acht', 'noch an') : prozent(k.creator.rabatt)] : [];
     const achtung = achtungWort(k);
     const schritt = bau('div', '', terminBau(k), k.naechster_schritt || !achtung ? bau('span', '', k.naechster_schritt || '') : bau('span', 'acht', achtung));
     if (k.naechster_schritt) schritt.title = k.naechster_schritt;
+    const fin = () => {
+      const pro = hatPro(k) ? bau('b', 'k-pro', 'Pro') : null;
+      if (pro) pro.title = proWort(k);
+      return [bau('span', '', k.fin_handle), pro];
+    };
+    const insta = k.insta ? instaLink(k) : null;
+    if (insta) { insta.prepend(bild('insta')); insta.setAttribute('aria-label', 'Instagram @' + k.insta); }
     const geld = (c) => (u ? euroKurz(c(u)) : k.creator && !k.creator.eingeloest ? '0' + NBSP + '€' : '');
     r.append(
-      zelle('l-name', knopf('', k.name, () => oeffnen(k.id)), k.fin_handle ? bau('span', 'l-unter', k.fin_handle) : null),
-      zelle('l-insta', !k.insta ? '' : k.insta_geprueft === false ? bau('div', 'l-paar', instaLink(k), ' ', bau('span', 'acht', 'prüfen')) : instaLink(k)),
-      zelle('l-fin', bau('span', '', k.fin_handle || '')),
+      zelle('l-name', knopf('', k.name, () => oeffnen(k.id)), k.fin_handle ? bau('span', 'l-unter', ...fin()) : null),
+      zelle('l-insta', insta && k.insta_geprueft === false ? bau('div', 'l-paar', insta, ' ', bau('span', 'acht', 'prüfen')) : insta),
+      zelle('l-fin', k.fin_handle ? bau('div', '', bild('fin'), ...fin()) : null),
       zelle('l-status', st),
       zelle('l-code', ...code),
       zelle('l-monat zahl', geld((x) => x.monat.umsatz_netto_cent)),
@@ -1670,7 +1526,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     }
     tabelle.monat.textContent = 'Umsatz ' + monatKurz(monat + '-01').replace('.', '') + '.';
     for (const { h, sort, richtung } of tabelle.koepfe) { if (vorliebe.sort === sort) h.setAttribute('aria-sort', richtung); else h.removeAttribute('aria-sort'); }
-    einordnen(tabelle.koerper, alle.map((k) => knotenVon(zeilenDom, k, zeileBau)));
+    einordnen(tabelle.koerper, alle.map(zeileVon));
     const s = alle.reduce((x, k) => { const u = umsatz[k.id]; if (u) { x.m += u.monat.umsatz_netto_cent; x.g += u.gesamt.umsatz_netto_cent; x.o += u.provision_offen_cent; } return x; }, { m: 0, g: 0, o: 0 });
     const teil = (wort, zahl) => bau('span', '', wort + ' ', bau('b', '', zahl));
     leeren(tabelle.summe).append(bau('span', '', bau('b', '', n(alle.length)), ' Creator'));
@@ -1683,7 +1539,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   let malUhr = 0;
   function malenBald() { if (!malUhr) malUhr = requestAnimationFrame(() => { malUhr = 0; malen(); }); }
   function malen() {
-    if (!boardDa || zieht) return;
+    if (!boardDa) return;
     const alle = gesucht();
     const zeigen = filter.status ? alle.filter((k) => statusVon(k) === filter.status) : alle;
     const aktive = [...karten.values()].filter((k) => !k.archiviert);
@@ -1709,23 +1565,17 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
       b.lastChild.textContent = n(x);
       b.setAttribute('aria-pressed', String(filter.status === id));
     }
-    const art = ansichtJetzt();
-    $('an-board').setAttribute('aria-pressed', String(art === 'board'));
-    $('an-liste').setAttribute('aria-pressed', String(art === 'liste'));
-    $('an-board').parentNode.hidden = filter.archiv;
     $('suche-leeren').hidden = !filter.text;
     hinweiseMalen();
 
     // Wer gerade etwas in der Hand hat, behaelt den Fokus
     const f = document.activeElement, halter = f && f.closest ? f.closest('#flaeche [data-id]') : null;
-    const griff = halter && { id: halter.dataset.id, wahl: f.classList.contains('k-status') ? '.k-status' : f.closest('.l-status') ? '.l-status button' : f.tagName === 'A' ? 'a' : '.k-name, .l-name button' };
+    const griff = halter && { id: halter.dataset.id, wahl: f.closest('.l-status') ? '.l-status button' : f.tagName === 'A' ? 'a' : '.l-name button' };
 
     const leer = !zeigen.length;
     $('nichts').hidden = !leer;
-    $('board').hidden = leer || art !== 'board';
-    $('liste').hidden = leer || art !== 'liste';
+    $('liste').hidden = leer;
     if (leer) nichtsMalen();
-    else if (art === 'board') boardMalen(alle);
     else listeMalen(zeigen);
 
     if (griff && !(document.activeElement && document.activeElement.closest('#flaeche [data-id]'))) {
@@ -1740,7 +1590,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     const gefiltert = filter.text || filter.status || filter.dran;
     $('ni-titel').textContent = gefiltert ? 'Nichts gefunden' : filter.archiv ? 'Archiv ist leer' : 'Noch keiner da';
     $('ni-text').textContent = gefiltert ? (filter.text ? 'Zu „' + filter.text.trim() + '“ passt gerade kein Creator.' : 'Hier ist gerade niemand.') : filter.archiv ? 'Was du ins Archiv legst, findest du hier wieder.' : 'Leg den ersten Creator an, mit Code oder erst mal nur vorgemerkt.';
-    k.textContent = gefiltert ? 'Alle zeigen' : filter.archiv ? 'Zurück zum Board' : 'Creator anlegen';
+    k.textContent = gefiltert ? 'Alle zeigen' : filter.archiv ? 'Zurück zur Liste' : 'Creator anlegen';
     k.className = 'knopf' + (gefiltert || filter.archiv ? ' still' : '');
     k.onclick = () => { if (gefiltert) filterWeg(); else if (filter.archiv) archivZeigen(false); else neuAuf(); };
   }
@@ -1754,31 +1604,20 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     if (e.key === 'Enter') { clearTimeout(suchUhr); filter.text = $('suche').value; malen(); const s = sichtbar(); if (s.length === 1) oeffnen(s[0].id); else if (schmal.matches) $('suche').blur(); }
   });
   $('suche-leeren').addEventListener('click', () => { $('suche').value = ''; filter.text = ''; malen(); $('suche').focus(); });
-  $('sort').addEventListener('change', () => { vorliebe.sort = $('sort').value; vorliebeMerken(); malen(); sortZeigen(); });
-  // Umsatz haben nur Creator mit Code: ihre Spalte ins Bild holen
-  function sortZeigen() {
-    if (ansichtJetzt() !== 'board') { $('liste').scrollTop = 0; return; }
-    spaltenDom.forEach((s) => { s.liste.scrollTop = 0; });
-    if (vorliebe.sort !== 'umsatz' || filter.status) return;
-    const mit = sichtbar().filter((k) => gesamtVon(k)).map(statusVon), ziel = mit.includes('aktiv') ? 'aktiv' : mit[0];
-    if (ziel) spaltenDom.get(ziel).e.scrollIntoView({ block: schmal.matches ? 'start' : 'nearest', inline: 'nearest' });
-  }
-  function ansichtSetzen(a) { if (filter.archiv) return; vorliebe.ansicht = a; vorliebeMerken(); malen(); }
-  $('an-board').addEventListener('click', () => ansichtSetzen('board'));
-  $('an-liste').addEventListener('click', () => ansichtSetzen('liste'));
+  $('sort').addEventListener('change', () => { vorliebe.sort = $('sort').value; vorliebeMerken(); malen(); $('liste').scrollTop = 0; });
   $('neu').addEventListener('click', () => neuAuf());
   $('wer').addEventListener('click', () => {
     const oben = (stand ? 'Stand ' + uhrzeit(stand) + ' Uhr' : '') + (umsatzStand ? ', Umsatz ' + uhrzeit(umsatzStand) + ' Uhr' : '');
     menue($('wer'), [
       { id: 'neu', wort: 'Neu laden' },
       { id: 'csv', wort: 'Als CSV sichern', zahl: sichtbar().length },
-      filter.archiv ? { id: 'board', wort: 'Zurück zum Board' } : { id: 'archiv', wort: 'Archiv', zahl: archivAnzahl },
+      filter.archiv ? { id: 'liste', wort: 'Zurück zur Liste' } : { id: 'archiv', wort: 'Archiv', zahl: archivAnzahl },
       schmal.matches ? undefined : { id: 'tasten', wort: 'Tasten' }, null, { id: 'ab', wort: 'Abmelden' },
     ].filter((x) => x !== undefined), async (w) => {
       if (w === 'neu') { if (await laden(false)) toast('Alles frisch geladen.'); }
       else if (w === 'csv') csv();
       else if (w === 'archiv') archivZeigen(true);
-      else if (w === 'board') archivZeigen(false);
+      else if (w === 'liste') archivZeigen(false);
       else if (w === 'tasten') $('kuerzel').showModal();
       else abmelden();
     }, { name: 'Menü', oben: (ich ? ich.name + '. ' : '') + oben, rechtsbuendig: true });
@@ -1833,119 +1672,12 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     } else toast('Status nicht gespeichert. ' + fehlerSatz(erg.fehler), { schlecht: true, bleibt: true, art: 'status', knopf: 'Nochmal', tun: () => statusSetzen(id, neu, o) });
   }
 
-  // ------------------------------------------------------------ Ziehen: Maus sofort, Finger nach kurzem Halten
-  (function () {
-    const board = $('board');
-    let start = null, geist = null, ablage = null, ziel = null, rollen = 0, letzte = null, schluck = 0;
-    const statusUnter = (x, y) => {
-      if (ablage) { const t = document.elementsFromPoint(x, y).find((e) => e.dataset && e.dataset.ablage); return t ? { e: t, status: t.dataset.ablage } : null; }
-      const r = board.getBoundingClientRect();
-      if (y < r.top - 60 || y > r.bottom + 60) return null;
-      let nah = null, weit = 48;
-      for (const [status, s] of spaltenDom) {
-        if (s.e.hidden) continue;
-        const q = s.e.getBoundingClientRect(), d = x < q.left ? q.left - x : x > q.right ? x - q.right : 0;
-        if (d < weit) { weit = d; nah = { e: s.e, status }; }
-      }
-      return nah;
-    };
-    function zielSetzen(z) {
-      if ((z && z.e) === (ziel && ziel.e)) return;
-      if (ziel) ziel.e.classList.remove('ziel');
-      ziel = z;
-      if (ziel && ziel.status !== statusVon(karten.get(zieht.id))) ziel.e.classList.add('ziel');
-    }
-    function anfangen(x, y) {
-      const e = start.e, r = e.getBoundingClientRect();
-      zieht = { id: e.dataset.id };
-      if (menueZu) menueZu(false);
-      geist = e.cloneNode(true);
-      geist.classList.add('geist');
-      geist.classList.remove('offen');
-      geist.removeAttribute('data-id');
-      geist.setAttribute('aria-hidden', 'true');
-      geist.style.setProperty('width', r.width + 'px');
-      zieht.dx = start.x - r.left;
-      zieht.dy = start.y - r.top;
-      e.classList.add('weg');
-      document.body.append(geist);
-      document.documentElement.classList.add('zieht');
-      if (schmal.matches) {
-        geist.classList.add('klein');
-        geist.style.setProperty('width', '232px');
-        ablage = bau('div', 'ablage');
-        ablage.setAttribute('aria-hidden', 'true');
-        const jetzt = statusVon(karten.get(zieht.id));
-        for (const [s, wort] of STATUS) { const d = bau('div', s === jetzt ? 'schon' : '', balken(s), bau('span', '', wort)); d.dataset.ablage = s; ablage.append(d); }
-        document.body.append(ablage);
-        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_) { /* egal */ } }
-      }
-      bewegen(x, y);
-      rollen = requestAnimationFrame(rolle);
-    }
-    function bewegen(x, y) {
-      letzte = { x, y };
-      const von = ablage ? [Math.max(8, Math.min(innerWidth - geist.offsetWidth - 8, x - geist.offsetWidth / 2)), Math.max(8, y - geist.offsetHeight - 34)] : [x - zieht.dx, y - zieht.dy];
-      geist.style.setProperty('translate', von[0] + 'px ' + von[1] + 'px');
-      zielSetzen(statusUnter(x, y));
-    }
-    function rolle() {
-      if (!zieht) return;
-      if (!ablage && letzte) {
-        const r = board.getBoundingClientRect(), rand = 70;
-        const v = letzte.x < r.left + rand ? -(r.left + rand - letzte.x) : letzte.x > r.right - rand ? letzte.x - (r.right - rand) : 0;
-        if (v) { board.scrollLeft += Math.max(-18, Math.min(18, v / 4)); zielSetzen(statusUnter(letzte.x, letzte.y)); }
-      }
-      rollen = requestAnimationFrame(rolle);
-    }
-    function beenden(gilt) {
-      clearTimeout(start && start.uhr);
-      if (zieht) {
-        const id = zieht.id, z = ziel;
-        cancelAnimationFrame(rollen);
-        if (ziel) ziel.e.classList.remove('ziel');
-        geist.remove();
-        if (ablage) ablage.remove();
-        document.documentElement.classList.remove('zieht');
-        const d = kartenDom.get(id);
-        if (d) d.e.classList.remove('weg');
-        geist = ablage = ziel = null;
-        zieht = null;
-        schluck = performance.now();
-        malen();
-        if (gilt && z && karten.has(id) && z.status !== statusVon(karten.get(id))) statusSetzen(id, z.status);
-      }
-      start = null;
-      letzte = null;
-    }
-    board.addEventListener('pointerdown', (e) => {
-      const k = e.target.closest('.karte');
-      if (!k || start || e.button !== 0 || e.target.closest('.k-status')) return;
-      start = { e: k, x: e.clientX, y: e.clientY, id: e.pointerId, finger: e.pointerType !== 'mouse' };
-      if (start.finger) start.uhr = setTimeout(() => { if (start && !zieht) anfangen(start.x, start.y); }, 360);
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!start || e.pointerId !== start.id) return;
-      if (zieht) { e.preventDefault(); bewegen(e.clientX, e.clientY); return; }
-      const weit = Math.hypot(e.clientX - start.x, e.clientY - start.y);
-      if (start.finger) { if (weit > 9) beenden(false); } else if (weit > 5) anfangen(e.clientX, e.clientY);
-    });
-    window.addEventListener('pointerup', (e) => { if (start && e.pointerId === start.id) beenden(true); });
-    window.addEventListener('pointercancel', (e) => { if (start && e.pointerId === start.id) beenden(false); });
-    window.addEventListener('blur', () => { if (zieht) beenden(false); });
-    window.addEventListener('keydown', (e) => { if (zieht && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); beenden(false); } }, true);
-    board.addEventListener('touchmove', (e) => { if (zieht) e.preventDefault(); }, { passive: false });
-    board.addEventListener('dragstart', (e) => e.preventDefault());
-    board.addEventListener('contextmenu', (e) => { if (zieht || (start && start.finger)) e.preventDefault(); });
-    window.addEventListener('click', (e) => { if (schluck && performance.now() - schluck < 250) { e.preventDefault(); e.stopPropagation(); schluck = 0; } }, true);
-  })();
-
-  // Eine Datei auf eine Karte ziehen legt den Vertrag gleich dort ab
+  // ------------------------------------------------------------ Eine Datei auf eine Zeile ziehen legt den Vertrag gleich dort ab
   (function () {
     let hell = null;
     const setze = (e) => { if (hell === e) return; if (hell) hell.classList.remove('datei', 'ueber'); hell = e; if (hell) hell.classList.add(hell.classList.contains('hin') ? 'ueber' : 'datei'); };
     const mitDatei = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
-    const wo = (e) => { const t = e.target.closest ? e.target : e.target.parentElement; if (!t) return null; const b = t.closest('#blatt'); return b ? b.querySelector('.hin') : t.closest('.karte'); };
+    const wo = (e) => { const t = e.target.closest ? e.target : e.target.parentElement; if (!t) return null; const b = t.closest('#blatt'); return b ? b.querySelector('.hin') : t.closest('#liste tr[data-id]'); };
     document.addEventListener('dragover', (e) => { if (!mitDatei(e)) return; e.preventDefault(); const z = boardDa ? wo(e) : null; e.dataTransfer.dropEffect = z ? 'copy' : 'none'; setze(z); });
     document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) setze(null); });
     document.addEventListener('drop', (e) => {
@@ -2257,7 +1989,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     if (angedockt.matches || (!warZu && !schmal.matches)) hinrollen(id);
   }
   function hinrollen(id) {
-    const d = (ansichtJetzt() === 'board' ? kartenDom : zeilenDom).get(id);
+    const d = zeilenDom.get(id);
     if (!d || !d.e.isConnected) return null;
     d.e.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     return d.e;
@@ -2277,8 +2009,8 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     blattFelder = [];
     if (!ausVerlauf) { if (gedrueckt) { gedrueckt = false; history.back(); } else adresse('', false); } else gedrueckt = false;
     malen();
-    const d = id && (ansichtJetzt() === 'board' ? kartenDom : zeilenDom).get(id);
-    const ziel = d && d.e.isConnected ? d.e.querySelector('.k-name, .l-name button') : vorherFokus && vorherFokus.isConnected ? vorherFokus : $('neu');
+    const d = id && zeilenDom.get(id);
+    const ziel = d && d.e.isConnected ? d.e.querySelector('.l-name button') : vorherFokus && vorherFokus.isConnected ? vorherFokus : $('neu');
     ziel.focus({ preventScroll: !!(d && d.e.isConnected) && !schmal.matches });
   }
   window.addEventListener('popstate', () => {
@@ -2290,7 +2022,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   $('schleier').addEventListener('click', () => schliessen());
 
   function nachbar(schritt) {
-    const ids = ansichtJetzt() === 'board' ? STATUS.flatMap(([s]) => sichtbar().filter((k) => statusVon(k) === s)).map((k) => k.id) : sichtbar().map((k) => k.id);
+    const ids = sichtbar().map((k) => k.id);
     const i = ids.indexOf(offen);
     return { i, von: ids.length, id: i < 0 ? (schritt > 0 ? ids[0] : undefined) : ids[i + schritt] };
   }
@@ -2320,8 +2052,8 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 
     // Kopf
     bl.wo = bau('span', 'wo');
-    bl.rueck = knopf('rund', bild('rueck'), () => { const x = nachbar(-1).id; if (x) oeffnen(x); }, 'Vorige Karte');
-    bl.vor = knopf('rund', bild('vor'), () => { const x = nachbar(1).id; if (x) oeffnen(x); }, 'Nächste Karte');
+    bl.rueck = knopf('rund', bild('rueck'), () => { const x = nachbar(-1).id; if (x) oeffnen(x); }, 'Voriger Creator');
+    bl.vor = knopf('rund', bild('vor'), () => { const x = nachbar(1).id; if (x) oeffnen(x); }, 'Nächster Creator');
     blatt.append(bau('div', 'bl-kopf', bl.wo, bl.rueck, bl.vor, knopf('rund', bild('zu'), () => schliessen(), 'Schließen')));
     const innen = bau('div', 'bl-innen');
     blatt.append(innen);
@@ -2849,7 +2581,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
       return x;
     });
     if (a.daten.karte) uebernehmen(a.daten.karte);
-    if (a.status === 200) { if (an && offen === id) schliessen(); toast(name + (an ? ' liegt im Archiv.' : ' ist wieder auf dem Board.'), { knopf: 'Rückgängig', tun: () => archivieren(id, !an) }); }
+    if (a.status === 200) { if (an && offen === id) schliessen(); toast(name + (an ? ' liegt im Archiv.' : ' ist wieder in der Liste.'), { knopf: 'Rückgängig', tun: () => archivieren(id, !an) }); }
     else if (a.daten.fehler === 'code_an') toast('Erst den Code ausschalten, dann ins Archiv.', { schlecht: true });
     else toast('Nicht gespeichert. ' + fehlerSatz(a), { schlecht: true });
   }
@@ -3044,7 +2776,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
       if (!wert) return false;
       const da = [...karten.values()].find((k) => k.id !== ausKarte && (key === 'insta' ? k.insta === wert && k.insta_geprueft : k.fin_handle && k.fin_handle.toLowerCase() === wert.toLowerCase()));
       if (!da) return false;
-      if (art === 'code' && !da.creator) x.sagt(da.name + ' steht schon auf dem Board. Der Code kommt auf diese Karte.', '');
+      if (art === 'code' && !da.creator) x.sagt(da.name + ' steht schon in der Liste. Der Code kommt dort dazu.', '');
       else x.sagt('Gibt es schon: ' + da.name + ' ', 'acht', knopf('', 'Öffnen', () => { neuEntwurf = null; oeffnen(da.id); }));
       return true;
     }
@@ -3211,7 +2943,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     if (schmal.matches || quelle) titel.focus({ preventScroll: true }); else F.name.ein.focus({ preventScroll: true });
   }
   function hinzeigen(id) {
-    requestAnimationFrame(() => { malen(); const e = hinrollen(id), b = e && e.querySelector('.k-name, .l-name button'); if (b) b.focus({ preventScroll: true }); });
+    requestAnimationFrame(() => { malen(); const e = hinrollen(id), b = e && e.querySelector('.l-name button'); if (b) b.focus({ preventScroll: true }); });
   }
   function angelegt(k, verbunden, abo) {
     const blatt = leeren($('blatt')), innen = bau('div', 'bl-innen neu');
@@ -3274,27 +3006,18 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     if (e.key === 'Escape') { if (!$('blatt').hidden) { e.preventDefault(); if (tippt) t.blur(); schliessen(); } return; }
     if (tippt) return;
     const k = t.closest && t.closest('#flaeche [data-id]');
-    if (k && e.key.startsWith('Arrow') && !t.closest('.status')) {
-      let ziel = null;
-      const dom = ansichtJetzt() === 'board' ? '.k-name' : '.l-name button';
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') ziel = e.key === 'ArrowDown' ? k.nextElementSibling : k.previousElementSibling;
-      else if (ansichtJetzt() === 'board') {
-        const spalten = [...document.querySelectorAll('.spalte:not([hidden]):not(.schmal)')], s = spalten.indexOf(k.closest('.spalte')), i = [...k.parentNode.children].indexOf(k);
-        const n2 = spalten[s + (e.key === 'ArrowRight' ? 1 : -1)];
-        if (n2) { const l = n2.querySelector('.spalte-liste').children; ziel = l[Math.min(i, l.length - 1)]; }
-      }
-      if (ziel) { e.preventDefault(); const b = ziel.querySelector(dom); if (b) { b.focus(); ziel.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+    if (k && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const ziel = e.key === 'ArrowDown' ? k.nextElementSibling : k.previousElementSibling;
+      if (ziel) { e.preventDefault(); ziel.querySelector('.l-name button').focus(); ziel.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
       return;
     }
     const taste = e.key.toLowerCase();
     if (e.repeat && !['j', 'k'].includes(taste)) return;
     if (e.key === '/') { e.preventDefault(); if (!$('s-app').inert) { $('suche').focus(); $('suche').select(); } }
     else if (taste === 'n') { e.preventDefault(); neuAuf(); }
-    else if (taste === 'b') ansichtSetzen('board');
-    else if (taste === 'l') ansichtSetzen('liste');
     else if (taste === 's') {
       const id = k ? k.dataset.id : offen;
-      const anker = k ? k.querySelector('.k-status, .l-status button') : $('bl-status');
+      const anker = k ? k.querySelector('.l-status button') : $('bl-status');
       if (id && anker) { e.preventDefault(); statusMenue(anker, id); }
     } else if ((taste === 'j' || taste === 'k') && offen) { const x = nachbar(taste === 'j' ? 1 : -1).id; if (x) oeffnen(x); }
   });
