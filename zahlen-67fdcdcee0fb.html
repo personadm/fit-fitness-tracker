@@ -439,6 +439,8 @@ dialog.blatt::backdrop, dialog.cr-dialog::backdrop { background: rgba(11, 9, 10,
 .blatt-zeile { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--tinte-2); }
 .zweier { display: grid; gap: 10px; }
 @media (min-width: 860px) { .zweier { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.cr-zugang { display: grid; gap: 10px; }
+.cr-zugang .knopfreihe { align-items: center; }
 .cr-form { display: grid; gap: 14px; padding: 18px; }
 .cr-bearbeiten { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
 .cr-bearbeiten > summary { cursor: pointer; padding: 14px 16px; font-weight: 700; }
@@ -1302,7 +1304,7 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       fUrl: 'Die Adresse muss mit https:// beginnen.',
       ladenTitel: 'Lädt die Zahlen', ladenText: 'Einen Moment.',
       // Creator (148)
-      crLink: 'Creator', crTitel: 'Creator', crNurDu: 'nur für dich, Creator sehen nichts', crAnlegenKnopf: 'Creator anlegen',
+      crLink: 'Creator', crTitel: 'Creator', crNurDu: 'nur für dich, Creator sehen nur ihre eigenen Zahlen', crAnlegenKnopf: 'Creator anlegen',
       crStand: 'Stand {zeit}', crZeitraum: 'Zeitraum', crPlattform: 'Plattform', crAlle: 'Alle', crAllePlattformen: 'alle Plattformen',
       crMonatDavor: 'Monat davor', crMonatDanach: 'Monat danach', crMonat: 'Monat', crCa: 'ca. {x}',
       crUeberblick: 'Überblick', crUeberblickNeben: '{zeit} · {plattform} · Geld nach Tag der Zahlung · Beträge ca.',
@@ -1416,6 +1418,9 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       crFigurFehlt: 'Erst 180 einspielen.', crKarteFigur: 'Figur: {name}',
       crFigurL1: 'Braune Haare', crFigurL2: 'Blonder Zopf', crFigurL3: 'Herz-Shorts', crFigurL4: 'Pizza', crFigurL5: 'Kuscheltiere',
       crFigurL6: 'Schoko', crFigurL7: 'Oberkörperfrei', crFigurL8: 'Tattoos', crFigurL9: 'Rotes Trikot', crFigurL10: 'Lederjacke',
+      // Zugang zum Creator-Dashboard
+      crZugang: 'Zugang kopieren', crZugangOk: 'Kopiert.', crZugangVonHand: 'Kopieren ging nicht, bitte von Hand kopieren.', crZugangOhne: 'Erst das @ eintragen',
+      crZugangText: 'Hey, hier siehst du immer, wie dein Code bei fin läuft:\n{link}\n\nDein @: {handle}\nDein Passwort: {code}',
     },
     en: {
       titel: 'Numbers', heute: 'Today', bestand: 'Right now', verlauf: 'History',
@@ -1475,7 +1480,7 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       fUrl: 'The address must start with https://.',
       ladenTitel: 'Loading the numbers', ladenText: 'One moment.',
       // Creator (148)
-      crLink: 'Creators', crTitel: 'Creators', crNurDu: 'only for you, creators see nothing', crAnlegenKnopf: 'Add creator',
+      crLink: 'Creators', crTitel: 'Creators', crNurDu: 'only for you, creators only see their own numbers', crAnlegenKnopf: 'Add creator',
       crStand: 'As of {zeit}', crZeitraum: 'Period', crPlattform: 'Platform', crAlle: 'All', crAllePlattformen: 'all platforms',
       crMonatDavor: 'Previous month', crMonatDanach: 'Next month', crMonat: 'Month', crCa: 'approx. {x}',
       crUeberblick: 'Overview', crUeberblickNeben: '{zeit} · {plattform} · money by payment day · amounts approx.',
@@ -1589,6 +1594,9 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       crFigurFehlt: 'Apply 180 first.', crKarteFigur: 'Figure: {name}',
       crFigurL1: 'Brown hair', crFigurL2: 'Blonde ponytail', crFigurL3: 'Heart shorts', crFigurL4: 'Pizza', crFigurL5: 'Plushies',
       crFigurL6: 'Chocolate', crFigurL7: 'Shirtless', crFigurL8: 'Tattoos', crFigurL9: 'Red jersey', crFigurL10: 'Leather jacket',
+      // Access to the creator dashboard
+      crZugang: 'Copy access', crZugangOk: 'Copied.', crZugangVonHand: 'Copying failed, please copy by hand.', crZugangOhne: 'Enter the @ first',
+      crZugangText: 'Hey, here you can always see how your code is doing on fin:\n{link}\n\nYour @: {handle}\nYour password: {code}',
     },
   };
   const t = (k, w) => String(TEXTE[SPRACHE][k] ?? TEXTE.de[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => (w && w[n] != null ? w[n] : ''));
@@ -2362,6 +2370,7 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
   const MONAT_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
   const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
   const STEUER_RE = /[\u0000-\u001f\u007f]/;
+  const CR_ZUGANG_LINK = 'https://fin-tracker.de/creator/dashboard/';
   const STEUER_OHNE_NL_RE = /[\u0000-\u0009\u000b-\u001f\u007f]/;
   // 179: wie [[:cntrl:]] der Datenbank, also auch C1 (U+0080 bis U+009F); fuer die Content-Notiz
   const STEUER_DB_RE = /[\u0000-\u001f\u007f-\u009f]/;
@@ -3763,7 +3772,7 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
     const erfolg = el('div', { class: 'meldung erfolg', id: 'cr-blatt-erfolg', role: 'status' });
     crMeldung(erfolg, crErfolgText);
     b.replaceChildren(kopf, el('div', { class: 'blatt-inhalt' }, [
-      erfolg, zeile,
+      erfolg, zeile, crZugangTeil(c),
       abschnitt(t('crSeitStart'), t('crSeitStartNeben'), kacheln),
       zweier,
       abschnitt(t('crMonate'), t('crMonateNeben'), el('div', { class: 'karte' }, [el('div', { class: 'tabelle-huelle' }, tab), el('p', { class: 'klein', text: t('crMonateFuss') })])),
@@ -3906,6 +3915,29 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
         return x.text;
       },
     }, knopf);
+  }
+
+  // Zugang im Blatt: fertige Nachricht an den Creator, ohne Ruf an die Function.
+  // Geht das Kopieren nicht, steht sie markiert darunter.
+  function crZugangTeil(c) {
+    const handle = typeof c.handle === 'string' ? c.handle.trim().replace(/^@+/, '') : '';
+    if (!handle) return el('p', { class: 'hinweis', id: 'cr-zugang-ohne', text: t('crZugangOhne') });
+    const text = t('crZugangText', { link: CR_ZUGANG_LINK, handle: '@' + handle, code: c.code });
+    const knopf = el('button', { type: 'button', class: 'knopf', text: t('crZugang'), 'data-f': 'cr-zugang' });
+    knopf.disabled = !crEcht;
+    const stand = el('span', { class: 'klein', role: 'status', text: crEcht ? '' : t('crBeispielAus') });
+    const feld = el('textarea', { id: 'cr-zugang-text', readonly: '', rows: '5', 'aria-label': t('crZugang') });
+    feld.value = text;
+    const huelle = el('div', { class: 'feld', hidden: '' }, feld);
+    knopf.addEventListener('click', async () => {
+      stand.textContent = '';
+      let ok = true;
+      try { await navigator.clipboard.writeText(text); } catch (_) { ok = false; }
+      huelle.hidden = ok;
+      stand.textContent = t(ok ? 'crZugangOk' : 'crZugangVonHand');
+      if (!ok) { feld.style.height = feld.scrollHeight + 2 + 'px'; feld.focus(); feld.select(); }
+    });
+    return el('div', { class: 'cr-zugang' }, [el('div', { class: 'knopfreihe' }, [knopf, stand]), huelle]);
   }
 
   // Bearbeiten im Blatt: nur geaenderte Felder gehen an "aendern"
