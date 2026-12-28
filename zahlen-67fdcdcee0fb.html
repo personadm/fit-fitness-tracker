@@ -1334,7 +1334,7 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       crSpVorteil: 'Vorteil', crSpEingeloest: 'Eingelöst', crVorteil: '{r} % aufs erste Jahr', crEingeloest: '{n} Konten · abgelehnt {m}', crNotiz: 'Notiz',
       crAuszahlungen: 'Auszahlungen', crAuszahlungenNeben: 'Nr. für den SQL-Editor', crSpNr: 'Nr.', crSpAm: 'Am', crSpBetrag: 'Betrag', crKeineAusz: 'Noch keine Auszahlung.',
       crBearbeiten: 'Bearbeiten', crName: 'Name', crHandle: 'fin-Handle (optional)', crHandleKurz: 'fin-Handle', crCodeHinweis: '3 bis 16 Zeichen, A bis Z und 0 bis 9',
-      crRabatt: 'Vorteil für Follower', crProvJahr: 'Provision Jahr (%)', crProvMonat: 'Provision Monat (%)', crNotizFeld: 'Notiz (nur für dich)',
+      crRabatt: 'Vorteil für Follower', crRabattNeu: 'Gilt für neue Einlösungen. Wer den Code schon eingelöst hat, behält den alten Rabatt.', crProvJahr: 'Provision Jahr (%)', crProvMonat: 'Provision Monat (%)', crNotizFeld: 'Notiz (nur für dich)',
       crNeueSaetze: 'Neue Sätze gelten für neue Follower.', crProfilHaken: 'Creator-Profil in der App freischalten', crProfilBraucht: 'Braucht ein fin-Handle',
       crSpeichern: 'Speichern', crNichtsGeaendert: 'Nichts geändert.', crFrageSpeichern: 'Änderungen an {name} speichern?', crGespeichert: '{name} gespeichert.',
       crAuszListe: 'Auszahlungsliste', crAuszNeben: 'alle Creator, alle Plattformen', crAuszMonat: 'Auszahlmonat', crCsv: 'Als CSV', crBuchen: 'Buchen',
@@ -1507,7 +1507,7 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       crSpVorteil: 'Benefit', crSpEingeloest: 'Redeemed', crVorteil: '{r} % off the first year', crEingeloest: '{n} accounts · rejected {m}', crNotiz: 'Note',
       crAuszahlungen: 'Payouts', crAuszahlungenNeben: 'No. for the SQL editor', crSpNr: 'No.', crSpAm: 'Date', crSpBetrag: 'Amount', crKeineAusz: 'No payout yet.',
       crBearbeiten: 'Edit', crName: 'Name', crHandle: 'fin handle (optional)', crHandleKurz: 'fin handle', crCodeHinweis: '3 to 16 characters, A to Z and 0 to 9',
-      crRabatt: 'Benefit for followers', crProvJahr: 'Commission year (%)', crProvMonat: 'Commission month (%)', crNotizFeld: 'Note (only for you)',
+      crRabatt: 'Benefit for followers', crRabattNeu: 'Applies to new redemptions. Anyone who already redeemed the code keeps the old discount.', crProvJahr: 'Commission year (%)', crProvMonat: 'Commission month (%)', crNotizFeld: 'Note (only for you)',
       crNeueSaetze: 'New rates apply to new followers.', crProfilHaken: 'Unlock creator profile in the app', crProfilBraucht: 'Needs a fin handle',
       crSpeichern: 'Save', crNichtsGeaendert: 'Nothing changed.', crFrageSpeichern: 'Save changes to {name}?', crGespeichert: '{name} saved.',
       crAuszListe: 'Payout list', crAuszNeben: 'all creators, all platforms', crAuszMonat: 'Payout month', crCsv: 'As CSV', crBuchen: 'Record',
@@ -2647,6 +2647,9 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
     if (typeof gratis !== 'boolean') return [rumpf];
     const g = { aktion: 'gratismonat', id, gratismonat: gratis };
     if (leer) return [g];
+    // 28.12.2026: Kommt ein neuer Rabatt mit, zuerst der Rabatt. Sonst laege der Gratismonat noch auf
+    // dem alten (25 % setzt ihn auf dem Server immer auf aus) und waere gleich wieder weg.
+    if ('rabatt' in rumpf && sofortGeht(rumpf.rabatt)) return [rumpf, g];
     return gratis ? [g, rumpf] : [rumpf, g];
   }
   // ---------------------------------------------------------------- Creator: Figur im Studio (181)
@@ -3922,8 +3925,14 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
     F.provMR = crRegler('cr-b-prov-monat-regler', F.provM, t('crReglerMonat'), crSatzMax(c, 'prov_monat'));
     F.notiz = el('textarea', { id: 'cr-b-notiz', maxlength: '500', rows: '3' });
     F.notiz.value = typeof c.notiz === 'string' ? c.notiz : '';
+    // 28.12.2026, Tim: „stelle ein, dass ich das zukünftig auch händisch übers Dashboard machen kann“.
+    // Der Rabatt ist jetzt auch nach dem Anlegen aenderbar (aendern nimmt `rabatt` schon seit 148).
+    const rabatte = [...new Set([...(crDaten ? crDaten.rabatte : []), zn(c.rabatt)])].filter((x) => x > 0).sort((x, y) => x - y);
+    F.rabatt = el('select', { id: 'cr-b-rabatt' }, rabatte.map((x) => el('option', { value: String(x), text: t('crVorteil', { r: z(x) }) })));
+    F.rabatt.value = String(zn(c.rabatt));
     const teile = [
       feld('cr-b-name', t('crName'), F.name),
+      feld('cr-b-rabatt', t('crRabatt'), F.rabatt, t('crRabattNeu')),
       el('div', { class: 'feld-paar' }, [
         feld('cr-b-prov-jahr', t('crProvJahr'), el('div', { class: 'regler-zeile' }, [F.provJR, F.provJ])),
         feld('cr-b-prov-monat', t('crProvMonat'), el('div', { class: 'regler-zeile' }, [F.provMR, F.provM])),
@@ -3949,8 +3958,16 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       F.gratis = el('input', { id: 'cr-b-gratis', type: 'checkbox', 'data-cr-gratis': '', 'aria-describedby': 'cr-b-gratis-hinweis' });
       F.gratis.checked = c.gratismonat !== false;
       gratisKaestchen(F.gratis, c.rabatt);
-      teile.push(el('div', { class: 'haken' }, [F.gratis, el('label', { for: 'cr-b-gratis', text: t('crGratis') })]),
-        el('p', { class: 'klein', id: 'cr-b-gratis-hinweis', text: crGratisHinweisText(c.rabatt) }));
+      const gratisHinweis = el('p', { class: 'klein', id: 'cr-b-gratis-hinweis', text: crGratisHinweisText(c.rabatt) });
+      teile.push(el('div', { class: 'haken' }, [F.gratis, el('label', { for: 'cr-b-gratis', text: t('crGratis') })]), gratisHinweis);
+      // Kaestchen folgt dem gewaehlten Rabatt; der eigene Haken kommt zurueck, wenn 25 % wieder abgewaehlt wird
+      let gewuenscht = F.gratis.checked;
+      F.gratis.addEventListener('change', () => { gewuenscht = F.gratis.checked; });
+      F.rabatt.addEventListener('change', () => {
+        F.gratis.checked = gewuenscht;
+        gratisKaestchen(F.gratis, F.rabatt.value);
+        gratisHinweis.textContent = crGratisHinweisText(F.rabatt.value);
+      });
     }
     if (crMitFigur(c)) { // 181: Figur im Studio, eigener Ruf nur bei Aenderung
       F.figur = crFigurWahl('cr-b', c.figur, c.figur_name || '', () => (crCreator(c.id) || c).name);
@@ -4005,7 +4022,7 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       const ziel = {
         name_form: F.name, prov_form: F.provJ, notiz_form: F.notiz, code_form: F.code, code_vergeben: F.code, code_fest: F.code,
         handle_form: F.handle, handle_unbekannt: F.handle, handle_vergeben: F.handle, handle_mehrdeutig: F.handle, handle_eingeloest: F.handle,
-        handle_fest: F.handle, handle_fehlt: F.handle || F.profil, sofort_ohne_angebot: F.gratis,
+        handle_fest: F.handle, handle_fehlt: F.handle || F.profil, sofort_ohne_angebot: F.gratis, rabatt_ohne_angebot: F.rabatt,
         ...(F.figur ? { figur_form: F.figur.erste(), figur_name_form: F.figur.name, figur_wortfilter: F.figur.name } : {}), // 181
       }[x.wort];
       if (ziel) ziel.focus();
@@ -4021,6 +4038,11 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
     if (name !== c.name) {
       if (!name || name.length > 60 || STEUER_RE.test(name)) return { fehler: t('crF_name_form'), feld: F.name };
       r.name = name; g.push(t('crName'));
+    }
+    let rabatt = zn(c.rabatt);
+    if (F.rabatt && F.rabatt.value && Number(F.rabatt.value) !== rabatt) {
+      rabatt = Number(F.rabatt.value);
+      r.rabatt = rabatt; g.push(t('crVorteil', { r: z(rabatt) }));
     }
     const pj = crGanz(F.provJ.value), pm = crGanz(F.provM.value), max = crProvMax(); // 179: bis 100, ohne 179 bis 50
     // Grenze nur fuer einen geaenderten Satz: ein gespeicherter ueber 50 (Rueckfall) sperrt Name, Notiz und Co. nicht
@@ -4053,8 +4075,9 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
     let gratis = null;
     if (F.gratis && typeof c.gratismonat === 'boolean' && F.gratis.checked !== (c.gratismonat !== false)) {
       gratis = F.gratis.checked;
-      if (!gratis && !sofortGeht(c.rabatt)) return { fehler: t('crSofortOhne'), feld: F.gratis };
+      if (!gratis && !sofortGeht(rabatt)) return { fehler: t('crSofortOhne'), feld: F.gratis };
       g.push(gratisSatz(gratis));
+      if ('rabatt' in r && nurSofort(rabatt)) gratis = null; // 25 %: der Server stellt den Gratismonat selbst aus
     }
     // 181: Figur und Schild, null = unveraendert; 0 heisst keine Figur (ohne Name)
     let figur = null;
