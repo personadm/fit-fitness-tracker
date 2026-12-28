@@ -315,7 +315,7 @@ Nichts davon ist eingespielt oder deployt. Reihenfolge:
    Rückfall ohne Seite: `app/supabase/abfragen/aktion-blackfriday-anlegen.sql`.
 
 8. **Code ändern.** Auf der Karte „Code ändern“, neuen Code eintragen
-   (3 bis 16 Zeichen, A bis Z und 0 bis 9). Der alte Code geht sofort nicht
+   (2 bis 16 Zeichen, A bis Z und 0 bis 9). Der alte Code geht sofort nicht
    mehr, wer ihn schon eingelöst hat, behält den Preis. „Bearbeiten“ ändert
    Name, Zeiten, Nachlauf, Plattformen, Zielgruppe, Notiz. Bei Zielgruppe
    Alle zeigt die Karte zusätzlich „Wer“ (neu, zurück, Wechsel) und

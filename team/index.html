@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xe+O53z2FTu65PbqPmX0LN6QrGqu7XItygHW1z2QGxU='; style-src 'sha256-hWPDIwlArz6lg7EwiP9ZY53/N2Xp9X9pph7tZzFI8xs='; img-src 'self'; font-src 'self'; connect-src https://feylbgjusxpvaxvcwssd.supabase.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sn1ejtGTCQNICmYCzLfRUK/Qb/gKUWM+ojnWvrhbVfw='; style-src 'sha256-hWPDIwlArz6lg7EwiP9ZY53/N2Xp9X9pph7tZzFI8xs='; img-src 'self'; font-src 'self'; connect-src https://feylbgjusxpvaxvcwssd.supabase.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Koop-Board · fin</title>
 <meta name="robots" content="noindex, nofollow">
@@ -1716,7 +1716,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     absatz: { zu: (r) => r.replace(/\r\n/g, '\n').trim() || null, von: (w) => w || '' },
     insta: { zu: instaRein, von: ohneAt, falsch: 'Nur Buchstaben, Ziffern, Punkt und Unterstrich.', vorn: '@' },
     fin: { zu: finRein, von: ohneAt, falsch: 'Ohne Leerzeichen, höchstens 40 Zeichen.', vorn: '@' },
-    code: { zu: (r) => { const s = r.trim().toUpperCase(); return !s ? null : /^[A-Z0-9]{3,16}$/.test(s) ? s : undefined; }, von: (w) => w || '', falsch: '3 bis 16 Zeichen, nur Buchstaben und Ziffern.' },
+    code: { zu: (r) => { const s = r.trim().toUpperCase(); return !s ? null : /^[A-Z0-9]{2,16}$/.test(s) ? s : undefined; }, von: (w) => w || '', falsch: '2 bis 16 Zeichen, nur Buchstaben und Ziffern.' },
     datum: { zu: (r) => (!r ? null : r >= '2024-01-01' && r <= '2035-12-31' ? r : undefined), von: (w) => w || '', falsch: 'Das Datum passt nicht.' },
     geld: { zu: cent, von: (c) => (c === null || c === undefined ? '' : (c / 100).toLocaleString('de-DE', { minimumFractionDigits: c % 100 ? 2 : 0 })), falsch: 'Bitte als Betrag, zum Beispiel 150.', hinten: '€' },
     prozent: { zu: (r) => { const s = r.replace(/[\s%]/g, ''); return !s ? null : /^\d{1,3}$/.test(s) && Number(s) <= 100 ? Number(s) : undefined; }, von: (w) => (w === null || w === undefined ? '' : String(w)), falsch: 'Eine ganze Zahl von 0 bis 100.', hinten: '%' },
@@ -2817,7 +2817,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
         const a = await rufe('code_frei', { code: c });
         if (nr !== codeNr || !F.code.e.isConnected) return;
         const l = a.status === 200 && a.daten.code ? a.daten.code.lage : null;
-        if (l === 'frei') F.code.sagt('Frei', 'gut');
+        if (l === 'frei') F.code.sagt(c.length === 2 ? 'Frei. Mit 2 Zeichen erst ab dem nächsten App-Update.' : 'Frei', 'gut');
         else if (l === 'vergeben') {
           const andere = (c.replace(/\d+$/, '').slice(0, 14) + F.rabatt.wert()).slice(0, 16);
           F.code.sagt('Schon vergeben. ', 'fehler', andere !== c ? knopf('', andere + ' nehmen', () => { F.code.ein.value = andere; codeSelbst = true; merken(); codePruefen(); }) : '');
@@ -2833,7 +2833,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
         clearTimeout(codeUhr);
         codeUhr = setTimeout(codePruefen, 400);
       });
-      F.name.ein.addEventListener('input', () => { if (codeSelbst) return; F.code.ein.value = codeAus(F.name.ein.value); codeNr++; F.code.sagt(''); clearTimeout(codeUhr); if (F.code.ein.value.length >= 3) codeUhr = setTimeout(codePruefen, 500); });
+      F.name.ein.addEventListener('input', () => { if (codeSelbst) return; F.code.ein.value = codeAus(F.name.ein.value); codeNr++; F.code.sagt(''); clearTimeout(codeUhr); if (F.code.ein.value.length >= 2) codeUhr = setTimeout(codePruefen, 500); });
       if (!F.code.ein.value && F.name.ein.value) F.code.ein.value = codeAus(F.name.ein.value);
 
       let finUhr = 0, finNr = 0, finZuletzt = '';
