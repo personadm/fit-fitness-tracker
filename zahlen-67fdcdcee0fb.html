@@ -513,6 +513,37 @@ table.cr-gewinn tr > :last-child { position: sticky; right: 0; z-index: 1; backg
   table.cr-gewinn tr > :last-child { box-shadow: inset 1px 0 0 var(--linie); padding-left: 8px; }
 }
 
+/* ================================================================ Koop-Board (245)
+   Letzter Teil im Creator-Bereich: Zugaenge und letzte Aenderungen, ein Dialog (kb-dialog). */
+#kb-bereich h4 { margin: 0; font-size: 15px; font-weight: 700; }
+#kb-bereich[aria-busy="true"] .kb-liste { opacity: .6; }
+#kb-meldung .knopfreihe { margin-top: 6px; }
+.kb-liste { list-style: none; margin: 0; padding: 0; display: grid; }
+.kb-liste > li { min-width: 0; padding: 12px 0; border-top: 1px solid var(--linie); }
+.kb-liste > li:first-child { padding-top: 0; border-top: 0; }
+.kb-liste > li:last-child { padding-bottom: 0; }
+.kb-zugang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.kb-wer { display: grid; gap: 2px; min-width: 0; flex: 1 1 260px; }
+.kb-wer b { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.kb-neben { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 13px; color: var(--tinte-2); overflow-wrap: anywhere; }
+.kb-neben .status { white-space: normal; }
+.kb-tat, .kb-rechte { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kb-aend { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; align-items: baseline; gap: 2px 14px; font-size: 14px; }
+.kb-aend .kb-zeit, .kb-aend .kb-von { font-size: 13px; color: var(--tinte-2); }
+.kb-was { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; overflow-wrap: anywhere; }
+.kb-was b { font-weight: 650; min-width: 0; }
+.kb-leer { margin: 0; font-size: 14px; color: var(--tinte-2); }
+.kb-mehr { justify-self: start; }
+#kb-bereich .knopf.klein { color: var(--tinte); }
+#kb-dialog h2 { overflow-wrap: anywhere; min-width: 0; }
+#kb-dialog .kb-text { margin: 0; font-size: 14px; color: var(--tinte-2); }
+#kb-link-feld { word-break: break-all; resize: none; }
+@media (max-width: 520px) {
+  .kb-aend { grid-template-columns: minmax(0, 1fr) auto; }
+  .kb-aend .kb-was { grid-column: 1 / -1; grid-row: 1; }
+  #kb-bereich .knopf, #kb-bereich .schalter { min-height: 38px; }
+}
+
 /* ================================================================ Kosten (175)
    Eigener Bereich nach den Aktionen: drei Kacheln, KI je Funktion, feste
    Kosten mit Eingabe in der Zeile, je Nutzer. */
@@ -697,6 +728,7 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
       <button class="knopf" id="zugang-knopf" type="button"></button>
       <button class="knopf" id="an-abmelden" type="button"></button>
       <a class="knopf" id="creator-link" href="#h-creator"></a>
+      <a class="knopf" id="kb-sprung" href="#h-kb" hidden></a>
       <a class="knopf" id="aktionen-link" href="#h-aktionen"></a>
       <a class="knopf" id="kosten-link" href="#h-kosten"></a>
       <a class="knopf" id="rueckmeldungen-link" href="#h-rueckmeldungen"></a>
@@ -822,6 +854,30 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
         <ul id="cr-wie-liste"></ul>
       </details>
     </div>
+
+    <!-- Koop-Board (245). Eigenes Laden (?teil=koop_zugaenge); kennt der Server den Teil nicht, bleibt der Bereich weg. -->
+    <section id="kb-bereich" aria-labelledby="h-kb" hidden>
+      <div class="cr-kopfzeile">
+        <h3 class="titel" id="h-kb"></h3>
+        <div class="knopfreihe">
+          <a class="knopf" id="kb-board" href="https://fin-tracker.de/team/" target="_blank" rel="noopener noreferrer"></a>
+          <button class="knopf" id="kb-neu" type="button" aria-haspopup="dialog" data-f="kb-neu"></button>
+        </div>
+      </div>
+      <div class="meldung" id="kb-meldung" role="alert" hidden></div>
+      <div class="meldung erfolg" id="kb-erfolg" role="status" hidden></div>
+      <div class="karte" id="kb-zugaenge-karte">
+        <h4 id="h-kb-zugaenge"></h4>
+        <p class="kb-leer" id="kb-leer"></p>
+        <ul class="kb-liste" id="kb-zugaenge" aria-labelledby="h-kb-zugaenge"></ul>
+      </div>
+      <div class="karte" id="kb-aend-karte">
+        <h4 id="h-kb-aend"></h4>
+        <p class="kb-leer" id="kb-aend-leer"></p>
+        <ul class="kb-liste" id="kb-aend" aria-labelledby="h-kb-aend"></ul>
+        <button class="knopf klein kb-mehr" id="kb-mehr" type="button"></button>
+      </div>
+    </section>
   </section>
 
   <!-- Aktionen (162, Black Friday). Wie der Creator-Bereich: eigenes Laden (?teil=aktionen), bleibt, auch wenn die Tageszahlen scheitern. -->
@@ -1055,6 +1111,9 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
     </div>
   </form>
 </dialog>
+
+<!-- Koop-Board: ein Dialog fuer Anlegen, Rueckfrage und Einladungslink. Der Inhalt entsteht beim Oeffnen und ist nach dem Schliessen leer. -->
+<dialog class="cr-dialog eng" id="kb-dialog" aria-labelledby="kb-d-titel"></dialog>
 
 <dialog class="cr-dialog" id="ak-dialog" aria-labelledby="ak-d-titel">
   <form class="cr-form" id="ak-d-form" novalidate>
@@ -4416,6 +4475,402 @@ dialog.rm-antwort { width: min(560px, calc(100vw - 32px)); }
     if (document.visibilityState === 'visible' && zugang && !crLaedt && Date.now() - crGeladenAm > CR_NEU_MS) crLaden();
   });
   renderCreator();
+
+  // ================================================================ Koop-Board (245)
+  // Zugaenge fuer das Board und die letzten Aenderungen an Codes, Rabatten,
+  // Provisionen und geschenkten Jahresabos. Eigenes Laden (?teil=koop_zugaenge). Kennt der Server den Teil
+  // nicht (400 teil, 501), bleibt der Bereich ohne Hinweis weg.
+  // Ein Einladungslink kommt nur in der Antwort auf "neu" und "link". Er steht
+  // allein im Textfeld des offenen Dialogs; Schliessen, Abmelden und Verlassen
+  // der Seite leeren es. Nie in Adresse, Speicher, Meldung oder Konsole.
+  const KB_TEXTE = {
+    de: {
+      titel: 'Koop-Board', board: 'Board öffnen', neu: 'Zugang anlegen', zugaenge: 'Zugänge',
+      leer: 'Noch kein Zugang. Du kannst auch dir selbst einen anlegen.',
+      login: 'Letzter Login {zeit}', nie: 'Noch nie angemeldet', gesperrt: 'Gesperrt',
+      einladungBis: 'Einladung offen bis {zeit}', einladungAus: 'Einladung abgelaufen', linkBis: 'Neuer Link offen bis {zeit}',
+      recht: 'Darf Creator anlegen', schenken: 'Darf Jahresabos schenken', neuerLink: 'Neuer Link', sperren: 'Sperren', freigeben: 'Freigeben',
+      name: 'Name', neuHinweis: 'Du bekommst einen Link zum Verschicken. Benutzername und Passwort wählt die Person selbst.',
+      anlegen: 'Anlegen', abbrechen: 'Abbrechen', schliessen: 'Schließen',
+      linkFrage: 'Neuen Link für {name} erstellen?', linkJa: 'Link erstellen', linkAlt: 'Der alte Link gilt dann nicht mehr.',
+      linkPasswort: 'Das alte Passwort gilt, bis der neue Link benutzt ist.',
+      sperrFrage: '{name} sperren?', sperrNeben: 'Meldet sofort überall ab. Offene Links gelten nicht mehr.',
+      linkTitel: 'Link für {name}', linkHinweis: 'Nur jetzt zu sehen. Geht einmal, bis {zeit}.', linkHinweisOhne: 'Nur jetzt zu sehen. Geht einmal, 7 Tage lang.',
+      linkFeld: 'Einladungslink', kopieren: 'Link kopieren', kopiert: 'Kopiert.', vonHand: 'Kopieren ging nicht, bitte von Hand kopieren.', fertig: 'Fertig',
+      istGesperrt: '{name} ist gesperrt.', istFrei: '{name} ist wieder frei.',
+      rechtAn: '{name} darf jetzt Creator anlegen.', rechtAus: '{name} darf keine Creator mehr anlegen.',
+      schenkenAn: '{name} darf jetzt Jahresabos schenken.', schenkenAus: '{name} darf keine Jahresabos mehr schenken.',
+      aend: 'Letzte Änderungen', aendLeer: 'Noch keine Änderungen an Codes und Sätzen, noch kein Jahresabo geschenkt.', alle: 'Alle {n} zeigen', weniger: 'Weniger zeigen',
+      fe_angelegt: 'Angelegt mit Code {neu}', fe_name: 'Name', fe_code: 'Code', fe_rabatt: 'Rabatt', fe_prov_jahr: 'Provision Jahr', fe_prov_monat: 'Provision Monat',
+      vonAuf: '{was} von {alt} auf {neu}', nurNeu: '{was}: {neu}',
+      gratisAn: 'Gratismonat an', gratisAus: 'Gratismonat aus', codeAn: 'Code an', codeAus: 'Code aus',
+      proBis: 'Jahresabo geschenkt bis {tag}', pro: 'Jahresabo geschenkt', proZurueck: 'Jahresabo zurückgenommen',
+      ladenFehler: 'Koop-Board lädt nicht', alt: 'Unten steht der letzte geladene Stand.',
+      nameForm: 'Name: 1 bis 60 Zeichen.', nameDa: 'Diesen Namen gibt es schon. Nimm dort „Neuer Link“.',
+      unbekannt: 'Zugang nicht gefunden. Liste neu geladen.', erstFrei: 'Zugang ist gesperrt. Erst freigeben.',
+      unklar: 'Unklar, ob es geklappt hat. Liste neu geladen.', unklarNeu: 'Unklar, ob es geklappt hat. Steht der Name in der Liste, nimm dort „Neuer Link“.',
+      netz: 'Keine Verbindung. Bitte noch einmal.', sqlFehlt: 'Erst 245 einspielen.',
+    },
+    en: {
+      titel: 'Koop-Board', board: 'Open board', neu: 'Add access', zugaenge: 'Access',
+      leer: 'No access yet. You can add one for yourself too.',
+      login: 'Last sign-in {zeit}', nie: 'Never signed in', gesperrt: 'Blocked',
+      einladungBis: 'Invitation open until {zeit}', einladungAus: 'Invitation expired', linkBis: 'New link open until {zeit}',
+      recht: 'Can add creators', schenken: 'Can give away yearly plans', neuerLink: 'New link', sperren: 'Block', freigeben: 'Unblock',
+      name: 'Name', neuHinweis: 'You get a link to send. The person picks their own username and password.',
+      anlegen: 'Add', abbrechen: 'Cancel', schliessen: 'Close',
+      linkFrage: 'Create a new link for {name}?', linkJa: 'Create link', linkAlt: 'The old link will stop working.',
+      linkPasswort: 'The old password works until the new link is used.',
+      sperrFrage: 'Block {name}?', sperrNeben: 'Signs them out everywhere right away. Open links stop working.',
+      linkTitel: 'Link for {name}', linkHinweis: 'Only visible now. Works once, until {zeit}.', linkHinweisOhne: 'Only visible now. Works once, for 7 days.',
+      linkFeld: 'Invitation link', kopieren: 'Copy link', kopiert: 'Copied.', vonHand: 'Copying failed, please copy by hand.', fertig: 'Done',
+      istGesperrt: '{name} is blocked.', istFrei: '{name} is unblocked.',
+      rechtAn: '{name} can add creators now.', rechtAus: '{name} can no longer add creators.',
+      schenkenAn: '{name} can give away yearly plans now.', schenkenAus: '{name} can no longer give away yearly plans.',
+      aend: 'Latest changes', aendLeer: 'No changes to codes or rates yet, no yearly plan given away.', alle: 'Show all {n}', weniger: 'Show less',
+      fe_angelegt: 'Added with code {neu}', fe_name: 'Name', fe_code: 'Code', fe_rabatt: 'Discount', fe_prov_jahr: 'Commission year', fe_prov_monat: 'Commission month',
+      vonAuf: '{was} from {alt} to {neu}', nurNeu: '{was}: {neu}',
+      gratisAn: 'Free month on', gratisAus: 'Free month off', codeAn: 'Code on', codeAus: 'Code off',
+      proBis: 'Yearly plan given until {tag}', pro: 'Yearly plan given', proZurueck: 'Yearly plan taken back',
+      ladenFehler: 'Koop-Board does not load', alt: 'Below is the last loaded state.',
+      nameForm: 'Name: 1 to 60 characters.', nameDa: 'This name already exists. Use "New link" there.',
+      unbekannt: 'Access not found. List reloaded.', erstFrei: 'Access is blocked. Unblock it first.',
+      unklar: 'Not sure whether it worked. List reloaded.', unklarNeu: 'Not sure whether it worked. If the name is in the list, use "New link" there.',
+      netz: 'No connection. Please try again.', sqlFehlt: 'Apply 245 first.',
+    },
+  };
+  const kb = (k, w) => String(KB_TEXTE[SPRACHE][k] ?? KB_TEXTE.de[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => (w && w[n] != null ? w[n] : ''));
+  const KB_KURZ = 5; // so viele Aenderungen ohne "Alle zeigen"
+  const KB_LINK_RE = /^https:\/\/fin-tracker\.de\/team\/#e=[A-Za-z0-9_-]{20,200}$/;
+  let kbDaten = null;      // {zugaenge, aenderungen} der letzten gueltigen Antwort
+  let kbFehler = null;     // {text, da}; da: der Server-Teil ist da, der Fehler gehoert hierher
+  let kbLaedt = false;
+  let kbLaufNr = 0;
+  let kbGeladenAm = 0;
+  let kbZugang = zugang;
+  let kbAlle = false;
+  let kbSendet = false;
+  const kbDlg = $('kb-dialog');
+
+  // ---------------------------------------------------------------- Koop-Board: Laden und Senden
+  const kbText = (x) => (typeof x === 'string' ? x : '');
+  // Nur bekannte Felder uebernehmen
+  function kbZeile(x) {
+    if (!x || typeof x !== 'object' || typeof x.id !== 'string' || typeof x.name !== 'string') return null;
+    return { id: x.id, name: x.name, benutzer: kbText(x.benutzer), anlegen: x.anlegen === true, schenken: typeof x.schenken === 'boolean' ? x.schenken : null, gesperrt: x.gesperrt === true,
+      login: kbText(x.letzter_login), bis: kbText(x.einladung_bis) };
+  }
+  // Ein Ruf: ohne rumpf lesen, mit rumpf POST. Schluessel nur im Kopf.
+  async function kbRuf(rumpf) {
+    const fuer = zugang;
+    if (!fuer) return { ok: false, status: 0, j: {}, netz: 'netz' };
+    const abbruch = new AbortController();
+    const uhr = setTimeout(() => abbruch.abort(), 20000);
+    try {
+      const kopf = { 'x-dashboard-schluessel': fuer.schluessel };
+      if (rumpf) kopf['content-type'] = 'application/json';
+      const r = await fetch(rumpf ? fuer.url : fuer.url + (fuer.url.includes('?') ? '&' : '?') + 'teil=koop_zugaenge', {
+        method: rumpf ? 'POST' : 'GET', cache: 'no-store', signal: abbruch.signal, headers: kopf, body: rumpf ? JSON.stringify(rumpf) : undefined,
+      });
+      let j = null;
+      try { j = await r.json(); } catch (_) { j = null; }
+      return { ok: r.ok, status: r.status, j: j && typeof j === 'object' ? j : {}, netz: null };
+    } catch (e) {
+      return { ok: false, status: 0, j: {}, netz: e && e.name === 'AbortError' ? 'zeit' : 'netz' };
+    } finally {
+      clearTimeout(uhr);
+    }
+  }
+  async function kbLaden() {
+    const nr = ++kbLaufNr;
+    if (!zugang) { kbDaten = null; kbFehler = null; kbLaedt = false; kbRender(); return; }
+    kbLaedt = true;
+    kbRender();
+    const r = await kbRuf(null);
+    if (nr !== kbLaufNr) return;
+    kbLaedt = false;
+    kbGeladenAm = Date.now();
+    const f = r.j.fehler;
+    if (r.ok && Array.isArray(r.j.zugaenge) && Array.isArray(r.j.aenderungen)) {
+      kbDaten = { zugaenge: r.j.zugaenge.map(kbZeile).filter(Boolean), aenderungen: r.j.aenderungen.filter((x) => x && typeof x === 'object') };
+      kbFehler = null;
+    } else if (r.status === 501 || f === 'funktion_fehlt' || f === 'teil' || (r.ok && Array.isArray(r.j.tage))) {
+      kbDaten = null; kbFehler = null; // Server-Teil fehlt noch
+    } else if (f === 'sitzung') {
+      kbFehler = null; // die Karte "Anmelden" steht schon da
+    } else if (r.status === 504 || f === 'zeit') {
+      kbFehler = { da: true, text: t('crLadenZeit', { s: Number.isFinite(r.j.sekunden) ? r.j.sekunden : 12 }) };
+    } else if (r.netz) {
+      kbFehler = { da: false, text: navigator.onLine === false ? t('fOfflineText') : r.netz === 'zeit' ? t('fZeitText') : kb('netz') };
+    } else {
+      const x = r.ok ? { titel: t('fFormat'), text: t('fFormatText') } : fehlerAus(r.status, r.j);
+      kbFehler = { da: r.ok || r.status === 500, text: x.titel + '. ' + x.text };
+    }
+    kbRender();
+  }
+  // Antwort eines POST in die Liste, ohne auf ein neues Laden zu warten
+  function kbUebernehmen(r) {
+    const neu = r.ok && r.j.ok === true ? kbZeile(r.j.zugang) : null;
+    if (!neu) return null;
+    kbLaufNr++; // ein noch laufendes Laden waere aelter
+    kbLaedt = false;
+    if (!kbDaten) kbDaten = { zugaenge: [], aenderungen: [] };
+    const i = kbDaten.zugaenge.findIndex((x) => x.id === neu.id);
+    if (i < 0) kbDaten.zugaenge.push(neu); else kbDaten.zugaenge[i] = neu;
+    return neu;
+  }
+  function kbFehlerText(r, neuAnlegen) {
+    const f = kbText(r.j.fehler);
+    if (r.netz === 'zeit' || r.status === 504 || f === 'zeit' || r.ok) return { text: kb(neuAnlegen ? 'unklarNeu' : 'unklar'), neuLaden: true };
+    if (r.netz) return { text: navigator.onLine === false ? t('fOfflineText') : kb('netz') };
+    if (f === 'name_vergeben') return { text: kb('nameDa'), neuLaden: true };
+    if (f === 'eingabe') return { text: r.j.feld === 'name' ? kb('nameForm') : t('crF_eingabe') };
+    if (f === 'unbekannt') return { text: kb('unbekannt'), neuLaden: true };
+    if (f === 'zugang_gesperrt') return { text: kb('erstFrei'), neuLaden: true };
+    if (f === 'sitzung') return { text: anT('abgelaufen') };
+    if (f === 'funktion_fehlt' || r.status === 501) return { text: kb('sqlFehlt') };
+    if (f === 'aktion' || f === 'feld' || f === 'methode' || r.status === 405) return { text: t('crF_deploy') };
+    const x = fehlerAus(r.status, r.j);
+    return { text: x.titel + '. ' + x.text };
+  }
+
+  // ---------------------------------------------------------------- Koop-Board: Zeichnen
+  // Berliner Zeit, das Jahr nur, wenn es ein anderes ist
+  function kbZeit(iso) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d)) return '';
+    const jahr = berlinTag(d).slice(0, 4) === berlinTag(new Date()).slice(0, 4) ? undefined : 'numeric';
+    return new Intl.DateTimeFormat(ORT, { timeZone: 'Europe/Berlin', day: 'numeric', month: 'numeric', year: jahr, hour: '2-digit', minute: '2-digit' }).format(d);
+  }
+  function kbStand(x) {
+    const offen = !!x.bis && Date.parse(x.bis) > Date.now();
+    const s = (art, text) => el('span', { class: 'status', 'data-art': art, text });
+    const teile = [];
+    if (x.benutzer) teile.push(el('span', { text: x.benutzer }));
+    if (x.gesperrt) teile.push(el('span', { class: 'status minus', text: kb('gesperrt') }));
+    else if (offen) teile.push(s('offen', kb(x.benutzer ? 'linkBis' : 'einladungBis', { zeit: kbZeit(x.bis) })));
+    else if (!x.benutzer) teile.push(s('offen', kb('einladungAus')));
+    if (x.benutzer) teile.push(el('span', { class: 'zahl', text: x.login ? kb('login', { zeit: kbZeit(x.login) }) : kb('nie') }));
+    return teile;
+  }
+  function kbZugangZeile(x, i) {
+    const nameId = 'kb-z-' + i;
+    const knopf = (art, text, tun) => {
+      const b = el('button', { type: 'button', class: 'knopf klein', 'aria-describedby': nameId, 'data-f': 'kb-' + art + ':' + x.id, text });
+      b.addEventListener('click', () => tun(b));
+      return b;
+    };
+    // Jeder Schalter schickt nur sein eigenes Recht, das andere bleibt, wie es ist
+    const schalter = (feld, wort) => {
+      const b = el('button', { type: 'button', class: 'schalter', 'aria-pressed': String(x[feld]), 'aria-describedby': nameId, 'data-f': 'kb-' + wort + ':' + x.id },
+        [el('i', { 'aria-hidden': 'true' }), el('span', { text: kb(wort) })]);
+      b.addEventListener('click', () => kbDirekt({ aktion: 'koop_zugang_recht', id: x.id, [feld]: !x[feld] }, wort + (x[feld] ? 'Aus' : 'An'), b));
+      return b;
+    };
+    return el('li', { class: 'kb-zugang' }, [
+      el('div', { class: 'kb-wer' }, [el('b', { id: nameId, text: x.name }), el('div', { class: 'kb-neben' }, kbStand(x))]),
+      el('div', { class: 'kb-tat' }, [
+        el('div', { class: 'kb-rechte' }, [schalter('anlegen', 'recht'), x.schenken === null ? null : schalter('schenken', 'schenken')]),
+        el('div', { class: 'knopfreihe' }, x.gesperrt
+          ? knopf('sperren', kb('freigeben'), (b) => kbDirekt({ aktion: 'koop_zugang_sperren', id: x.id, an: false }, 'istFrei', b))
+          : [knopf('link', kb('neuerLink'), (b) => kbLinkFragen(x, b)), knopf('sperren', kb('sperren'), (b) => kbSperrFragen(x, b))]),
+      ]),
+    ]);
+  }
+  const KB_PROZENT = ['rabatt', 'prov_jahr', 'prov_monat'];
+  function kbAendText(a) {
+    const an = a.neu === true;
+    if (a.feld === 'gratismonat') return kb(an ? 'gratisAn' : 'gratisAus');
+    if (a.feld === 'aktiv') return kb(an ? 'codeAn' : 'codeAus');
+    if (a.feld === 'angelegt') return kb('fe_angelegt', { neu: a.neu });
+    if (a.feld === 'pro_zurueck') return kb('proZurueck');
+    if (a.feld === 'pro_geschenkt') {
+      const d = new Date(kbText(a.neu));
+      return isNaN(d) ? kb('pro') : kb('proBis', { tag: new Intl.DateTimeFormat(ORT, { timeZone: 'Europe/Berlin', day: 'numeric', month: 'numeric', year: 'numeric' }).format(d) });
+    }
+    if (a.feld !== 'name' && a.feld !== 'code' && !KB_PROZENT.includes(a.feld)) return null;
+    const wert = (v) => (v == null ? null : KB_PROZENT.includes(a.feld) ? z(zn(v)) + '\u00a0%' : String(v));
+    return kb(a.alt == null ? 'nurNeu' : 'vonAuf', { was: kb('fe_' + a.feld), alt: wert(a.alt), neu: wert(a.neu) });
+  }
+  function kbAendZeile(a) {
+    return el('li', { class: 'kb-aend' }, [
+      el('span', { class: 'kb-zeit zahl', text: kbZeit(a.am) }),
+      el('span', { class: 'kb-was' }, [el('b', { text: kbText(a.name) }), a.code ? el('span', { class: 'code', text: String(a.code) }) : null, el('span', { text: kbAendText(a) })]),
+      el('span', { class: 'kb-von', text: kbText(a.wer) }),
+    ]);
+  }
+  function kbKnoepfeAus() { for (const b of $('kb-bereich').querySelectorAll('button')) b.disabled = kbSendet; }
+  function kbRender() {
+    const da = !!kbDaten || !!(kbFehler && kbFehler.da);
+    $('kb-bereich').hidden = !da;
+    $('kb-sprung').hidden = !da;
+    if (!da) return;
+    const akt = document.activeElement;
+    const fokus = akt && akt.dataset && $('kb-bereich').contains(akt) ? akt.dataset.f || null : null;
+    $('kb-bereich').setAttribute('aria-busy', kbLaedt ? 'true' : 'false');
+    const m = $('kb-meldung');
+    m.replaceChildren();
+    m.hidden = !kbFehler;
+    if (kbFehler) {
+      const noch = el('button', { type: 'button', class: 'knopf klein', 'data-f': 'kb-noch', text: t('neu') });
+      noch.addEventListener('click', () => kbLaden());
+      m.append(el('strong', { text: kb('ladenFehler') }), el('p', { text: kbFehler.text + (kbDaten ? ' ' + kb('alt') : '') }), el('div', { class: 'knopfreihe' }, noch));
+    }
+    $('kb-zugaenge-karte').hidden = !kbDaten;
+    $('kb-aend-karte').hidden = !kbDaten;
+    $('kb-neu').hidden = !kbDaten;
+    if (kbDaten) {
+      const zu = kbDaten.zugaenge, ae = kbDaten.aenderungen.filter((a) => kbAendText(a) != null);
+      crMeldung($('kb-leer'), zu.length ? '' : kb('leer'));
+      $('kb-zugaenge').hidden = !zu.length;
+      $('kb-zugaenge').replaceChildren(...zu.map(kbZugangZeile));
+      crMeldung($('kb-aend-leer'), ae.length ? '' : kb('aendLeer'));
+      $('kb-aend').hidden = !ae.length;
+      $('kb-aend').replaceChildren(...(kbAlle ? ae : ae.slice(0, KB_KURZ)).map(kbAendZeile));
+      $('kb-mehr').hidden = ae.length <= KB_KURZ;
+      $('kb-mehr').textContent = kbAlle ? kb('weniger') : kb('alle', { n: z(ae.length) });
+    }
+    kbKnoepfeAus();
+    if (fokus && !kbDlg.hasAttribute('open')) crFokusAuf(fokus, null);
+  }
+  function kbErfolg(text) { crMeldung($('kb-erfolg'), text); $('kb-erfolg').classList.toggle('erfolg', !!text); }
+  function kbProblem(text) { crMeldung($('kb-erfolg'), text); $('kb-erfolg').classList.remove('erfolg'); }
+  // Umkehrbares (Recht, Freigeben) geht ohne Rueckfrage
+  async function kbDirekt(rumpf, erfolg, knopf) {
+    if (kbSendet) return;
+    const f = knopf.dataset.f;
+    kbSendet = true;
+    kbErfolg('');
+    kbKnoepfeAus();
+    const r = await kbRuf(rumpf);
+    kbSendet = false;
+    const neu = kbUebernehmen(r);
+    if (neu) kbErfolg(kb(erfolg, { name: neu.name }));
+    else {
+      const x = kbFehlerText(r);
+      kbProblem(x.text);
+      if (x.neuLaden) kbLaden();
+    }
+    kbRender();
+    if (!kbDlg.hasAttribute('open')) crFokusAuf(f, null);
+  }
+
+  // ---------------------------------------------------------------- Koop-Board: Dialog
+  // Leeren vor dem Schliessen, dazu beim Ereignis close (Esc, Abmelden)
+  function kbWischen() {
+    const feld = $('kb-link-feld');
+    if (feld) feld.value = '';
+    kbDlg.replaceChildren();
+  }
+  function kbZu() { if (!kbSendet) { kbWischen(); dlgZu(kbDlg); } }
+  function kbDialog(titel, inhalt, ja, senden, nein, ausloeser) {
+    const zu = el('button', { class: 'zu', type: 'button', 'aria-label': kb('schliessen'), text: '×' });
+    const weg = el('button', { class: 'knopf', type: 'button', text: nein });
+    zu.addEventListener('click', kbZu);
+    weg.addEventListener('click', kbZu);
+    const form = el('form', { class: 'cr-form', novalidate: '' }, [
+      el('div', { class: 'dialog-kopf' }, [el('h2', { id: 'kb-d-titel', text: titel }), zu]),
+      ...inhalt,
+      el('div', { class: 'meldung', id: 'kb-d-fehler', role: 'alert', hidden: '' }),
+      el('div', { class: 'knopfreihe' }, [el('button', { class: 'knopf voll', id: 'kb-d-ja', type: 'submit', text: ja }), weg]),
+    ]);
+    form.addEventListener('submit', (ev) => { ev.preventDefault(); senden(); });
+    kbDlg.replaceChildren(form);
+    if (!kbDlg.hasAttribute('open')) dlgAuf(kbDlg, ausloeser);
+  }
+  // Ein POST aus dem Dialog, waehrenddessen gesperrt. fertig(zugang, antwort) nur bei Erfolg.
+  async function kbDialogSenden(rumpf, neuAnlegen, fertig) {
+    if (kbSendet || !kbDlg.hasAttribute('open')) return;
+    const form = kbDlg.firstElementChild;
+    kbSendet = true;
+    crMeldung($('kb-d-fehler'), '');
+    crSendet(kbDlg, true);
+    const r = await kbRuf(rumpf);
+    kbSendet = false;
+    crSendet(kbDlg, false);
+    const offen = kbDlg.hasAttribute('open') && form.isConnected; // sonst: inzwischen abgemeldet
+    const neu = kbUebernehmen(r);
+    if (neu) { if (offen) fertig(neu, r.j); kbRender(); return; }
+    const x = kbFehlerText(r, neuAnlegen);
+    if (offen) { crMeldung($('kb-d-fehler'), x.text); ($('kb-name') || $('kb-d-ja')).focus(); }
+    if (x.neuLaden) kbLaden();
+  }
+  function kbNeu(ausloeser) {
+    if (kbSendet) return;
+    kbErfolg('');
+    const name = el('input', { id: 'kb-name', type: 'text', maxlength: '60', autocomplete: 'off' });
+    kbDialog(kb('neu'), [
+      el('div', { class: 'feld' }, [el('label', { for: 'kb-name', text: kb('name') }), name]),
+      el('p', { class: 'kb-text', text: kb('neuHinweis') }),
+    ], kb('anlegen'), () => {
+      const wert = name.value.trim();
+      if (!wert || Array.from(wert).length > 60 || /[\u0000-\u001f\u007f-\u009f]/.test(wert)) { crMeldung($('kb-d-fehler'), kb('nameForm')); name.focus(); return; }
+      kbDialogSenden({ aktion: 'koop_zugang_neu', name: wert }, true, kbLinkZeigen);
+    }, kb('abbrechen'), ausloeser);
+    name.focus();
+  }
+  function kbLinkFragen(x, ausloeser) {
+    if (kbSendet) return;
+    kbErfolg('');
+    kbDialog(kb('linkFrage', { name: x.name }), [el('p', { class: 'kb-text', text: kb(x.benutzer ? 'linkPasswort' : 'linkAlt') })], kb('linkJa'),
+      () => kbDialogSenden({ aktion: 'koop_zugang_link', id: x.id }, false, kbLinkZeigen), kb('abbrechen'), ausloeser);
+    $('kb-d-ja').focus();
+  }
+  function kbSperrFragen(x, ausloeser) {
+    if (kbSendet) return;
+    kbErfolg('');
+    kbDialog(kb('sperrFrage', { name: x.name }), [el('p', { class: 'kb-text', text: kb('sperrNeben') })], kb('sperren'),
+      () => kbDialogSenden({ aktion: 'koop_zugang_sperren', id: x.id, an: true }, false, (neu) => { kbZu(); kbErfolg(kb('istGesperrt', { name: neu.name })); }), kb('abbrechen'), ausloeser);
+    $('kb-d-ja').focus();
+  }
+  function kbLinkZeigen(x, antwort) {
+    if (!KB_LINK_RE.test(kbText(antwort.link))) { kbZu(); kbProblem(kb('unklarNeu')); return; }
+    const feld = el('textarea', { id: 'kb-link-feld', readonly: '', rows: '3', autocomplete: 'off', spellcheck: 'false' });
+    const stand = el('p', { class: 'kb-text', id: 'kb-link-stand', role: 'status' });
+    const bis = kbZeit(antwort.bis);
+    kbDialog(kb('linkTitel', { name: x.name }), [
+      el('div', { class: 'feld' }, [el('label', { for: 'kb-link-feld', text: kb('linkFeld') }), feld]),
+      el('p', { class: 'kb-text', text: bis ? kb('linkHinweis', { zeit: bis }) : kb('linkHinweisOhne') }),
+      stand,
+    ], kb('kopieren'), async () => {
+      stand.textContent = '';
+      let ok = true;
+      try { await navigator.clipboard.writeText(feld.value); } catch (_) { ok = false; }
+      if (!feld.isConnected) return;
+      stand.textContent = kb(ok ? 'kopiert' : 'vonHand');
+      if (!ok) { feld.focus(); feld.select(); }
+    }, kb('fertig'), null);
+    feld.value = antwort.link;
+    $('kb-d-ja').focus();
+  }
+  kbDlg.addEventListener('cancel', (ev) => { if (kbSendet) ev.preventDefault(); });
+  kbDlg.addEventListener('close', () => {
+    if (kbDlg.hasAttribute('open')) return;
+    kbWischen();
+    const z0 = crZurueck.get(kbDlg.id);
+    crZurueck.delete(kbDlg.id);
+    if (z0 && !document.querySelector('body > .seite').hidden) crFokusAuf(z0.f, z0.el);
+  });
+  window.addEventListener('pagehide', () => { kbWischen(); dlgZu(kbDlg); });
+
+  // ---------------------------------------------------------------- Koop-Board: Texte und Ausloeser
+  $('kb-sprung').textContent = kb('titel');
+  $('h-kb').textContent = kb('titel');
+  $('kb-board').textContent = kb('board');
+  $('kb-neu').textContent = kb('neu');
+  $('h-kb-zugaenge').textContent = kb('zugaenge');
+  $('h-kb-aend').textContent = kb('aend');
+  $('kb-neu').addEventListener('click', () => kbNeu($('kb-neu')));
+  $('kb-mehr').addEventListener('click', () => { kbAlle = !kbAlle; kbRender(); });
+  $('neu').addEventListener('click', () => kbLaden());
+  $('zugang').addEventListener('submit', () => {
+    if (zugang && zugang !== kbZugang) { kbZugang = zugang; kbDaten = null; kbFehler = null; kbErfolg(''); kbLaden(); }
+  });
+  $('vergessen').addEventListener('click', () => { kbZugang = null; kbErfolg(''); kbLaden(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && zugang && !kbLaedt && !kbSendet && Date.now() - kbGeladenAm > CR_NEU_MS) kbLaden();
+  });
+  kbLaden();
 
   // ================================================================ Aktionen (162, Black Friday)
   // Tim, 11.11.2026: Black Friday ueber das Creator-Code-System, die Aktion im
