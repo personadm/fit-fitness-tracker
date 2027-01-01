@@ -68,9 +68,9 @@ main.leer .buehne,main.leer .heute,.verlauf.leer{opacity:0}.buehne,.heute,.verla
 <script>
 const URL_='https://feylbgjusxpvaxvcwssd.supabase.co/rest/v1/rpc/live_neue_nutzer',K='sb_publishable_w_-49Ukitcwh6mbRiP3jEw_6p9Vnja_',$=i=>document.getElementById(i);
 const code=location.hash.slice(1),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,de=n=>n.toLocaleString('de-DE');
-// Normal. Tipp auf „Live“ spiegelt sie fuer den Livestream (Frontkamera) und wieder zurueck, das Geraet merkt es sich.
-const merk=w=>{try{if(w===undefined)return localStorage.getItem('live.spiegel2');localStorage.setItem('live.spiegel2',w)}catch(e){return null}};
-let spiegel=merk()==='1';
+// Gespiegelt, damit die Seite im Livestream (Frontkamera) richtig herum ist. Tipp auf „Live“ dreht sie um, das Geraet merkt es sich.
+const merk=w=>{try{if(w===undefined)return localStorage.getItem('live.spiegel3');localStorage.setItem('live.spiegel3',w)}catch(e){return null}};
+let spiegel=merk()!=='0';
 function drehen(){document.documentElement.classList.toggle('spiegel',spiegel);$('live').title=spiegel?'Normal anzeigen':'Spiegeln'}
 drehen();$('live').onclick=()=>{spiegel=!spiegel;merk(spiegel?'1':'0');drehen()};
 let zeigt=null,ziel=null,takt=null,laeuft=false,festBis=null;
