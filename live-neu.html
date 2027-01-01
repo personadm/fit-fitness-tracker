@@ -9,8 +9,9 @@ html,body{height:100%;overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--tinte);overflow:hidden;font:500 18px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 #schein{position:fixed;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:radial-gradient(closest-side,var(--schein),transparent 62%);animation:atmen 6s ease-in-out infinite;pointer-events:none}
 @keyframes atmen{0%,100%{transform:scale(.62);opacity:.7}50%{transform:scale(.84);opacity:1}}
+html.spiegel body{transform:scaleX(-1)}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.live{position:fixed;z-index:4;top:max(22px,env(safe-area-inset-top));right:max(22px,env(safe-area-inset-right));display:inline-flex;align-items:center;gap:9px;font-weight:650;color:var(--gruen)}
+.live{position:fixed;z-index:4;top:max(22px,env(safe-area-inset-top));right:max(22px,env(safe-area-inset-right));display:inline-flex;align-items:center;gap:9px;font-weight:650;color:var(--gruen);cursor:pointer}
 .live i{position:relative;width:11px;height:11px;border-radius:50%;background:currentColor}
 .live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;animation:funk 1.9s ease-out infinite}
 @keyframes funk{0%{transform:scale(1);opacity:.65}100%{transform:scale(3.4);opacity:0}}
@@ -67,6 +68,11 @@ main.leer .buehne,main.leer .heute,.verlauf.leer{opacity:0}.buehne,.heute,.verla
 <script>
 const URL_='https://feylbgjusxpvaxvcwssd.supabase.co/rest/v1/rpc/live_neue_nutzer',K='sb_publishable_w_-49Ukitcwh6mbRiP3jEw_6p9Vnja_',$=i=>document.getElementById(i);
 const code=location.hash.slice(1),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,de=n=>n.toLocaleString('de-DE');
+// Gespiegelt, damit die Seite im Livestream (Frontkamera) richtig herum ist. Tipp auf „Live“ dreht sie um, das Geraet merkt es sich.
+const merk=w=>{try{if(w===undefined)return localStorage.getItem('live.spiegel');localStorage.setItem('live.spiegel',w)}catch(e){return null}};
+let spiegel=merk()!=='0';
+function drehen(){document.documentElement.classList.toggle('spiegel',spiegel);$('live').title=spiegel?'Normal anzeigen':'Spiegeln'}
+drehen();$('live').onclick=()=>{spiegel=!spiegel;merk(spiegel?'1':'0');drehen()};
 let zeigt=null,ziel=null,takt=null,laeuft=false,festBis=null;
 function stand(ok,text){$('live').classList.toggle('aus',!ok);$('stand').textContent=text}
 function neuStart(el,k){el.classList.remove(k);void el.offsetWidth;el.classList.add(k)}
@@ -116,7 +122,7 @@ function teil(k,text,ms,warte){const e=document.createElement('div');e.className
 function plus(n){
   const r=$('gesamt').lastElementChild.getBoundingClientRect(),h=innerHeight;
   neuStart($('gesamt'),'pop');neuStart($('heute'),'pop');teil('ring','',1900);teil('ring','',2100,170);document.querySelectorAll('.plus').forEach(e=>e.remove());teil('plus','+'+n,2000);
-  schuss(r.left+r.width/2,r.top+r.height*.35,46,-Math.PI/2,2.5,h*.95);
+  const mitte=r.left+r.width/2;schuss(spiegel?innerWidth-mitte:mitte,r.top+r.height*.35,46,-Math.PI/2,2.5,h*.95);
 }
 function feiern(zahl){
   const m=$('main');m.classList.remove('fest');void m.offsetWidth;m.classList.add('fest');$('titel').textContent='Wir sind '+de(zahl)+'!';
