@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sn1ejtGTCQNICmYCzLfRUK/Qb/gKUWM+ojnWvrhbVfw='; style-src 'sha256-hWPDIwlArz6lg7EwiP9ZY53/N2Xp9X9pph7tZzFI8xs='; img-src 'self'; font-src 'self'; connect-src https://feylbgjusxpvaxvcwssd.supabase.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Dw4rgyePom+cko5T/jhJ8zgQ/W9ikndxfsYTFlYi28='; style-src 'sha256-GFoxHE9mJ676EqTfUi/66FyzCHgR3MDbX/AFL6f3F4w='; img-src 'self'; font-src 'self'; connect-src https://feylbgjusxpvaxvcwssd.supabase.co; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Koop-Board · fin</title>
 <meta name="robots" content="noindex, nofollow">
@@ -303,7 +303,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 .nichts .knopf { margin-top: 20px; }
 
 /* ---------------------------------------------------------------- Liste */
-.liste { height: 100%; overflow: auto; scroll-padding: 44px 0 50px; container-type: inline-size; container-name: liste; scrollbar-width: thin; }
+.liste { height: 100%; overflow: auto; scroll-padding: 44px 0 88px; container-type: inline-size; container-name: liste; scrollbar-width: thin; }
 .liste table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .liste th, .liste td { padding: 0 9px; text-align: left; vertical-align: middle; white-space: nowrap; }
 .liste th:first-child, .liste td:first-child { padding-left: max(var(--rand), env(safe-area-inset-left)); }
@@ -338,7 +338,8 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 .liste .l-status button { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px; margin-left: -8px; border-radius: 8px; font-weight: 600; color: var(--hell); }
 .liste .l-status button:hover { background: #333A3F; }
 .liste .l-status button > .i { width: 13px; height: 13px; color: var(--leise); }
-.liste .l-geld { color: var(--hell); font-weight: 700; }
+.liste .l-geld, .liste tbody .l-ein { color: var(--hell); font-weight: 700; }
+.liste td.l-ein span { display: none; }
 .liste .l-vertrag .lang { display: none; }
 .liste .l-code { max-width: 176px; overflow: hidden; text-overflow: ellipsis; }
 .liste .l-schritt { max-width: 1px; width: 34%; }
@@ -350,26 +351,29 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
 .summe b { color: var(--hell); font-weight: 800; font-variant-numeric: tabular-nums; }
 .summe button { margin-left: auto; }
 @container liste (max-width: 1420px) { .liste .l-offen { display: none; } }
-@container liste (max-width: 1230px) { .liste .l-insta { max-width: 150px; } }
-@container liste (min-width: 1361px) and (max-width: 1420px) { .liste .l-insta { max-width: 150px; } }
-@container liste (max-width: 1360px) { .liste .l-fin { display: none; } }
-@container liste (min-width: 601px) and (max-width: 1360px) {
+@container liste (max-width: 1320px) { .liste .l-insta { max-width: 150px; } }
+@container liste (max-width: 1570px) { .liste .l-fin { display: none; } }
+@container liste (min-width: 691px) and (max-width: 1570px) {
   .liste tbody td { height: 47px; }
   .liste tbody .l-name button { display: block; min-height: 0; line-height: 1.3; }
   .liste .l-unter { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.25; color: var(--leise); }
   .liste .l-unter > span { overflow: hidden; text-overflow: ellipsis; }
 }
-@container liste (max-width: 1150px) { .liste .l-monat, .liste .l-lang { display: none; } }
-@container liste (min-width: 700px) and (max-width: 860px) { .liste th, .liste td { padding: 0 6px; } .liste .l-name { max-width: 156px; } .liste .l-code { max-width: 122px; } .summe { column-gap: 13px; font-size: 13px; } }
-@container liste (max-width: 1000px) { .liste .l-insta { display: none; } .liste .l-name { max-width: 190px; } }
+@container liste (max-width: 1290px) { .liste .l-kurz { display: none; } }
+@container liste (max-width: 1240px) { .liste .l-monat, .liste .l-lang { display: none; } }
+@container liste (min-width: 691px) and (max-width: 950px) { .liste th, .liste td { padding: 0 6px; } .liste .l-name { max-width: 156px; } .liste .l-code { max-width: 140px; } .summe { column-gap: 13px; font-size: 13px; } }
+@container liste (max-width: 1090px) { .liste .l-insta { display: none; } .liste .l-name { max-width: 190px; } }
+@container liste (min-width: 761px) and (max-width: 850px) { .liste .l-name { max-width: 150px; } .liste .l-code { max-width: 122px; } }
 @container liste (max-width: 760px) { .liste .l-schritt { display: none; } .liste .l-name { max-width: 1px; width: 40%; } }
-@container liste (max-width: 600px) {
+@container liste (max-width: 690px) {
   .liste table, .liste tbody { display: block; }
   .liste thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .liste tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 10px max(var(--rand), env(safe-area-inset-right)) 10px max(var(--rand), env(safe-area-inset-left)); border-bottom: 1px solid var(--linie); }
   .liste tbody td { display: block; height: auto; padding: 0 !important; border: none; max-width: none !important; width: auto !important; min-width: 0; }
   .liste tbody td.l-monat, .liste tbody td.l-offen { display: none; }
-  .liste tbody tr:hover td { background: none; }
+  .liste tbody tr:hover td, .liste tbody tr.offen td, .liste tbody tr.datei td { background: none; box-shadow: none; }
+  .liste tbody tr.offen { background: var(--flaeche-hell); }
+  .liste tbody tr.datei { background: #221718; box-shadow: inset 0 2px var(--rot-hell), inset 0 -2px var(--rot-hell); }
   .liste .l-name { grid-area: 1 / 1; }
   .liste .l-geld.l-gesamt { grid-area: 1 / 2; align-self: center; font-size: 15px; }
   .liste .l-insta { display: block; grid-area: 2 / 1; }
@@ -381,10 +385,13 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   .liste .l-paar { align-items: center; }
   .liste .l-status { grid-area: 3 / 1; }
   .liste .l-code { grid-area: 3 / 2; align-self: center; text-align: right; }
-  .liste .l-vertrag { grid-area: 4 / 2; text-align: right; align-self: center; }
+  .liste .l-ein { grid-area: 4 / 2; text-align: right; align-self: center; }
+  .liste td.l-ein span { display: inline; color: var(--grau); font-weight: 500; }
+  .liste .l-ein:empty { display: none; }
+  .liste .l-vertrag { grid-area: 5 / 2; text-align: right; align-self: center; }
   .liste .l-vertrag .lang { display: inline; }
   .liste .l-vertrag .kurz { display: none; }
-  .liste .l-schritt { display: block; grid-area: 4 / 1; }
+  .liste .l-schritt { display: block; grid-area: 4 / 1 / 6 / 2; }
   .liste .l-schritt div { white-space: normal; }
 }
 
@@ -708,7 +715,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     <h2 class="laut" id="dran-titel">Heute dran</h2>
     <div class="dran-liste" id="dran-liste"></div>
     <p id="dran-leer" hidden>Alles erledigt.</p>
-    <div class="sortieren"><span id="sort-wort">Sortiert nach</span><div class="auswahl"><select id="sort" aria-label="Sortieren nach"><option value="zuletzt">Zuletzt geändert</option><option value="umsatz">Umsatz</option><option value="name">Name</option><option value="wiedervorlage">Wiedervorlage</option></select><svg class="i" aria-hidden="true"><use href="#i-unten"/></svg></div></div>
+    <div class="sortieren"><span id="sort-wort">Sortiert nach</span><div class="auswahl"><select id="sort" aria-label="Sortieren nach"><option value="zuletzt">Zuletzt geändert</option><option value="umsatz">Umsatz</option><option value="eingeloest">Eingelöst</option><option value="name">Name</option><option value="wiedervorlage">Wiedervorlage</option></select><svg class="i" aria-hidden="true"><use href="#i-unten"/></svg></div></div>
   </section>
   <nav class="status" id="status" aria-label="Status filtern"></nav>
   <div id="hinweise"></div>
@@ -872,7 +879,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   const vorliebe = { sort: 'zuletzt', bleiben: false };
   try {
     const v = JSON.parse(localStorage.getItem(VORLIEBE) || '{}');
-    if (['zuletzt', 'umsatz', 'name', 'wiedervorlage'].includes(v.sort)) vorliebe.sort = v.sort;
+    if (['zuletzt', 'umsatz', 'eingeloest', 'name', 'wiedervorlage'].includes(v.sort)) vorliebe.sort = v.sort;
     vorliebe.bleiben = v.bleiben === true;
   } catch (_) { /* Vorgaben */ }
   function vorliebeMerken() { try { localStorage.setItem(VORLIEBE, JSON.stringify(vorliebe)); } catch (_) { /* dann eben nicht */ } }
@@ -1342,6 +1349,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
   const ORDNUNG = {
     zuletzt: (a, b) => (a.geaendert < b.geaendert ? 1 : a.geaendert > b.geaendert ? -1 : 0),
     umsatz: (a, b) => gesamtVon(b) - gesamtVon(a),
+    eingeloest: (a, b) => (b.creator ? b.creator.eingeloest : -1) - (a.creator ? a.creator.eingeloest : -1),
     name: () => 0,
     wiedervorlage: (a, b) => (a.wiedervorlage || '9') < (b.wiedervorlage || '9') ? -1 : (a.wiedervorlage || '9') > (b.wiedervorlage || '9') ? 1 : 0,
   };
@@ -1489,6 +1497,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
       zelle('l-fin', k.fin_handle ? bau('div', '', bild('fin'), ...fin()) : null),
       zelle('l-status', st),
       zelle('l-code', ...code),
+      zelle('l-ein zahl', ...(k.creator ? [n(k.creator.eingeloest), bau('span', '', ' eingelöst')] : [])),
       zelle('l-monat zahl', geld((x) => x.monat.umsatz_netto_cent)),
       zelle('l-gesamt l-geld zahl', geld((x) => x.gesamt.umsatz_netto_cent)),
       zelle('l-offen zahl', geld((x) => x.provision_offen_cent)),
@@ -1502,7 +1511,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
     if (!tabelle || !tabelle.t.isConnected) {
       leeren(kiste);
       zeilenDom.clear();
-      const spalten = [['l-name', 'Name', 'name', 'ascending'], ['l-insta', 'Instagram'], ['l-fin', 'fin'], ['l-status', 'Status'], ['l-code', 'Code'], ['l-monat zahl', ''], ['l-gesamt zahl', ['Umsatz', bau('span', 'l-lang', ' gesamt')], 'umsatz', 'descending'], ['l-offen zahl', 'Prov. offen'], ['l-vertrag', 'Vertrag'], ['l-schritt', 'Nächster Schritt', 'wiedervorlage', 'ascending']];
+      const spalten = [['l-name', 'Name', 'name', 'ascending'], ['l-insta', 'Instagram'], ['l-fin', 'fin'], ['l-status', 'Status'], ['l-code', 'Code'], ['l-ein zahl', 'Eingelöst', 'eingeloest', 'descending'], ['l-monat zahl', ''], ['l-gesamt zahl', ['Umsatz', bau('span', 'l-lang', ' gesamt')], 'umsatz', 'descending'], ['l-offen zahl', 'Prov. offen'], ['l-vertrag', 'Vertrag'], ['l-schritt', [bau('span', 'l-kurz', 'Nächster '), 'Schritt'], 'wiedervorlage', 'ascending']];
       const zeile = bau('tr');
       zeile.setAttribute('role', 'row');
       const koepfe = [];
@@ -1522,14 +1531,14 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
       const summe = bau('div', 'summe');
       kiste.append(t, summe);
       koerper.addEventListener('click', (e) => { if (e.target.closest('a, button') || String(window.getSelection())) return; const r = e.target.closest('tr'); if (r) oeffnen(r.dataset.id); });
-      tabelle = { t, koerper, koepfe, summe, monat: zeile.children[5] };
+      tabelle = { t, koerper, koepfe, summe, monat: zeile.querySelector('.l-monat') };
     }
     tabelle.monat.textContent = 'Umsatz ' + monatKurz(monat + '-01').replace('.', '') + '.';
     for (const { h, sort, richtung } of tabelle.koepfe) { if (vorliebe.sort === sort) h.setAttribute('aria-sort', richtung); else h.removeAttribute('aria-sort'); }
     einordnen(tabelle.koerper, alle.map(zeileVon));
-    const s = alle.reduce((x, k) => { const u = umsatz[k.id]; if (u) { x.m += u.monat.umsatz_netto_cent; x.g += u.gesamt.umsatz_netto_cent; x.o += u.provision_offen_cent; } return x; }, { m: 0, g: 0, o: 0 });
+    const s = alle.reduce((x, k) => { const u = umsatz[k.id]; if (u) { x.m += u.monat.umsatz_netto_cent; x.g += u.gesamt.umsatz_netto_cent; x.o += u.provision_offen_cent; } if (k.creator) x.e += k.creator.eingeloest; return x; }, { m: 0, g: 0, o: 0, e: 0 });
     const teil = (wort, zahl) => bau('span', '', wort + ' ', bau('b', '', zahl));
-    leeren(tabelle.summe).append(bau('span', '', bau('b', '', n(alle.length)), ' Creator'));
+    leeren(tabelle.summe).append(bau('span', '', bau('b', '', n(alle.length)), ' Creator'), teil('Eingelöst', n(s.e)));
     if (umsatzStand) tabelle.summe.append(teil('Umsatz ' + monatName(monat + '-01'), euro(s.m)), teil('gesamt', euro(s.g)), teil('Provision offen', euro(s.o)));
     else tabelle.summe.append(bau('span', '', 'Umsatz wird gerade gerechnet'));
     tabelle.summe.append(knopf('nackt', 'Als CSV sichern', csv));
@@ -2310,7 +2319,7 @@ dialog .fusszeile { margin-top: 10px; text-align: center; }
       const t = bau('table', 'zahlen'), kopf = bau('tr', '', bau('th'), bau('th', '', mn), bau('th', '', 'Gesamt')), b = bau('tbody');
       for (const h of kopf.children) h.scope = 'col';
       const z = (w, x, y) => { const h = bau('th', '', w); h.scope = 'row'; b.append(bau('tr', '', h, bau('td', '', x), bau('td', '', y))); };
-      z('Eingelöst', n(m.eingeloest), n(g.eingeloest));
+      z('Eingelöst', n(m.eingeloest), n(k.creator.eingeloest));
       z('Jahresabos', n(m.jahresabos), n(g.jahresabos));
       z('Monatsabos', n(m.monatsabos), n(g.monatsabos));
       z('Provision', euro(m.provision_cent), euro(g.provision_cent));
